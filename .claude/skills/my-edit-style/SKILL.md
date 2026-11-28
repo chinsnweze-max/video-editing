@@ -120,9 +120,9 @@ Detected in B's audio (spectrogram), **medium confidence**:
 ## 9. Assets and tools in this repo
 | Path | What | Licence |
 |---|---|---|
-| `assets/fonts/` | Anton, Oswald (variable + Bold), Inter (variable + Bold), Fraunces (variable + Bold, Bold Italic), Instrument Serif (Regular, Italic) | SIL OFL 1.1 (licence files alongside); free for video, commercial use included |
+| `assets/fonts/` | Anton, Oswald (variable + Bold), Inter (variable + Bold, Black), Fraunces (variable + Bold, Bold Italic, Black), Instrument Serif (Regular, Italic), Caveat (variable + Bold, handwritten) | SIL OFL 1.1 (licence files alongside); free for video, commercial use included |
 | `assets/graphics/` | hand-drawn white arrows ×6, sparkles (white, pink, outline), pink camera sticker; SVG + transparent PNG | arrows/sparkles: original (made by `remotion/scripts/make_graphics.mjs`); camera + outline sparkles: Lucide icons, ISC (licence included) |
-| `assets/sfx/` | pop, pop_hi, click, typing, typing_short, swoosh, swipe, ding (48 kHz WAV) | original, synthesised by `make_sfx.py` |
+| `assets/sfx/` | pop, pop_hi, click, typing, typing_short, swoosh, swipe, ding, shutter, shutter_b, sparkle, chime, impact_soft, impact_deep, boing, swish_back, swish_fwd, whoosh_soft, scribble (48 kHz WAV) | original, synthesised by `make_sfx.py` |
 | `remotion/` | Remotion 4.0.542 project (React) for animated overlays/captions; `StyleTest` composition shows the fonts, graphics and SFX | Remotion is free for individuals and companies of ≤3 people; larger companies need a paid licence |
 
 - Install the fonts on your computer to use them in CapCut: double-click each `.ttf` (use the static Bold files, not the `-VF` variable ones), or use CapCut's own font import if available.
@@ -169,6 +169,16 @@ video. It has these layers:
 See `examples/cringe-predictions/` for the scripts that build the base video and the props,
 and for the lessons learned: frame-exact trims, mapping word timings through the cut
 timeline, and moving captions off important parts of inserted assets.
+
+### Revision 2 learnings (what I asked for and liked)
+- **Title:** chunky editorial type, not cursive. Small pink Inter Black ("can we ★"), a huge cream Fraunces Black word *behind* me ("predict", using a subject cutout from `segment_subject.py`: MODNet, Apache-2.0), and the rest in front ("our own" / big yellow "cringe?"). Each line has its own entrance (drop / rise / slide / slam), with a soft swoosh, impact and sparkle.
+- **Captions:** condensed white Anton stays the default. Selected phrases become **blocks**: stacked lines, mixed sizes and fonts, slight rotation, handwritten Caveat words, rough.js underlines, circles and arrows, per-word entrances. Use them where they add meaning or a joke, not everywhere.
+- **Face-aware placement:** `track_face.py`. Each caption's top clears the chin by ~3% of the frame height (default y 0.62, never below 0.80). Sections where the face is close get a lower base (0.68).
+- **Camera:** purposeful animated zooms about the face: a snap punch-in on an emphasised word ("hate", "change" up to 1.3×), a step-in on "right now", a slow push to accentuate a lean-in, a gentle push on the ending. Flatten any fixed zoom under an animated move.
+- **Sound:** vary it. Shutters for photo entrances, sparkles and chimes for "slay" and reveal words, soft or deep impacts for punch-ins, a matched swish pair for direction changes, a boing for comedic beats, a scribble for drawn annotations. Volumes 0.1–0.35, SFX never louder than the voice. Trim tails (`dur`) so nothing bleeds into a protected section.
+- **Photo sequences:** identical intervals between entrances (0.42s worked), each with a shutter.
+- **Keep untouched sections untouched** (e.g. the "TAKE IT OFF" clip). Verify by diffing frames and audio against the previous render.
+- **Readability:** accent words stay on screen at least 0.4s; a word that straddles a cut can vanish (e.g. "conclusion"), so hold it in a block.
 
 **QA checklist:** first word at 0.0 s · title card from frame 0 · a cut, punch or overlay at least every ~3 s · no pause > ~1 s except deliberate beats · base captions in the A-style font at ~64%, accents ~1 in 10, no two accents in a row with the same look · SFX on accents at most every ~2 s, nothing louder than the voice · voice-only at ~-14 LUFS · ends with follow CTA plus sign-off.
 

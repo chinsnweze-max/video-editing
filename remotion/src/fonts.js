@@ -6,6 +6,9 @@ const FONTS = [
   ["Inter", "fonts/Inter-Bold.ttf", "700", "normal"],
   ["Fraunces", "fonts/Fraunces-Bold.ttf", "700", "normal"],
   ["Fraunces", "fonts/Fraunces-BoldItalic.ttf", "700", "italic"],
+  ["Inter", "fonts/Inter-Black.ttf", "900", "normal"],
+  ["Fraunces", "fonts/Fraunces-Black.ttf", "900", "normal"],
+  ["Caveat", "fonts/Caveat-Bold.ttf", "700", "normal"],
   ["Instrument Serif", "fonts/InstrumentSerif-Regular.ttf", "400", "normal"],
   ["Instrument Serif", "fonts/InstrumentSerif-Italic.ttf", "400", "italic"],
 ];

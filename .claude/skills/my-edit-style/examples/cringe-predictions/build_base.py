@@ -43,6 +43,10 @@ for s in segs:
     after_joke = prev is not None and segs.index(s)>0 and segs[segs.index(s)-1][3]=="joke"
     if prev is not None and (s[2]-s[1])>=1.0 and not after_joke: zi=(zi+1)%len(cycle)
     s.append(cycle[zi]); prev=s
+# flat framing where TalkingEdit animates the camera (punch-in on "change", lean-in push after the joke)
+FLAT=[("part4.mov",6.0,9.9),("part5.mov",0.0,1.95)]
+for s_ in segs:
+    if s_[3]=="talk" and any(s_[0]==src and lo<=s_[1]<hi for src,lo,hi in FLAT): s_[4]=1.0
 # build filter graph
 inputs=[]; idx={}
 for s in segs:

@@ -5,7 +5,9 @@ Nothing is sampled, so the files are free to use anywhere.
 
 Usage: python3 make_sfx.py OUTDIR
 Writes pop.wav, pop_hi.wav, click.wav, typing.wav (~1.6 s of keystrokes, trim to taste),
-typing_short.wav (0.5 s), swoosh.wav, swipe.wav, ding.wav (48 kHz mono).
+typing_short.wav (0.5 s), swoosh.wav, swipe.wav, ding.wav, shutter(_b).wav, sparkle.wav, chime.wav,
+impact_soft.wav, impact_deep.wav, boing.wav, swish_back.wav + swish_fwd.wav (matched pair),
+whoosh_soft.wav (rise), scribble.wav (marker) (48 kHz mono).
 In CapCut you can use these (Audio > Extracted/Import) or its library equivalents:
 search "pop", "bubble pop", "click", "typing"/"keyboard", "swoosh"/"whoosh", "ding".
 """
@@ -68,7 +70,56 @@ def typing(dur):
     return y
 save(f"{out}/typing.wav", typing(1.6), peak_db=-4)
 save(f"{out}/typing_short.wav", typing(0.5), peak_db=-4)
+# ---- expanded kit (v2): shutters, sparkles, chimes, impacts, comedic, matched swishes ----
+def noise(n): return rng.standard_normal(n)
+def bandnoise(n, lo, hi):
+    X = np.fft.rfft(noise(n)); f = np.fft.rfftfreq(n, 1 / SR); X[(f < lo) | (f > hi)] = 0
+    return np.fft.irfft(X, n)
+def shutter(pitch=1.0):
+    n = int(SR * 0.16); y = np.zeros(n)
+    for t0, amp, br in [(0.0, 1.0, 3500), (0.075, 0.7, 2600)]:      # curtain open + close clicks
+        i = int(t0 * SR); m = int(SR * 0.05)
+        c = bandnoise(m, 800 * pitch, 9000) * env(m, 0.0004, 0.006) + 0.5 * sweep(br * pitch, br * 0.6 * pitch, 0.05) * env(m, 0.0004, 0.004)
+        y[i:i + m] += amp * c[: n - i]
+    y += 0.15 * bandnoise(n, 200, 1200) * env(n, 0.002, 0.03)         # body thunk
+    return y
+save(f"{out}/shutter.wav", shutter(1.0)); save(f"{out}/shutter_b.wav", shutter(1.12))
+def sparkle(dur=0.9, n_pings=9):
+    y = np.zeros(int(SR * dur)); t = np.arange(int(SR * 0.35)) / SR
+    for k in range(n_pings):
+        f0 = rng.uniform(2600, 5200); i = int(rng.uniform(0, dur * 0.55) * SR)
+        p = (np.sin(2 * np.pi * f0 * t) + 0.3 * np.sin(2 * np.pi * f0 * 2.01 * t)) * env(len(t), 0.001, 0.06) * rng.uniform(0.4, 1)
+        y[i:i + len(p)] += p[: len(y) - i]
+    return y
+save(f"{out}/sparkle.wav", sparkle(), peak_db=-6)
+def bell(f0, dur):
+    t = np.arange(int(SR * dur)) / SR
+    return sum(a * np.sin(2 * np.pi * f0 * r * t) for r, a in [(1, 1), (2.0, 0.35), (3.01, 0.12), (4.2, 0.06)]) * env(len(t), 0.002, dur / 4)
+c1, c2 = bell(1046.5, 0.9), bell(1568, 0.9)                           # C6 -> G6, soft two-note chime
+ch = np.zeros(int(SR * 1.0)); ch[:len(c1)] += c1; i = int(0.09 * SR); ch[i:i + len(c2)] += c2[: len(ch) - i]
+save(f"{out}/chime.wav", ch, peak_db=-6)
+def impact(f0, f1, dur, grit):
+    n = int(SR * dur)
+    return sweep(f0, f1, dur) * env(n, 0.001, dur / 3.5) + grit * bandnoise(n, 60, 2500) * env(n, 0.0005, 0.015)
+save(f"{out}/impact_soft.wav", impact(140, 55, 0.35, 0.35), peak_db=-4)
+save(f"{out}/impact_deep.wav", impact(95, 38, 0.6, 0.5), peak_db=-3)
+t = np.arange(int(SR * 0.45)) / SR
+f_boing = 220 + 160 * np.exp(-t * 9) * np.cos(2 * np.pi * 14 * t)        # wobbling spring
+save(f"{out}/boing.wav", np.sin(2 * np.pi * np.cumsum(f_boing) / SR) * env(len(t), 0.002, 0.14), peak_db=-6)
+base_sw = noise(int(SR * 0.22))
+def swish(rising):
+    n = len(base_sw); tt = np.linspace(0, 1, n)
+    fc = (900 + 6000 * tt) if rising else (6900 - 6000 * tt)
+    return lowpass_sweep(base_sw.copy(), fc) * np.sin(np.pi * tt) ** 1.2
+save(f"{out}/swish_back.wav", swish(False)); save(f"{out}/swish_fwd.wav", swish(True))
+n = int(SR * 0.8); tt = np.linspace(0, 1, n)
+save(f"{out}/whoosh_soft.wav", lowpass_sweep(noise(n), 300 + 3500 * tt ** 2) * (tt ** 1.5) * np.exp(-((tt - 0.85) ** 2) * 0), peak_db=-6)
+def scribble(dur=0.5):
+    n = int(SR * dur); y = bandnoise(n, 1500, 7000)
+    am = 0.5 + 0.5 * np.sin(2 * np.pi * 11 * np.arange(n) / SR + rng.uniform(0, 6))   # back-and-forth strokes
+    return y * am * env(n, 0.01, dur)
+save(f"{out}/scribble.wav", scribble(), peak_db=-8)
 t = np.arange(int(SR * 0.7)) / SR
 save(f"{out}/ding.wav", (np.sin(2*np.pi*1318*t) + 0.4*np.sin(2*np.pi*2636*t) + 0.15*np.sin(2*np.pi*3954*t))
      * env(len(t), 0.002, 0.18), peak_db=-6)
-print(f"SFX kit -> {out}/ (pop, pop_hi, click, typing, typing_short, swoosh, swipe, ding)")
+print(f"SFX kit -> {out}/: " + ", ".join(sorted(f[:-4] for f in os.listdir(out) if f.endswith(".wav"))))
