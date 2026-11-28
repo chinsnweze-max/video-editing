@@ -115,7 +115,6 @@ camera.append(dict(start=w_right["start"], end=w_right["start"] + 0.1, from_=1.0
 
 # shorts full-screen: swipe in, otherwise minimal (let the outfit speak)
 S(sh0 - 0.05, "swipe", 0.2)
-S(at(["silhouette"])["start"], "sparkle", 0.16)
 
 # "questioning proportions?" : stacked + tilt + comedic boing
 w_q = at(["questioning", "proportions"]); w_prop = W[W.index(w_q) + 1]
@@ -142,7 +141,7 @@ for j, w in enumerate(tail):
     items.append(dict(text=w["t"].upper(), style="caps", size=120, appear=w["start"], until=tail[j + 1]["start"] if j + 1 < len(tail) else w_2031["start"], gap=0))
 items.append(dict(text="2031", style="yellowItal", size=190, appear=w_2031["start"], anim="slam", gap=-6))
 block(w_con["start"], w_2031["end"] + 0.45, items, h=0.2)
-S(w_con["start"], "chime", 0.16); S(w_2031["start"], "sparkle", 0.18)
+S(w_con["start"], "chime", 0.16)   # sparkle limited to 2 uses (title star, "eating")
 
 # CTA call-out (kept) + soft ending: I GENUINELY / want to know.
 lv = at(["Leave", "a", "comment"])["start"]

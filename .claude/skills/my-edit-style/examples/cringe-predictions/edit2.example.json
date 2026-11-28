@@ -2214,11 +2214,6 @@
    "volume": 0.2
   },
   {
-   "t": 28.1,
-   "name": "sparkle",
-   "volume": 0.16
-  },
-  {
    "t": 30.77,
    "name": "boing",
    "volume": 0.16
@@ -2238,11 +2233,6 @@
    "t": 44.24,
    "name": "chime",
    "volume": 0.16
-  },
-  {
-   "t": 45.627,
-   "name": "sparkle",
-   "volume": 0.18
   },
   {
    "t": 47.926,

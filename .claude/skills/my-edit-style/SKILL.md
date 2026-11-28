@@ -177,6 +177,7 @@ timeline, and moving captions off important parts of inserted assets.
 - **Camera:** purposeful animated zooms about the face: a snap punch-in on an emphasised word ("hate", "change" up to 1.3×), a step-in on "right now", a slow push to accentuate a lean-in, a gentle push on the ending. Flatten any fixed zoom under an animated move.
 - **Sound:** vary it. Shutters for photo entrances, sparkles and chimes for "slay" and reveal words, soft or deep impacts for punch-ins, a matched swish pair for direction changes, a boing for comedic beats, a scribble for drawn annotations. Volumes 0.1–0.35, SFX never louder than the voice. Trim tails (`dur`) so nothing bleeds into a protected section.
 - **Progressive jump zooms** (liked): three instant, cumulative punch-ins on consecutive words (1.14 → 1.28 → 1.44, about the face), a short `thud` on each, reset at the next clip. Lower the caption under them if the zoomed face would reach it.
+- **Sparkle sound: at most 2 per video,** and only where a sparkle graphic is on screen. Repeated glitter reads as overused.
 - **Outfit clips stay minimal:** no annotations over a full-screen outfit; let the outfit speak.
 - **Photo sequences:** identical intervals between entrances (0.42s worked), each with a shutter.
 - **Keep untouched sections untouched** (e.g. the "TAKE IT OFF" clip). Verify by diffing frames and audio against the previous render.
