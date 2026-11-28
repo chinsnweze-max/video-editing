@@ -2,8 +2,8 @@
 """Turn a transcribe.py JSON into word-by-word "pop" captions (.ass) in my style.
 
 Usage:
+  python3 make_captions.py clip.json clip.ass                  # Ref B look (default)
   python3 make_captions.py clip.json clip.ass --preset clean   # Ref A look
-  python3 make_captions.py clip.json clip.ass --preset loud    # Ref B look
   options: --emph insane followers  (words drawn in the accent style)
            --emph-file words.txt     (one per line)
            --words-per-caption 1     (1-2; A groups short words, B is strictly 1)
@@ -34,7 +34,7 @@ def t(s):
 
 ap = argparse.ArgumentParser()
 ap.add_argument("transcript"); ap.add_argument("out")
-ap.add_argument("--preset", choices=PRESETS, default="clean")
+ap.add_argument("--preset", choices=PRESETS, default="loud")
 ap.add_argument("--emph", nargs="*", default=[]); ap.add_argument("--emph-file")
 ap.add_argument("--emph2", nargs="*", default=[], help="second accent (pink) words, loud preset")
 ap.add_argument("--words-per-caption", type=int, default=1)

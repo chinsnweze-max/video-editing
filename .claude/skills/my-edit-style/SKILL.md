@@ -10,7 +10,9 @@ Derived from two reference videos (Nov 2026), both 576x1024 (9:16), 30 fps, AAC 
 - **Ref A**: 2:27 "how to make boring content addictive". Polished, designed, graphic-heavy. Calm palette (warm beige plus one cream-yellow accent).
 - **Ref B**: 2:48 "the final cut ep.1 – beginners guide". Casual, high energy, frequent jump cuts, loud ALL-CAPS captions, pink and yellow accents.
 
-Both share one skeleton: a single locked-off talking head, word-by-word captions, a fast spoken delivery with almost no dead air, a hook in the first second, and a "follow along" CTA at the end. Where they differ, both options are listed below. **Ask me which one a video should lean towards** if it isn't obvious from the content: a tutorial or framework suggests A, a personal or chatty video suggests B.
+Both share one skeleton: a single locked-off talking head, word-by-word captions, a fast spoken delivery with almost no dead air, a hook in the first second, and a "follow along" CTA at the end.
+
+**Default: lean to Ref B.** Use B's jump cuts with framing changes, ALL-CAPS captions with yellow-serif and pink accents, lo-fi app-screenshot overlays and voice-only audio. Borrow from A only when I ask for it, or for one-off touches that B lacks (e.g. a top-of-frame title card that stays up through the hook). Where the tables below list both, the B column is the default.
 
 Items marked **(?)** are inferences I could not confirm from the files. Correct them in place.
 
@@ -20,7 +22,7 @@ Items marked **(?)** are inferences I could not confirm from the files. Correct 
 - 9:16 vertical. Deliver 1080x1920 (the references are 576x1024 TikTok downloads, so the source resolution is unknown).
 - One camera, one setup, filmed at home. Subject is centred, framed from the waist up (A) or the chest up (B), with a warm lamp or colourful wall art behind.
 - A has a visible lav/handheld mic in shot. That's fine; it isn't hidden.
-- **Zooms:** A has no zooms at all; the framing is identical for the whole video. B changes framing between jump cuts (subject size and position shift from cut to cut, e.g. 0:21.9→0:22.1, 0:34.3→0:34.5). **(?)** I can't tell whether these are digital punch-ins (about 110–120%) or separate takes filmed at different distances. Default: an alternating ~112% punch-in on every other jump cut (`tighten_gaps.py --punch 1.12`).
+- **Zooms:** A has no zooms at all; the framing is identical for the whole video. B changes framing between jump cuts (subject size and position shift from cut to cut, e.g. 0:21.9→0:22.1, 0:34.3→0:34.5). **(?)** I can't tell whether these are digital punch-ins (about 110–120%) or separate takes filmed at different distances. Default (B): an alternating ~112% punch-in on every other jump cut (`tighten_gaps.py --punch 1.12`).
 - No slow push-ins, Ken Burns moves or handheld shake were seen in either video.
 
 ## 2. Hook (first 0–3 s)
@@ -44,7 +46,7 @@ Items marked **(?)** are inferences I could not confirm from the files. Correct 
 | Hard cuts on the talking head | almost none detected; motion is carried by graphics | ~21 cuts/min, median shot **2.6 s**, shortest 0.07 s |
 | Visual change (any) | every ~4–6 s (graphic, card or B-roll) | every ~2–3 s (cut, punch, overlay) |
 
-- Default: **cut every pause longer than about 0.15 s** (`tighten_gaps.py --max-gap 0.15`). Remove breaths, "um"s and retakes. Never leave dead air before the first word.
+- Default (B): **cut every pause longer than about 0.15 s** (`tighten_gaps.py --max-gap 0.15`), aiming for a visible cut or punch every 2–3 s. Remove breaths, "um"s and retakes, but keep a short beat (up to ~1 s) after a joke or aside like "Duh, right?". Never leave dead air before the first word.
 - **(?)** 250–275 wpm is fast for natural speech. It could be the creator's natural pace, removed pauses, or a 1.1–1.2× speed-up. I measured speech rate, not playback speed.
 - A's jump cuts, if there are any, are invisible because the framing never changes. Cut detection found only graphic transitions. B's cuts are deliberately visible.
 
@@ -64,7 +66,7 @@ Common to both:
 | Accent 2 | — | pastel pink **(?)** ~#F6C1DC rounded bold lowercase, e.g. "so", "micro", "put together", "bye baddies 💘" |
 | Emphasis frequency | about 1 in 15–20 words | about 1 in 10 words |
 
-Script: `make_captions.py --preset clean|loud --emph word word --emph2 word`. Colours marked (?) were estimated by eye. Fonts are guesses: tell me the real names and I'll update the presets.
+Default preset is **`loud`** (B). Script: `make_captions.py [--preset loud|clean] --emph yellow-serif words --emph2 pink words`. Colours marked (?) were estimated by eye. Fonts are guesses: tell me the real names and I'll update the presets.
 
 ## 5. Graphics, B-roll and overlays
 B-roll is **literal and timed to the exact word**. It appears the moment the thing is said and leaves after the phrase, usually after **1.5–3 s**.
@@ -93,7 +95,7 @@ Transitions: **hard cuts everywhere**. The only soft transitions are A's blur di
 | Music bed | **Yes (high confidence):** constant bed about 6 dB under the voice, bass-heavy, never stops; between-word floor -24 dB | **No bed** (between-word floor -48 dB = room tone only) |
 | SFX | none clearly detected **(?)** | **(?)** probable pops/whooshes on text animations (the creator says she syncs SFX to animations), but not confirmed |
 
-Default finish: voice high-pass + compression, optional music bed ducked under the voice, normalise to **-14 LUFS / -1 dBTP** (`finish_audio.sh`). **(?)** Genre/mood of A's music bed: I can only say it is low and steady, not what kind of track it is.
+Default finish (B): **voice only, no music bed**; voice high-pass + compression, normalise to **-14 LUFS / -1 dBTP** (`finish_audio.sh` with no music argument). B's own file is at -27 LUFS, which is too quiet for the platforms, so I normalise anyway. The music-bed option is for A-style videos only. **(?)** Genre/mood of A's music bed: I can only say it is low and steady, not what kind of track it is.
 
 ## 7. Structure and ending
 1. Hook line plus title card (0–3 s)
@@ -112,9 +114,9 @@ S=.claude/skills/my-edit-style/scripts
 python3 $S/transcribe.py raw.mp4 raw                                 # raw.json/.srt + wpm + pause stats
 python3 $S/tighten_gaps.py raw.mp4 raw.json cut.mp4 --max-gap 0.15 [--punch 1.12]   # jump-cut
 python3 $S/transcribe.py cut.mp4 cut                                 # re-time words after cutting
-python3 $S/make_captions.py cut.json cut.ass --preset clean --emph interesting topic --width 1080 --height 1920
+python3 $S/make_captions.py cut.json cut.ass --emph insane followers --emph2 so micro --width 1080 --height 1920
 ffmpeg -i cut.mp4 -vf "ass=cut.ass:fontsdir=fonts" -c:a copy capt.mp4
-bash $S/finish_audio.sh capt.mp4 final.mp4 [music.mp3] [-20] [-14]
+bash $S/finish_audio.sh capt.mp4 final.mp4            # B default: voice only
 # Analyse/QA any video (including new references):
 python3 $S/detect_cuts.py final.mp4 --threshold 0.3                  # cuts/min, shot lengths
 python3 $S/contact_sheet.py final.mp4 sheets --every 2               # frame grid to eyeball
@@ -122,13 +124,12 @@ python3 $S/audio_profile.py final.mp4 --transcript cut.json          # LUFS, LRA
 ```
 The title cards, chapter cards, blur-text cards, meters and screen-recording overlays (section 5) are not automated. They are designed per video in an editor. Plan them from the transcript: mark the hook keyword, every "step N", every stat/number and every punchline.
 
-QA checklist before export: first word at 0.0 s · title card visible from frame 0 · no pause > 0.4 s (A) / > 1.2 s (B) · a visual change at least every 3–6 s · captions in the 60–67% band and clear of the bottom UI · ~-14 LUFS · CTA includes save + send + follow.
+QA checklist before export (B default): first word at 0.0 s · title card visible from frame 0 · no pause > 1.2 s · a cut, punch or overlay at least every ~3 s · ALL-CAPS captions at ~67% height, clear of the bottom UI, about 1 in 10 words accented · ~-14 LUFS, no music · CTA includes "follow along" plus a sign-off.
 
 ## Open questions (please correct)
-1. Which reference is closer to *your* default: A (clean/designed) or B (loud/jump-cut)? Or a blend?
-2. Exact caption fonts (A base, A accent, B base, B serif accent, B pink) and B's exact hex colours.
-3. Ref B framing changes: digital punch-ins or separate takes?
-4. Is the ~250–275 wpm pace natural or sped up?
-5. Ref A music: what kind of track, and roughly how loud relative to the voice? Do you use SFX on text pops?
-6. Do you want caption pop-in animation, or a plain cut-on?
-7. Editing app (CapCut? Ref B uses CapCut Pro) and export resolution/frame rate.
+1. Exact caption fonts (A base, A accent, B base, B serif accent, B pink) and B's exact hex colours.
+2. Ref B framing changes: digital punch-ins or separate takes?
+3. Is the ~250–275 wpm pace natural or sped up?
+4. Ref A music: what kind of track, and roughly how loud relative to the voice? Do you use SFX on text pops?
+5. Do you want caption pop-in animation, or a plain cut-on?
+6. Editing app (CapCut? Ref B uses CapCut Pro) and export resolution/frame rate.
