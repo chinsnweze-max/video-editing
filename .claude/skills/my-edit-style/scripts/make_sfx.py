@@ -4,9 +4,10 @@ on caption + pop-up entrances, quick airy swooshes on overlays and cuts, a ding 
 Nothing is sampled, so the files are free to use anywhere.
 
 Usage: python3 make_sfx.py OUTDIR
-Writes pop.wav, pop_hi.wav, click.wav, swoosh.wav, swipe.wav, ding.wav (48 kHz mono).
+Writes pop.wav, pop_hi.wav, click.wav, typing.wav (~1.6 s of keystrokes, trim to taste),
+typing_short.wav (0.5 s), swoosh.wav, swipe.wav, ding.wav (48 kHz mono).
 In CapCut you can use these (Audio > Extracted/Import) or its library equivalents:
-search "pop", "bubble pop", "click", "swoosh"/"whoosh", "ding".
+search "pop", "bubble pop", "click", "typing"/"keyboard", "swoosh"/"whoosh", "ding".
 """
 import os, sys, wave
 import numpy as np
@@ -51,7 +52,23 @@ c = rng.standard_normal(int(SR * 0.012)) * env(int(SR * 0.012), 0.0003, 0.002)
 save(f"{out}/click.wav", c + 0.5 * sweep(2600, 1800, 0.012) * env(len(c), 0.0003, 0.003))
 save(f"{out}/swoosh.wav", swoosh(0.35))
 save(f"{out}/swipe.wav", swoosh(0.16, 1500, 9000))
+def keystroke(bright):
+    n = int(SR * 0.035)
+    x = rng.standard_normal(n) * env(n, 0.0003, 0.004)                     # key contact
+    x += 0.6 * sweep(bright, bright * 0.7, 0.035) * env(n, 0.0003, 0.006)   # plastic tick
+    thock = int(SR * 0.012)                                                 # key bottoming out
+    x[thock:] += 0.5 * sweep(260, 180, (n - thock) / SR) * env(n - thock, 0.0005, 0.008)
+    return x
+def typing(dur):
+    y = np.zeros(int(SR * dur)); t = 0.02
+    while t < dur - 0.05:
+        k = keystroke(rng.uniform(1800, 3200)) * rng.uniform(0.55, 1.0)
+        i = int(t * SR); y[i:i + len(k)] += k[: len(y) - i]
+        t += rng.choice([rng.uniform(0.06, 0.11), rng.uniform(0.14, 0.24)], p=[0.8, 0.2])  # bursts + pauses
+    return y
+save(f"{out}/typing.wav", typing(1.6), peak_db=-4)
+save(f"{out}/typing_short.wav", typing(0.5), peak_db=-4)
 t = np.arange(int(SR * 0.7)) / SR
 save(f"{out}/ding.wav", (np.sin(2*np.pi*1318*t) + 0.4*np.sin(2*np.pi*2636*t) + 0.15*np.sin(2*np.pi*3954*t))
      * env(len(t), 0.002, 0.18), peak_db=-6)
-print(f"SFX kit -> {out}/ (pop, pop_hi, click, swoosh, swipe, ding)")
+print(f"SFX kit -> {out}/ (pop, pop_hi, click, typing, typing_short, swoosh, swipe, ding)")

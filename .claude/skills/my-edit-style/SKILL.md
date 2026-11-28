@@ -1,6 +1,6 @@
 ---
 name: my-edit-style
-description: My short-form vertical video editing style (TikTok/Reels/Shorts talking-head explainers), built from two reference videos and my own choices. I edit in CapCut. Use when editing, planning, captioning, cutting or reviewing a vertical talking-head video for me, or when asked to "edit in my style", add captions, tighten pacing, add sound effects, add B-roll/graphics, or finish audio. Includes scripts for transcription, jump cuts with punch-ins, styled word-by-word captions, an original SFX kit with automatic placement, audio finishing and QA (cut detection, contact sheets, loudness).
+description: My short-form vertical video editing style (TikTok/Reels/Shorts talking-head explainers), built from two reference videos and my own choices. I edit in CapCut. Use when editing, planning, captioning, cutting or reviewing a vertical talking-head video for me, or when asked to "edit in my style", add captions, tighten pacing, add sound effects, add B-roll/graphics, or finish audio. Includes look-alike fonts, overlay graphics and an SFX kit in assets/, a Remotion project, and scripts for transcription, jump cuts with punch-ins, styled word-by-word captions, an original SFX kit with automatic placement, audio finishing and QA (cut detection, contact sheets, loudness).
 ---
 
 # My edit style
@@ -17,7 +17,7 @@ Built from two reference videos (Nov 2026; both 576x1024, 9:16, 30 fps) plus my 
 4. **Pace: tight cuts first, and a slight speed-up only if it needs it** (1.05–1.10×, never more). Probably a bit of both in the reference.
 5. **Sound effects: yes, B-style**, wherever they fit naturally (pops on accent words and pop-ups, quick swooshes on overlays and the odd cut). They should never be on every word.
 6. **Caption animation: B-style.** Words hard-cut on, synced to speech. The flair comes from the font/colour switches, stacks that build and cascading pop-ups, not from bouncy text.
-7. **I edit in CapCut.** The scripts are for prep, previews and QA; the final assembly happens in CapCut (section 9).
+7. **I edit in CapCut.** The scripts are for prep, previews and QA; the final assembly happens in CapCut (section 10).
 
 Items still marked **(?)** are unconfirmed. Correct them in place.
 
@@ -53,16 +53,19 @@ Items still marked **(?)** are unconfirmed. Correct them in place.
 - **One word at a time**, hard cut-on at the word's start, held until the next word (or ≤0.6 s into a pause).
 - **Position:** centre, about **64%** of frame height (between A's 60% and B's 67%). Chest level, clear of the TikTok/Reels UI at the bottom and right.
 - **No box**, soft drop shadow, no outline.
-- **Base:** white, heavy rounded geometric sans, normal case, ~8% of frame height. Font: **(?)** Poppins ExtraBold–like (A's base). In CapCut, pick the closest heavy rounded sans.
+- **Base:** white, heavy geometric sans, normal case, ~8% of frame height. A's base looked **(?)** Poppins ExtraBold–like; the script currently uses **Inter Bold** as a stand-in (downloaded). Swap in Anton/Oswald if you want B's condensed caps as the base instead.
 - **Emphasis (~1 word in 10–12):** keywords, numbers, emotional words, punchlines. Always lowercase. Each new emphasis rotates to a different look:
 
-| Look | Colour | Font feel | Seen in |
+| Look | Colour | Look-alike font (in `assets/fonts`) | Seen in |
 |---|---|---|---|
-| Yellow serif | **(?)** ~#E8C77A | bold old-style serif, slightly bigger | B: "followers", "three weeks", "insane", "CapCut" |
-| Pink rounded | **(?)** ~#F6C1DC | heavy rounded sans | B: "so", "micro", "put together" |
-| Cream italic | #F4E17D (sampled) | high-contrast serif *italic* | A: "*interesting.*", "*reason*" |
-| Pink italic (numbers) | **(?)** ~#F8D4F0 | thin serif *italic* | B: "*1,000*" |
-| Caps (interjections) | white | condensed ALL CAPS (B's base, Anton-like) | B: "OKAY", "DUH", "SO" at the start of a sentence |
+| Yellow serif | **(?)** ~#E8C77A | **Fraunces Bold** | B: "followers", "three weeks", "insane", "CapCut" |
+| Pink rounded | **(?)** ~#F6C1DC | **Inter Bold** | B: "so", "micro", "put together" (also used for stacks) |
+| Cream italic | #F4E17D (sampled) | **Instrument Serif Italic** | A: "*interesting.*", "*reason*" |
+| Pink italic (numbers) | **(?)** ~#F8D4F0 | **Fraunces Bold Italic** | B: "*1,000*" |
+| Caps (interjections) | white | **Anton** (alt: **Oswald Bold**) | B: "OKAY", "DUH", "SO" at the start of a sentence |
+| Title/series card | pink | **Instrument Serif Italic** | B: "*the final cut*" |
+
+All fonts are look-alikes to test, not confirmed matches.
 
 - **Multi-word emphasis keeps one look** ("three weeks" both yellow).
 - **Repeated words stack:** "micro, micro, micro creator" builds one line per word above the face (~22% height) and clears together. This is automatic in `make_captions.py`.
@@ -98,7 +101,7 @@ Detected in B's audio (spectrogram), **medium confidence**:
 | Interjection caps word, base words | nothing | — |
 
 - **Levels:** SFX sit **~12–16 dB under the voice** (`--sfx-db -14`). They should be felt, not noticed. They stay short (<0.35 s), and each sound matches its animation length. The creator says in B: "you don't want your sound being longer than the animation or the animation being longer than the sound."
-- `make_sfx.py` synthesises an original kit (pop, pop_hi, click, swoosh, swipe, ding) that is free to use. CapCut's library equivalents work just as well: search "pop", "bubble", "click", "swoosh", "ding".
+- The kit is in **`assets/sfx/`**: pop, pop_hi, click, typing, typing_short, swoosh, swipe, ding. `make_sfx.py` synthesises them from scratch, so they're original and free to use anywhere. Typing works under on-screen text that types out, or a screen-recording of typing. CapCut's library equivalents work just as well: search "pop", "bubble", "click", "typing", "swoosh", "ding".
 
 ## 7. Audio finish
 - **Voice only, no music bed** (B). High-pass at 80 Hz, gentle compression, normalised to **-14 LUFS / -1 dBTP**, then add SFX on top (limited).
@@ -114,8 +117,20 @@ Detected in B's audio (spectrogram), **medium confidence**:
 6. **Signature sign-off** with a sticker and pop (B: "Bye, baddies 💘")
 - Don't recreate the TikTok watermark end card (last ~3 s of both references).
 
-## 9. Workflow
-Dependencies: `pip install faster-whisper numpy pillow`, plus ffmpeg. Whisper models download from huggingface.co (set `HF_HUB_DISABLE_XET=1` if downloads fail).
+## 9. Assets and tools in this repo
+| Path | What | Licence |
+|---|---|---|
+| `assets/fonts/` | Anton, Oswald (variable + Bold), Inter (variable + Bold), Fraunces (variable + Bold, Bold Italic), Instrument Serif (Regular, Italic) | SIL OFL 1.1 (licence files alongside); free for video, commercial use included |
+| `assets/graphics/` | hand-drawn white arrows ×6, sparkles (white, pink, outline), pink camera sticker; SVG + transparent PNG | arrows/sparkles: original (made by `remotion/scripts/make_graphics.mjs`); camera + outline sparkles: Lucide icons, ISC (licence included) |
+| `assets/sfx/` | pop, pop_hi, click, typing, typing_short, swoosh, swipe, ding (48 kHz WAV) | original, synthesised by `make_sfx.py` |
+| `remotion/` | Remotion 4.0.542 project (React) for animated overlays/captions; `StyleTest` composition shows the fonts, graphics and SFX | Remotion is free for individuals and companies of ≤3 people; larger companies need a paid licence |
+
+- Install the fonts on your computer to use them in CapCut: double-click each `.ttf` (use the static Bold files, not the `-VF` variable ones), or use CapCut's own font import if available.
+- Remotion: `cd remotion && npm ci`, then `npx remotion studio src/index.jsx` to preview, or render with `npx remotion render src/index.jsx StyleTest out/test.mp4`. In this cloud container add `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`. Assets are served from `../assets` (`staticFile("graphics/arrow_loop.png")`).
+- Regenerate graphics with `node remotion/scripts/make_graphics.mjs` (run from `remotion/`), and sounds with `python3 .claude/skills/my-edit-style/scripts/make_sfx.py assets/sfx`.
+
+## 10. Workflow
+Dependencies: FFmpeg, `pip install faster-whisper numpy pillow`, Node.js 18+ for Remotion. The Whisper "small" model downloads from huggingface.co on first use (set `HF_HUB_DISABLE_XET=1` if downloads fail).
 
 ```bash
 S=.claude/skills/my-edit-style/scripts
@@ -123,10 +138,9 @@ python3 $S/transcribe.py raw.mp4 raw                          # word timings, wp
 python3 $S/tighten_gaps.py raw.mp4 raw.json cut.mp4           # jump cuts + natural punch-ins [--speed 1.05]
 python3 $S/transcribe.py cut.mp4 cut                          # re-time words on the cut (cut.srt for CapCut)
 python3 $S/make_captions.py cut.json cut.ass --cues cut.cues.csv --auto-emph --emph "three weeks" insane
-ffmpeg -i cut.mp4 -vf "ass=cut.ass:fontsdir=fonts" -c:a copy capt.mp4
+ffmpeg -i cut.mp4 -vf "ass=cut.ass:fontsdir=assets/fonts" -c:a copy capt.mp4
 bash   $S/finish_audio.sh capt.mp4 fin.mp4                    # voice-only, -14 LUFS
-python3 $S/make_sfx.py sfx                                    # once: original SFX kit
-python3 $S/add_sfx.py fin.mp4 final.mp4 --kit sfx --cues cut.cues.csv --cuts cut.mp4.cuts.json [--manual extra.csv]
+python3 $S/add_sfx.py fin.mp4 final.mp4 --kit assets/sfx --cues cut.cues.csv --cuts cut.mp4.cuts.json [--manual extra.csv]
 # QA
 python3 $S/detect_cuts.py final.mp4                           # cuts/min, shot lengths
 python3 $S/contact_sheet.py final.mp4 sheets --every 1        # eyeball captions/framing
@@ -139,12 +153,12 @@ python3 $S/audio_profile.py final.mp4 --transcript cut.json   # LUFS, pauses
 2. Captions: Text → Auto captions, then correct the words. Set the base style (white heavy rounded sans, no box, soft shadow, about 64% height). `cut.srt` can also be imported as local captions.
 3. Emphasis: open `cut.cues.csv` (time, word, style) as a checklist. For each accent, select that word, change font and colour, and **turn OFF "Apply to all main captions"** first, or every caption changes. (This tip is from Ref B itself.)
 4. Animations: leave caption "In" animations off (hard cut-on). Build stacks by duplicating the text layer one word at a time. Pop-ups and overlays use a quick "Pop"/"Zoom in" entrance.
-5. SFX: drag `sfx/*.wav` (or library pops/swooshes) to the cue times. Match each sound's length to its animation's length (CapCut shows both), and keep them ~12–16 dB under the voice.
+5. SFX: drag `assets/sfx/*.wav` (or library pops/swooshes) to the cue times. Match each sound's length to its animation's length (CapCut shows both), and keep them ~12–16 dB under the voice.
 6. Export at 1080p, 30 fps. Check loudness: aim for ~-14 LUFS (or use `finish_audio.sh` on the export).
 
 **QA checklist:** first word at 0.0 s · title card from frame 0 · a cut, punch or overlay at least every ~3 s · no pause > ~1 s except deliberate beats · base captions in the A-style font at ~64%, accents ~1 in 10, no two accents in a row with the same look · SFX on accents at most every ~2 s, nothing louder than the voice · voice-only at ~-14 LUFS · ends with follow CTA plus sign-off.
 
 ## Open questions (please correct)
-1. Exact font names you want in CapCut (base and each accent) and exact hex colours. The current ones are guesses.
+1. Do the look-alike fonts read right once you test them? Should the base stay an A-style heavy sans (Inter Bold for now; A looked Poppins-like), or become Anton/Oswald? Exact hex colours are still guesses.
 2. Your own sign-off line and sticker (B's is "Bye, baddies 💘"; you'll want your own).
 3. Do you have a recurring series title/card, like B's "the final cut"?

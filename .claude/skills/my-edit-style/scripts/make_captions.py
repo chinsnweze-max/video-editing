@@ -20,19 +20,21 @@ Burn: ffmpeg -i cut.mp4 -vf "ass=cut.ass:fontsdir=fonts" -c:a copy capt.mp4
 The cue CSV (time,kind,text,style) feeds add_sfx.py and doubles as a CapCut
 checklist of where to change a caption's style and drop a sound effect.
 
-Fonts are referenced by name and libass falls back silently if missing:
-Poppins ExtraBold, Anton, DM Serif Display, Playfair Display (OFL, free).
+Fonts are referenced by name; pass fontsdir=assets/fonts when burning (libass falls
+back silently if a font is missing). Anton, Oswald, Inter, Fraunces, Instrument Serif (OFL).
 """
 import argparse, csv, json, re
 
 Y, P, PI, C = "&H007AC7E8", "&H00DCC1F6", "&H00F0D4F8", "&H007DE1F4"  # BGR: yellow #E8C77A, pink #F6C1DC, light pink #F8D4F0, cream #F4E17D
+# Fonts: look-alikes downloaded to assets/fonts (not confirmed matches). Burn with
+#   ffmpeg -vf "ass=cut.ass:fontsdir=assets/fonts"
 STYLES = {  # name: (font, size as fraction of height, colour, bold, italic)
-    "Base":      ("Poppins ExtraBold", 0.080, "&H00FFFFFF", 1, 0),
-    "Caps":      ("Anton",             0.100, "&H00FFFFFF", 0, 0),
-    "Serif":     ("DM Serif Display",  0.095, Y,  0, 0),   # B yellow serif ("followers", "three weeks")
-    "Pink":      ("Poppins ExtraBold", 0.090, P,  1, 0),   # B pink rounded ("SO", "micro")
-    "PinkItal":  ("Playfair Display",  0.095, PI, 0, 1),   # B pink italic ("1,000") - numbers
-    "CreamItal": ("Playfair Display",  0.095, C,  1, 1),   # A cream italic ("interesting.")
+    "Base":      ("Inter",            0.080, "&H00FFFFFF", 1, 0),   # A-style heavy sans (stand-in; A looked Poppins-like)
+    "Caps":      ("Anton",            0.100, "&H00FFFFFF", 0, 0),   # B main captions (alt: "Oswald" bold)
+    "Serif":     ("Fraunces",         0.095, Y,  1, 0),             # B yellow serif ("followers", "three weeks")
+    "Pink":      ("Inter",            0.090, P,  1, 0),             # B pink rounded ("SO", "micro")
+    "PinkItal":  ("Fraunces",         0.095, PI, 1, 1),             # B pink italic ("1,000") - numbers
+    "CreamItal": ("Instrument Serif", 0.105, C,  0, 1),             # A cream italic ("interesting.")
 }
 PRESETS = {
     "mine":  dict(base="Base", upper=False, accents=["Serif", "Pink", "CreamItal"], numbers="PinkItal",
@@ -132,7 +134,7 @@ while i < len(words):
     j = i
     while j + 1 < len(words) and words[j + 1]["n"] == w["n"] and len(w["n"]) > 2: j += 1
     if j > i:
-        run = words[i:j + 1]; st = st if st != PR["base"] else PR["accents"][rot % len(PR["accents"])]
+        run = words[i:j + 1]; st = st if st != PR["base"] else ("Pink" if "Pink" in PR["accents"] else PR["accents"][0])  # B stacks are pink
         end = (words[j + 1]["start"] if j + 1 < len(words) else run[-1]["end"]) + 0.5
         lh = int(STYLES[st][1] * H * 0.95); top = int(0.22 * H)
         for k, r in enumerate(run):
