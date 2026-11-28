@@ -156,6 +156,20 @@ python3 $S/audio_profile.py final.mp4 --transcript cut.json   # LUFS, pauses
 5. SFX: drag `assets/sfx/*.wav` (or library pops/swooshes) to the cue times. Match each sound's length to its animation's length (CapCut shows both), and keep them ~12–16 dB under the voice.
 6. Export at 1080p, 30 fps. Check loudness: aim for ~-14 LUFS (or use `finish_audio.sh` on the export).
 
+### Full edits with Remotion (`TalkingEdit`)
+`remotion/src/TalkingEdit.jsx` renders a whole edit from one props JSON over a pre-cut base
+video. It has these layers:
+- word captions in Anton caps, with pink Inter and pale-yellow Fraunces accents
+- the title card (Instrument Serif Italic, with sparkles and the camera sticker)
+- pop-up tiles (images or muted looping videos with a spring pop)
+- full-screen inserts
+- call-outs with hand-drawn arrows
+- SFX cues
+
+See `examples/cringe-predictions/` for the scripts that build the base video and the props,
+and for the lessons learned: frame-exact trims, mapping word timings through the cut
+timeline, and moving captions off important parts of inserted assets.
+
 **QA checklist:** first word at 0.0 s · title card from frame 0 · a cut, punch or overlay at least every ~3 s · no pause > ~1 s except deliberate beats · base captions in the A-style font at ~64%, accents ~1 in 10, no two accents in a row with the same look · SFX on accents at most every ~2 s, nothing louder than the voice · voice-only at ~-14 LUFS · ends with follow CTA plus sign-off.
 
 ## Open questions (please correct)
