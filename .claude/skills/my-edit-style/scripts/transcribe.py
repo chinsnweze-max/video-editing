@@ -18,6 +18,7 @@ def ts(t):
 ap = argparse.ArgumentParser()
 ap.add_argument("video"); ap.add_argument("out")
 ap.add_argument("--model", default="small")
+ap.add_argument("--no-vad", action="store_true", help="keep quiet/short speech (e.g. background voices)")
 a = ap.parse_args()
 
 model = WhisperModel(a.model, device="cpu", compute_type="int8")
@@ -25,7 +26,7 @@ model = WhisperModel(a.model, device="cpu", compute_type="int8")
 pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", a.video, "-vn", "-ac", "1", "-ar", "16000",
                       "-f", "s16le", "-"], capture_output=True, check=True).stdout
 audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
-segs, info = model.transcribe(audio, word_timestamps=True, vad_filter=True)
+segs, info = model.transcribe(audio, word_timestamps=True, vad_filter=not a.no_vad)
 out = {"language": info.language, "duration": info.duration, "segments": []}
 words = []
 for s in segs:
