@@ -1,89 +1,161 @@
 #!/usr/bin/env python3
-"""Turn a transcribe.py JSON into word-by-word "pop" captions (.ass) in my style.
+"""Turn a transcribe.py JSON into word-by-word captions (.ass) + an SFX/edit cue sheet.
+
+Default preset "mine": Ref A's base font (white heavy rounded sans) with Ref B's
+habit of switching font AND colour on emphasis words (yellow bold serif, pink
+rounded bold, pink italic serif for numbers, cream serif italic), plus a few
+punchy interjections ("okay", "duh", "so") in condensed caps. Words hard-cut on
+like Ref B (no scale animation); repeated words ("micro, micro, micro") build up
+as a stack above the face, exactly like Ref B.
 
 Usage:
-  python3 make_captions.py clip.json clip.ass                  # Ref B look (default)
-  python3 make_captions.py clip.json clip.ass --preset clean   # Ref A look
-  options: --emph insane followers  (words drawn in the accent style)
-           --emph-file words.txt     (one per line)
-           --words-per-caption 1     (1-2; A groups short words, B is strictly 1)
-           --y 0.62                  (vertical centre as fraction of height)
-Then burn:  ffmpeg -i clip.mp4 -vf "ass=clip.ass:fontsdir=fonts" -c:a copy out.mp4
+  python3 make_captions.py cut.json cut.ass [--cues cut.cues.csv]
+     --emph insane followers "three weeks"   # words/phrases to accent (phrases stay one style)
+     --emph-file words.txt                   # one word/phrase per line
+     --auto-emph                             # also accent numbers + strong end-of-sentence words
+     --preset mine|clean|loud                # clean = pure Ref A, loud = pure Ref B
+     --pop                                   # optional tiny scale-in instead of a hard cut-on
+     --width 1080 --height 1920
+Burn: ffmpeg -i cut.mp4 -vf "ass=cut.ass:fontsdir=fonts" -c:a copy capt.mp4
+The cue CSV (time,kind,text,style) feeds add_sfx.py and doubles as a CapCut
+checklist of where to change a caption's style and drop a sound effect.
 
-Fonts are referenced by name; if missing, libass falls back silently. Install
-(or drop into ./fonts): Poppins ExtraBold, Playfair Display Italic, Anton,
-DM Serif Display. These are GUESSES at the reference fonts -- see SKILL.md.
+Fonts are referenced by name and libass falls back silently if missing:
+Poppins ExtraBold, Anton, DM Serif Display, Playfair Display (OFL, free).
 """
-import argparse, json, re
+import argparse, csv, json, re
 
-PRESETS = {
-    # Ref A: white rounded geometric sans, lowercase, soft shadow; accent = cream-yellow serif italic
-    "clean": dict(base=("Poppins ExtraBold", 0.085, "&H00FFFFFF", False, False),
-                  accent=("Playfair Display", 0.095, "&H007DE1F4", True, False),  # #F4E17D
-                  outline=0, shadow=3, upper=False, pop=108, y=0.60),
-    # Ref B: white condensed ALL CAPS, shadow; accents = yellow serif lowercase / pink rounded
-    "loud":  dict(base=("Anton", 0.11, "&H00FFFFFF", False, False),
-                  accent=("DM Serif Display", 0.11, "&H007AC7E8", False, False),  # #E8C77A
-                  accent2=("Poppins ExtraBold", 0.11, "&H00DCC1F6", False, False),  # #F6C1DC pink
-                  outline=1, shadow=4, upper=True, pop=115, y=0.67),
+Y, P, PI, C = "&H007AC7E8", "&H00DCC1F6", "&H00F0D4F8", "&H007DE1F4"  # BGR: yellow #E8C77A, pink #F6C1DC, light pink #F8D4F0, cream #F4E17D
+STYLES = {  # name: (font, size as fraction of height, colour, bold, italic)
+    "Base":      ("Poppins ExtraBold", 0.080, "&H00FFFFFF", 1, 0),
+    "Caps":      ("Anton",             0.100, "&H00FFFFFF", 0, 0),
+    "Serif":     ("DM Serif Display",  0.095, Y,  0, 0),   # B yellow serif ("followers", "three weeks")
+    "Pink":      ("Poppins ExtraBold", 0.090, P,  1, 0),   # B pink rounded ("SO", "micro")
+    "PinkItal":  ("Playfair Display",  0.095, PI, 0, 1),   # B pink italic ("1,000") - numbers
+    "CreamItal": ("Playfair Display",  0.095, C,  1, 1),   # A cream italic ("interesting.")
 }
+PRESETS = {
+    "mine":  dict(base="Base", upper=False, accents=["Serif", "Pink", "CreamItal"], numbers="PinkItal",
+                  punch="Caps", y=0.64, shadow=3),
+    "clean": dict(base="Base", upper=False, accents=["CreamItal"], numbers="CreamItal", punch=None, y=0.60, shadow=3),
+    "loud":  dict(base="Caps", upper=True, accents=["Serif", "Pink"], numbers="PinkItal", punch=None, y=0.67, shadow=4),
+}
+PUNCH = {"okay", "ok", "duh", "so", "wait", "literally", "actually", "obviously", "bye", "yes", "no", "insane"}
+STOP = set("the a an and or but so to of in on at for with is are was were be been it this that you your i me my we "
+           "they them he she his her its just like really very can do did does have has had not what when then than "
+           "there their about into from up out if as by all any some more most also because".split())
+
+ap = argparse.ArgumentParser()
+ap.add_argument("transcript"); ap.add_argument("out")
+ap.add_argument("--preset", choices=PRESETS, default="mine")
+ap.add_argument("--emph", nargs="*", default=[]); ap.add_argument("--emph-file")
+ap.add_argument("--auto-emph", action="store_true")
+ap.add_argument("--no-punch", action="store_true", help="never switch interjections to condensed caps")
+ap.add_argument("--pop", action="store_true")
+ap.add_argument("--cues"); ap.add_argument("--y", type=float)
+ap.add_argument("--width", type=int, default=1080); ap.add_argument("--height", type=int, default=1920)
+a = ap.parse_args()
+PR = PRESETS[a.preset]; W, H = a.width, a.height
+ybase = int((a.y or PR["y"]) * H)
+norm = lambda w: re.sub(r"[^\w']", "", w.lower())
+
+phrases = [x for x in a.emph]
+if a.emph_file: phrases += [l.strip() for l in open(a.emph_file) if l.strip()]
+phrases = sorted({tuple(norm(w) for w in p.split()) for p in phrases}, key=len, reverse=True)
+
+words = [dict(w) for s in json.load(open(a.transcript))["segments"] for w in s["words"]]
+# merge split tokens: "1" + ",000" -> "1,000"; stray punctuation joins the previous word
+merged = []
+for w in words:
+    tx = w["word"].strip()
+    if merged and (re.fullmatch(r"[,.]\d+%?|[^\w]+", tx)):
+        merged[-1]["word"] += tx; merged[-1]["end"] = w["end"]
+    else: merged.append(w)
+words = merged
+for w in words: w["n"] = norm(w["word"]); w["txt"] = w["word"].strip()
+
+# --- mark emphasis spans (phrase-aware) ---
+emph = [None] * len(words)            # span id per word
+sid = 0
+i = 0
+while i < len(words):
+    hit = next((p for p in phrases if tuple(x["n"] for x in words[i:i + len(p)]) == p), None)
+    if hit:
+        for k in range(len(hit)): emph[i + k] = sid
+        sid += 1; i += len(hit); continue
+    i += 1
+if a.auto_emph:
+    last = -99
+    for i, w in enumerate(words):
+        isnum = bool(re.search(r"\d", w["n"]))
+        end_of_sentence = w["txt"][-1:] in ".!?" and len(w["n"]) >= 6 and w["n"] not in STOP
+        if emph[i] is None and (isnum or end_of_sentence) and i - last >= 8:   # cap ~1 in 8-10 words
+            emph[i] = sid; sid += 1; last = i
+
+# --- choose a style per word ---
+styles, rot, prev_span, prev_style = [], 0, None, None
+for i, w in enumerate(words):
+    if emph[i] is not None:
+        if emph[i] == prev_span: st = prev_style                       # phrase keeps one look
+        elif re.search(r"\d", w["n"]): st = PR["numbers"]
+        else:
+            st = PR["accents"][rot % len(PR["accents"])]; rot += 1     # rotate so accents never repeat back-to-back
+        prev_span, prev_style = emph[i], st
+    elif PR["punch"] and not a.no_punch and w["n"] in PUNCH and (i == 0 or words[i-1]["txt"][-1:] in ".,!?"):
+        st = PR["punch"]                                               # sentence-initial interjection
+    else:
+        st = PR["base"]
+    styles.append(st)
 
 def t(s):
     h, r = divmod(max(s, 0), 3600); m, r = divmod(r, 60)
     return f"{int(h)}:{int(m):02d}:{r:05.2f}"
 
-ap = argparse.ArgumentParser()
-ap.add_argument("transcript"); ap.add_argument("out")
-ap.add_argument("--preset", choices=PRESETS, default="loud")
-ap.add_argument("--emph", nargs="*", default=[]); ap.add_argument("--emph-file")
-ap.add_argument("--emph2", nargs="*", default=[], help="second accent (pink) words, loud preset")
-ap.add_argument("--words-per-caption", type=int, default=1)
-ap.add_argument("--y", type=float); ap.add_argument("--width", type=int, default=1080)
-ap.add_argument("--height", type=int, default=1920)
-a = ap.parse_args()
-P = PRESETS[a.preset]; W, H = a.width, a.height
-y = int((a.y or P["y"]) * H)
-norm = lambda w: re.sub(r"[^\w']", "", w.lower())
-emph = {norm(w) for w in a.emph}
-if a.emph_file: emph |= {norm(l) for l in open(a.emph_file) if l.strip()}
-emph2 = {norm(w) for w in a.emph2}
-
-def style(name, spec):
-    font, size, col, italic, _ = spec
+def sline(name, spec):
+    font, size, col, bold, ital = spec
     return (f"Style: {name},{font},{int(size*H)},{col},&H000000FF,&H00000000,&H64000000,"
-            f"-1,{-1 if italic else 0},0,0,100,100,0,0,1,{P['outline']},{P['shadow']},5,40,40,0,1")
+            f"{-bold},{-ital},0,0,100,100,0,0,1,0,{PR['shadow']},5,40,40,0,1")
 
-lines = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 2", "",
-         "[V4+ Styles]",
-         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
-         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
-         "Alignment, MarginL, MarginR, MarginV, Encoding",
-         style("Base", P["base"]), style("Accent", P["accent"])]
-if "accent2" in P: lines.append(style("Accent2", P["accent2"]))
-lines += ["", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+out = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 2", "",
+       "[V4+ Styles]",
+       "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, "
+       "Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, "
+       "MarginL, MarginR, MarginV, Encoding"] + [sline(k, v) for k, v in STYLES.items()]
+out += ["", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+cues = []
+anim = "\\fscx112\\fscy112\\t(0,70,\\fscx100\\fscy100)" if a.pop else ""
 
-words = [w for s in json.load(open(a.transcript))["segments"] for w in s["words"]]
-groups, i = [], 0
+i = 0
 while i < len(words):
-    g = [words[i]]; i += 1
-    # group a short word with the next one (A-style "if you're", "but nobody's")
-    while (len(g) < a.words_per_caption and i < len(words) and norm(g[-1]["word"]) not in emph
-           and norm(words[i]["word"]) not in emph and words[i]["start"] - g[-1]["end"] < 0.15):
-        g.append(words[i]); i += 1
-    groups.append(g)
+    w, st = words[i], styles[i]
+    # repeated word run ("micro, micro, micro") -> stack that builds line by line above the face
+    j = i
+    while j + 1 < len(words) and words[j + 1]["n"] == w["n"] and len(w["n"]) > 2: j += 1
+    if j > i:
+        run = words[i:j + 1]; st = st if st != PR["base"] else PR["accents"][rot % len(PR["accents"])]
+        end = (words[j + 1]["start"] if j + 1 < len(words) else run[-1]["end"]) + 0.5
+        lh = int(STYLES[st][1] * H * 0.95); top = int(0.22 * H)
+        for k, r in enumerate(run):
+            txt = r["txt"].strip(",.!?").lower()
+            out.append(f"Dialogue: 1,{t(r['start'])},{t(end)},{st},,0,0,0,,{{\\pos({W//2},{top + k*lh}){anim}}}{txt}")
+            cues.append((r["start"], "stack", txt, st))
+        i = j + 1; continue
+    nxt = words[i + 1]["start"] if i + 1 < len(words) else w["end"] + 0.3
+    end = min(nxt, w["end"] + 0.6)
+    txt = w["txt"]
+    if st in ("Caps",) or (st == PR["base"] and PR["upper"]): txt = txt.upper()
+    elif st != PR["base"]: txt = txt.lower() if not re.search(r"\d", txt) else txt
+    out.append(f"Dialogue: 0,{t(w['start'])},{t(end)},{st},,0,0,0,,{{\\pos({W//2},{ybase}){anim}}}{txt}")
+    if st != PR["base"]:
+        new_span = emph[i] is None or i == 0 or emph[i] != emph[i - 1]
+        if new_span: cues.append((w["start"], "accent" if st != "Caps" else "punch", txt, st))
+    i += 1
 
-pop = P["pop"]
-for k, g in enumerate(groups):
-    start = g[0]["start"]
-    nxt = groups[k + 1][0]["start"] if k + 1 < len(groups) else g[-1]["end"] + 0.3
-    end = min(nxt, g[-1]["end"] + 0.6)   # hold through tiny gaps, clear on real pauses
-    text = " ".join(w["word"].strip() for w in g)
-    key = norm(text)
-    st = "Accent" if key in emph else "Accent2" if (key in emph2 and "accent2" in P) else "Base"
-    if P["upper"] and st == "Base": text = text.upper()
-    if st != "Base": text = text.lower()
-    # pop-in: start slightly large, settle to 100% in 80 ms
-    anim = f"{{\\pos({W//2},{y})\\fscx{pop}\\fscy{pop}\\t(0,80,\\fscx100\\fscy100)}}"
-    lines.append(f"Dialogue: 0,{t(start)},{t(end)},{st},,0,0,0,,{anim}{text}")
-open(a.out, "w").write("\n".join(lines) + "\n")
-print(f"{len(groups)} captions -> {a.out} (preset={a.preset})")
+open(a.out, "w").write("\n".join(out) + "\n")
+if a.cues:
+    with open(a.cues, "w", newline="") as f:
+        cw = csv.writer(f); cw.writerow(["time", "kind", "text", "style"])
+        for c in cues: cw.writerow([f"{c[0]:.3f}", *c[1:]])
+n_acc = sum(1 for c in cues if c[1] == "accent")
+print(f"{len(words)} words, {n_acc} accents (1 per {len(words)/max(n_acc,1):.0f} words), "
+      f"{len(cues)} cues -> {a.out}" + (f", {a.cues}" if a.cues else ""))
