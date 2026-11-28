@@ -4,7 +4,7 @@ import json
 exec(open("build_props.py").read().split("# ---- grouping")[0])      # -> W (corrected words), TL, total, J0, J1, find, replace
 
 # ---------- extra caption corrections ----------
-replace(["And", "if", "that", "makes", "sense"], ["whether", "that", "made", "sense"])
+replace(["And", "if", "that", "makes", "sense"], ["if", "that", "made", "sense"])
 FACE = json.load(open("face.json"))["faces"]
 def face(t):
     i = min(len(FACE) - 1, max(0, int(round(t * 30)))); return FACE[i]
@@ -89,6 +89,17 @@ decor.append(dict(type="text", text="me", style="yellow", size=160, x=0.8, y=yb 
 decor.append(dict(type="flipArrow", cx=0.5, cy=yb + 0.05, w=0.30, at1=w_her["start"], at2=w_me["start"], end=row_end))
 S(w_her["start"], "swish_back", 0.22); S(w_me["start"], "swish_fwd", 0.22)
 
+# "the exact same thing": three cumulative instant jump-zooms toward the face, a thud on each, reset at the next clip
+w_ex = at(["exact", "same", "thing"]); k3 = W.index(w_ex); trio = W[k3:k3 + 3]
+reset = [t["out"] for t in TL if t["out"] > trio[-1]["start"]][0]          # next clip boundary
+ox, oy = face_center(w_ex["start"])
+ZOOMS = [1.14, 1.28, 1.44]
+for j, (w, z) in enumerate(zip(trio, ZOOMS)):
+    until = trio[j + 1]["start"] if j + 1 < 3 else reset
+    camera.append(dict(start=w["start"], end=w["start"] + 0.001, from_=z, to=z, ease="snap", until=until, ox=ox, oy=oy))
+    S(w["start"], "thud", [0.3, 0.34, 0.38][j], dur=0.25)
+ZOOM_CAPS = {round(w["start"], 3): (z, ox, oy) for w, z in zip(trio, ZOOMS)}
+
 # "what I'm wearing right now" (part 3): stacked mixed type + underline + step punch-in + shutter
 w_what = at(["what", "i'm", "wearing", "right", "now"], after=20); k = W.index(w_what)
 w_wear, w_right, w_now = W[k + 2], W[k + 3], W[k + 4]
@@ -102,12 +113,8 @@ S(w_wear["start"], "shutter", 0.26); S(w_now["start"], "scribble", 0.1)
 ox, oy = face_center(w_right["start"])
 camera.append(dict(start=w_right["start"], end=w_right["start"] + 0.1, from_=1.0, to=1.08, ease="snap", until=nxt_start(w_now) + 0.6, ox=ox, oy=oy))
 
-# shorts full-screen: swipe in, handwritten "the combo" pointing at the boots
+# shorts full-screen: swipe in, otherwise minimal (let the outfit speak)
 S(sh0 - 0.05, "swipe", 0.2)
-w_combo = at(["combo"], after=sh0)
-decor.append(dict(type="text", text="the combo", style="hand", size=100, x=0.76, y=0.53, rotate=-8, appear=w_combo["start"], anim="pop", end=sh1))
-decor.append(dict(type="arrow", pts=[[0.78, 0.565], [0.76, 0.64], [0.68, 0.72]], appear=w_combo["start"] + 0.1, draw=0.25, end=sh1, width=7))
-S(w_combo["start"], "scribble", 0.1)
 S(at(["silhouette"])["start"], "sparkle", 0.16)
 
 # "questioning proportions?" : stacked + tilt + comedic boing
@@ -170,6 +177,9 @@ while k < len(W):
     if style == "caps": txt = txt.rstrip(",.")
     else: txt = txt.strip(",.?! ")
     c = dict(text=txt, start=round(s, 3), end=round(end, 3), style=style, y=cap_y(s, end), scale=0.62 if g_on <= s < g_off else 1)
+    if round(s, 3) in ZOOM_CAPS:
+        z, zx, zy = ZOOM_CAPS[round(s, 3)]; fb = face_bottom(s, end)
+        c["y"] = round(min(0.85, max(c["y"], zy + (fb - zy) * z + 0.03 + 0.095 / 2)), 3)
     if style != "caps" and not J0 <= s < J1: c["anim"] = "slam" if txt == "change" else "pop"; c["size"] = 200 if txt == "change" else None
     if c.get("size") is None: c.pop("size", None)
     caps.append(c); k += n

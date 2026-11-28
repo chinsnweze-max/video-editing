@@ -7,7 +7,7 @@ Usage: python3 make_sfx.py OUTDIR
 Writes pop.wav, pop_hi.wav, click.wav, typing.wav (~1.6 s of keystrokes, trim to taste),
 typing_short.wav (0.5 s), swoosh.wav, swipe.wav, ding.wav, shutter(_b).wav, sparkle.wav, chime.wav,
 impact_soft.wav, impact_deep.wav, boing.wav, swish_back.wav + swish_fwd.wav (matched pair),
-whoosh_soft.wav (rise), scribble.wav (marker) (48 kHz mono).
+whoosh_soft.wav (rise), scribble.wav (marker), thud.wav (jump-zoom hit) (48 kHz mono).
 In CapCut you can use these (Audio > Extracted/Import) or its library equivalents:
 search "pop", "bubble pop", "click", "typing"/"keyboard", "swoosh"/"whoosh", "ding".
 """
@@ -122,4 +122,10 @@ save(f"{out}/scribble.wav", scribble(), peak_db=-8)
 t = np.arange(int(SR * 0.7)) / SR
 save(f"{out}/ding.wav", (np.sin(2*np.pi*1318*t) + 0.4*np.sin(2*np.pi*2636*t) + 0.15*np.sin(2*np.pi*3954*t))
      * env(len(t), 0.002, 0.18), peak_db=-6)
+def thud(f0=150, f1=48, dur=0.2):                                     # short punchy thud for jump zooms
+    n = int(SR * dur)
+    body = sweep(f0, f1, dur) * env(n, 0.0008, 0.045)
+    click = bandnoise(n, 300, 4000) * env(n, 0.0003, 0.004) * 0.5
+    return np.tanh(2.2 * (body + click))                                    # a little saturation for punch
+save(f"{out}/thud.wav", thud(), peak_db=-3)
 print(f"SFX kit -> {out}/: " + ", ".join(sorted(f[:-4] for f in os.listdir(out) if f.endswith(".wav"))))

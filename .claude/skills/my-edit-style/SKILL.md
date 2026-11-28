@@ -122,7 +122,7 @@ Detected in B's audio (spectrogram), **medium confidence**:
 |---|---|---|
 | `assets/fonts/` | Anton, Oswald (variable + Bold), Inter (variable + Bold, Black), Fraunces (variable + Bold, Bold Italic, Black), Instrument Serif (Regular, Italic), Caveat (variable + Bold, handwritten) | SIL OFL 1.1 (licence files alongside); free for video, commercial use included |
 | `assets/graphics/` | hand-drawn white arrows ×6, sparkles (white, pink, outline), pink camera sticker; SVG + transparent PNG | arrows/sparkles: original (made by `remotion/scripts/make_graphics.mjs`); camera + outline sparkles: Lucide icons, ISC (licence included) |
-| `assets/sfx/` | pop, pop_hi, click, typing, typing_short, swoosh, swipe, ding, shutter, shutter_b, sparkle, chime, impact_soft, impact_deep, boing, swish_back, swish_fwd, whoosh_soft, scribble (48 kHz WAV) | original, synthesised by `make_sfx.py` |
+| `assets/sfx/` | pop, pop_hi, click, typing, typing_short, swoosh, swipe, ding, shutter, shutter_b, sparkle, chime, impact_soft, impact_deep, boing, swish_back, swish_fwd, whoosh_soft, scribble, thud (48 kHz WAV) | original, synthesised by `make_sfx.py` |
 | `remotion/` | Remotion 4.0.542 project (React) for animated overlays/captions; `StyleTest` composition shows the fonts, graphics and SFX | Remotion is free for individuals and companies of ≤3 people; larger companies need a paid licence |
 
 - Install the fonts on your computer to use them in CapCut: double-click each `.ttf` (use the static Bold files, not the `-VF` variable ones), or use CapCut's own font import if available.
@@ -176,6 +176,8 @@ timeline, and moving captions off important parts of inserted assets.
 - **Face-aware placement:** `track_face.py`. Each caption's top clears the chin by ~3% of the frame height (default y 0.62, never below 0.80). Sections where the face is close get a lower base (0.68).
 - **Camera:** purposeful animated zooms about the face: a snap punch-in on an emphasised word ("hate", "change" up to 1.3×), a step-in on "right now", a slow push to accentuate a lean-in, a gentle push on the ending. Flatten any fixed zoom under an animated move.
 - **Sound:** vary it. Shutters for photo entrances, sparkles and chimes for "slay" and reveal words, soft or deep impacts for punch-ins, a matched swish pair for direction changes, a boing for comedic beats, a scribble for drawn annotations. Volumes 0.1–0.35, SFX never louder than the voice. Trim tails (`dur`) so nothing bleeds into a protected section.
+- **Progressive jump zooms** (liked): three instant, cumulative punch-ins on consecutive words (1.14 → 1.28 → 1.44, about the face), a short `thud` on each, reset at the next clip. Lower the caption under them if the zoomed face would reach it.
+- **Outfit clips stay minimal:** no annotations over a full-screen outfit; let the outfit speak.
 - **Photo sequences:** identical intervals between entrances (0.42s worked), each with a shutter.
 - **Keep untouched sections untouched** (e.g. the "TAKE IT OFF" clip). Verify by diffing frames and audio against the previous render.
 - **Readability:** accent words stay on screen at least 0.4s; a word that straddles a cut can vanish (e.g. "conclusion"), so hold it in a block.
