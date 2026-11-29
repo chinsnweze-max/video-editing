@@ -185,6 +185,7 @@ timeline, and moving captions off important parts of inserted assets.
   - **One elegant font for everything** (title and captions: Instrument Serif caps, ivory). Switching fonts on emphasis words looks cheap in this mode. Emphasise only a genuine punchline number (e.g. "18") with soft gold in the same font.
   - **Title fills the screen:** each line sized to the full width, stacked from the top down to about 76% height (above TikTok's caption area). No speaking captions under it; it disappears when the hook ends.
   - **B-roll follows the words, not just the first mention:** a product montage holds on each action (freeze the last frame) until the next spoken cue, and lasts the whole passage about it. Each action lands on its own phrase ("the one I'm currently using" = bottle 4; "the emergency supply" = the box).
+  - **Never freeze-frame B-roll to fill time.** Ask for (or use) the raw, uncut takes and let real footage play: resting shots between actions, cutting away while a hand is still on the product.
   - **Land the joke's B-roll early:** be on it before the setup line ("I literally loved it to the point of…"), not on the punch word.
   - **Product name and price** appear in simple text in the same font when the product is first shown, with a soft top gradient for legibility.
 - **Per-take gain:** measure each raw take and set its own gain to about -14 LUFS before mixing.

@@ -86,6 +86,8 @@ while k < len(W):
     if s < TITLE_END: k += 1; continue                       # full-screen title: no speaking captions under it
     if key == "18":
         c = dict(**{**CAP, "size": 190, "color": GOLD}, text="18")
+    elif key == "decapitation":
+        c = dict(**{**CAP, "color": GOLD}, text="decapitation")
     else:
         c = dict(**CAP, text=w["t"].rstrip(",."))
     c.update(start=round(s, 3), end=round(end, 3), y=cap_y(s, end))
@@ -101,13 +103,13 @@ caps = sorted(caps, key=lambda c: c["start"])
 # very short plain words join the next plain word ("MY NAME", "I LITERALLY") instead of flashing for a frame
 merged = []
 for c in caps:
-    if merged and merged[-1]["text"] != "18" and c["text"] != "18" and merged[-1]["end"] - merged[-1]["start"] < 0.1 \
+    if merged and merged[-1]["text"] not in ("18", "decapitation") and c["text"] not in ("18", "decapitation") and merged[-1]["end"] - merged[-1]["start"] < 0.1 \
             and len(merged[-1]["text"]) + len(c["text"]) <= 12 and norm(c["text"]) not in ("one", "two", "three"):
         m = merged[-1]; m["text"] = m["text"] + " " + c["text"]; m["end"] = c["end"]
     else: merged.append(c)
 caps = merged
 for j, c in enumerate(caps[:-1]):                            # emphasis words readable ~0.45 s, never swallowing the next word
-    if c["text"] == "18" and c["end"] - c["start"] < 0.45:
+    if c["text"] in ("18", "decapitation") and c["end"] - c["start"] < 0.45:
         nx = caps[j + 1]; c["end"] = round(min(c["start"] + 0.45, nx["end"] - 0.12), 3)
         if nx["start"] < c["end"]: nx["start"] = c["end"]
 caps = [c for c in caps if c["end"] - c["start"] > 0.03]
