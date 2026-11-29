@@ -653,7 +653,7 @@
    "color": "#FBF5E8",
    "tshadow": "0 2px 10px rgba(30,20,10,0.7), 0 0 3px rgba(30,20,10,0.55), 0 0 22px rgba(30,20,10,0.35)",
    "size": 160,
-   "text": "I thought",
+   "text": "I doubt",
    "start": 15.686,
    "end": 15.866,
    "y": 0.64
@@ -1806,7 +1806,7 @@
      "upper": true,
      "k": 0.62,
      "tracking": 3,
-     "color": "#FBF5E8",
+     "color": "#EBA39A",
      "tshadow": "0 2px 10px rgba(30,20,10,0.7), 0 0 3px rgba(30,20,10,0.55), 0 0 22px rgba(30,20,10,0.35)",
      "size": 130,
      "text": "chased down.",
@@ -1861,6 +1861,15 @@
      "tshadow": "0 2px 10px rgba(30,20,10,0.7), 0 0 3px rgba(30,20,10,0.55), 0 0 22px rgba(30,20,10,0.35)",
      "size": 120,
      "text": "\u201cthat girl\u201d price tag",
+     "spans": [
+      {
+       "text": "\u201cthat girl\u201d",
+       "color": "#EBA39A"
+      },
+      {
+       "text": " price tag"
+      }
+     ],
      "appear": 31.406,
      "gap": 4
     }
@@ -1996,8 +2005,51 @@
    "end": 13.833
   }
  ],
- "camera": [],
+ "camera": [
+  {
+   "start": 6.213,
+   "end": 6.214,
+   "ease": "snap",
+   "until": 6.393,
+   "ox": 0.5,
+   "oy": 0.33,
+   "from": 1.08,
+   "to": 1.08
+  },
+  {
+   "start": 6.393,
+   "end": 6.394,
+   "ease": "snap",
+   "until": 6.733,
+   "ox": 0.5,
+   "oy": 0.33,
+   "from": 1.17,
+   "to": 1.17
+  }
+ ],
  "sfx": [
+  {
+   "t": 6.213,
+   "name": "pop",
+   "volume": 0.16,
+   "dur": 0.2
+  },
+  {
+   "t": 6.393,
+   "name": "pop_hi",
+   "volume": 0.16,
+   "dur": 0.2
+  },
+  {
+   "t": 9.313,
+   "name": "chime",
+   "volume": 0.13
+  },
+  {
+   "t": 9.333,
+   "name": "sparkle",
+   "volume": 0.11
+  },
   {
    "t": 12.153,
    "name": "spray_real",

@@ -51,7 +51,7 @@ const Text = ({ it, width }) => {
       fontSize: size, lineHeight: it.lineHeight || 0.98, color: it.color || s.color, textShadow: it.shadow === false ? "none" : (s.tshadow || SHADOW),
       letterSpacing: it.tracking ?? (s.upper ? 1 : 0), whiteSpace: "nowrap", opacity: e.opacity,
       transform: `translate(${it.dx || 0}px, ${it.dy || 0}px) rotate(${it.rotate || 0}deg) ${e.transform}`,
-      transformOrigin: "center", marginTop: it.gap || 0 }}>{text}</div>
+      transformOrigin: "center", marginTop: it.gap || 0 }}>{it.spans ? it.spans.map((sp, i) => <span key={i} style={sp.color ? { color: sp.color } : undefined}>{s.upper ? sp.text.toUpperCase() : sp.text}</span>) : text}</div>
   );
 };
 

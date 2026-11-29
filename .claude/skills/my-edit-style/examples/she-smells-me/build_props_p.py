@@ -27,10 +27,10 @@ def fix(old, new, after=0):
         s, e = W[i]["start"], W[i + n - 1]["end"]; d = (e - s) / len(new)
         W[i:i + n] = [dict(t=x, start=round(s + k * d, 3), end=round(s + (k + 1) * d, 3)) for k, x in enumerate(new)]
 fix(["now", "will"], ["that", "will"], after=9)        # "Amazon Finds that will get you chased down"
-fix(["base", "was", "a", "checking"], ["Bezos", "was", "checking"]); fix(["undag"], ["on", "deck"]); fix(["the", "competition"], ["decapitation."])
+fix(["base", "was", "a", "checking"], ["Bezos", "was", "checking"]); fix(["thought", "bezos"], ["doubt", "Bezos"]); fix(["undag"], ["on", "deck"]); fix(["the", "competition"], ["decapitation."])
 
 # ---- palette & type ----
-IVORY, CREAM, GOLD, SOFTGOLD = "#FBF5E8", "#F3E7CF", "#E6CB86", "#D9B970"
+IVORY, CREAM, GOLD, SOFTGOLD, SOFTRED = "#FBF5E8", "#F3E7CF", "#E6CB86", "#D9B970", "#EBA39A"
 SOFT_SHADOW = "0 2px 10px rgba(30,20,10,0.55), 0 0 2px rgba(30,20,10,0.4)"
 SERIF_CAPS_SHADOW = "0 2px 10px rgba(30,20,10,0.7), 0 0 3px rgba(30,20,10,0.55), 0 0 22px rgba(30,20,10,0.35)"
 CAP = dict(style="caps", fontFamily="Instrument Serif", fontWeight=400, fontStyle="normal", upper=True, k=0.62, tracking=3,
@@ -65,14 +65,14 @@ th = W[kk + 2]; ch = at(["chased", "down"]); dn = W[W.index(ch) + 1]
 block(am["start"], nxt(dn), [
     dict(**{**CAP, "size": 150}, text="Amazon Finds", appear=am["start"]),
     dict(**{**CAP, "size": 82, "tracking": 6}, text="that will get you", appear=th["start"], gap=6),
-    dict(**{**CAP, "size": 130}, text="chased down.", appear=ch["start"], gap=4)], h=0.2)
+    dict(**{**CAP, "size": 130, "color": SOFTRED}, text="chased down.", appear=ch["start"], gap=4)], h=0.2)
 
 # ending over the mirror shot, same font
 tg = at(["that", "girl", "without"]); kk = W.index(tg); wo = W[kk + 2]; tg2 = W[kk + 4]
 block(tg["start"], total, [
     dict(**{**CAP, "size": 140}, text="that girl", appear=tg["start"]),
     dict(**{**CAP, "size": 82, "tracking": 6}, text="without the", appear=wo["start"], gap=6),
-    dict(**{**CAP, "size": 120}, text="“that girl” price tag", appear=tg2["start"], gap=4)], h=0.2)
+    dict(**{**CAP, "size": 120}, text="“that girl” price tag", spans=[dict(text="“that girl”", color=SOFTRED), dict(text=" price tag")], appear=tg2["start"], gap=4)], h=0.2)
 
 # ---- plain captions (one word at a time), a few serif-gold emphasis words ----
 
@@ -119,6 +119,13 @@ inserts = [dict(type="video", src=f"media/{k}.mp4", start=v["start"], end=v["end
 
 # ---- sound: only where it earns it ----
 for c in BR["cues"]: S(c, "tap_real", 0.5, dur=0.25)        # each bottle (and the box) touching down on its cue
+S(am["start"], "chime", 0.13); S(am["start"] + 0.02, "sparkle", 0.11)          # glittery chime on the series title
+# "listen closely": two jump zooms with a soft pop each, reset at the next cut
+li = at(["listen", "closely"]); cl = W[W.index(li) + 1]
+seg_end = min(t["out"] for t in TL if t["out"] > cl["start"])
+camera = [dict(start=li["start"], end=li["start"] + 0.001, ease="snap", until=cl["start"], ox=0.5, oy=0.33, **{"from": 1.08, "to": 1.08}),
+          dict(start=cl["start"], end=cl["start"] + 0.001, ease="snap", until=seg_end, ox=0.5, oy=0.33, **{"from": 1.17, "to": 1.17})]
+S(li["start"], "pop", 0.16, dur=0.2); S(cl["start"], "pop_hi", 0.16, dur=0.2)
 S(BR["inserts"]["box_mist"]["start"] + 0.8 + (5.30 - 4.6) - 0.02, "spray_real", 0.45, dur=0.6)   # the real spray, under the mist
 
 # ---- title: SHE SMELLS ME. — one font, cream, large caps over the face, minimal fade ----
@@ -134,6 +141,6 @@ decor = [dict(type="text", text="Al Rehab Soft Eau de Parfum", **{**CAP, "size":
          dict(type="text", text="$9.47", **{**CAP, "size": 96, "tracking": 4}, x=0.5, y=0.165,
               appear=bm["start"] + 0.35, anim="fade", end=bm["end"])]
 props = dict(durationInFrames=round(total * 30), base="media/base.mp4", captions=caps, blocks=blocks, title2=title2,
-             tiles=[], inserts=inserts, callouts=[], decor=decor, camera=[], sfx=sorted(sfx, key=lambda x: x["t"]))
+             tiles=[], inserts=inserts, callouts=[], decor=decor, camera=camera, sfx=sorted(sfx, key=lambda x: x["t"]))
 json.dump(props, open("edit_p.json", "w"), indent=1)
 print(f"{total}s: {len(caps)} captions ({sum(1 for c in caps if c.get('fontFamily'))} serif), {len(blocks)} blocks, {len(inserts)} inserts, {len(sfx)} sfx")
