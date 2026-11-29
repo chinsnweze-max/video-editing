@@ -1,0 +1,2319 @@
+{
+ "durationInFrames": 1926,
+ "base": "media/base.mp4",
+ "fgVideo": "media/fg_title.webm",
+ "captions": [
+  {
+   "text": "another",
+   "start": 0.0,
+   "end": 0.42,
+   "style": "caps",
+   "y": 0.88
+  },
+  {
+   "text": "thing",
+   "start": 0.42,
+   "end": 0.66,
+   "style": "caps",
+   "y": 0.88
+  },
+  {
+   "text": "about",
+   "start": 0.66,
+   "end": 0.86,
+   "style": "caps",
+   "y": 0.88
+  },
+  {
+   "text": "Sheffield",
+   "start": 0.86,
+   "end": 1.34,
+   "style": "yellow",
+   "y": 0.88,
+   "anim": "pop"
+  },
+  {
+   "text": "is",
+   "start": 1.34,
+   "end": 1.44,
+   "style": "caps",
+   "y": 0.88
+  },
+  {
+   "text": "he",
+   "start": 1.44,
+   "end": 1.54,
+   "style": "caps",
+   "y": 0.88
+  },
+  {
+   "text": "kind",
+   "start": 1.54,
+   "end": 1.72,
+   "style": "caps",
+   "y": 0.88
+  },
+  {
+   "text": "of",
+   "start": 1.72,
+   "end": 1.92,
+   "style": "caps",
+   "y": 0.88
+  },
+  {
+   "text": "sucks",
+   "start": 1.92,
+   "end": 2.32,
+   "style": "pinkBlack",
+   "y": 0.88,
+   "anim": "slam"
+  },
+  {
+   "text": "like",
+   "start": 2.32,
+   "end": 2.7,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "i",
+   "start": 2.7,
+   "end": 2.86,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "like",
+   "start": 2.86,
+   "end": 3.02,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "him",
+   "start": 3.02,
+   "end": 3.2,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "for",
+   "start": 3.2,
+   "end": 3.38,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "fran",
+   "start": 3.38,
+   "end": 3.58,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "in",
+   "start": 3.58,
+   "end": 3.7,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "the",
+   "start": 3.7,
+   "end": 3.82,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "show",
+   "start": 3.82,
+   "end": 3.98,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "and",
+   "start": 3.98,
+   "end": 4.14,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "all",
+   "start": 4.14,
+   "end": 4.28,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "but",
+   "start": 4.28,
+   "end": 4.44,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "like",
+   "start": 4.44,
+   "end": 4.98,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "the",
+   "start": 4.98,
+   "end": 5.38,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "concept",
+   "start": 5.38,
+   "end": 5.64,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "of",
+   "start": 5.64,
+   "end": 5.8,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "him",
+   "start": 5.8,
+   "end": 6.0,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "in",
+   "start": 6.0,
+   "end": 6.18,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "real",
+   "start": 6.18,
+   "end": 6.34,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "life",
+   "start": 6.34,
+   "end": 6.58,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "you",
+   "start": 11.886,
+   "end": 12.106,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "still",
+   "start": 12.106,
+   "end": 12.306,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "can",
+   "start": 12.306,
+   "end": 12.486,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "commit",
+   "start": 12.486,
+   "end": 12.886,
+   "style": "pink",
+   "y": 0.24,
+   "anim": "pop"
+  },
+  {
+   "text": "and",
+   "start": 12.886,
+   "end": 12.946,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "not",
+   "start": 12.946,
+   "end": 13.066,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "only",
+   "start": 13.066,
+   "end": 13.366,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "can",
+   "start": 13.366,
+   "end": 13.546,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "you",
+   "start": 13.546,
+   "end": 13.686,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "not",
+   "start": 13.686,
+   "end": 14.34,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "you",
+   "start": 14.34,
+   "end": 14.7,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "opportunity",
+   "start": 15.64,
+   "end": 15.96,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "to",
+   "start": 15.96,
+   "end": 16.2,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "do",
+   "start": 16.2,
+   "end": 16.36,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "other",
+   "start": 16.36,
+   "end": 16.62,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "things",
+   "start": 16.62,
+   "end": 16.94,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "like",
+   "start": 16.94,
+   "end": 17.08,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "when",
+   "start": 17.08,
+   "end": 17.26,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "she",
+   "start": 17.26,
+   "end": 17.4,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "got",
+   "start": 17.4,
+   "end": 17.6,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "a",
+   "start": 17.6,
+   "end": 17.78,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "reoccurring",
+   "start": 17.78,
+   "end": 18.18,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "role",
+   "start": 18.18,
+   "end": 18.3,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "on",
+   "start": 18.3,
+   "end": 18.48,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "the",
+   "start": 18.48,
+   "end": 18.58,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "Rosie O'Donnell",
+   "start": 18.58,
+   "end": 19.04,
+   "style": "yellow",
+   "y": 0.24,
+   "anim": "pop"
+  },
+  {
+   "text": "show",
+   "start": 19.04,
+   "end": 19.654,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "he's",
+   "start": 19.654,
+   "end": 19.834,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "over",
+   "start": 19.834,
+   "end": 20.034,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "here",
+   "start": 20.034,
+   "end": 20.154,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "like",
+   "start": 20.154,
+   "end": 20.374,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "no",
+   "start": 20.374,
+   "end": 20.554,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "I",
+   "start": 20.554,
+   "end": 20.674,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "need",
+   "start": 20.674,
+   "end": 20.834,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "you",
+   "start": 20.834,
+   "end": 20.914,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "to",
+   "start": 20.914,
+   "end": 21.014,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "leave",
+   "start": 22.074,
+   "end": 22.274,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "TV",
+   "start": 22.274,
+   "end": 22.594,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "leave",
+   "start": 22.594,
+   "end": 23.044,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "all",
+   "start": 23.044,
+   "end": 23.287,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "that",
+   "start": 23.287,
+   "end": 23.467,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "going",
+   "start": 23.467,
+   "end": 23.667,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "on",
+   "start": 23.667,
+   "end": 23.887,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "for",
+   "start": 23.887,
+   "end": 24.087,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "you",
+   "start": 24.087,
+   "end": 24.227,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "and",
+   "start": 24.227,
+   "end": 24.427,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "come",
+   "start": 24.427,
+   "end": 24.607,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "back",
+   "start": 24.607,
+   "end": 24.747,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "and",
+   "start": 24.747,
+   "end": 24.847,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "be",
+   "start": 24.847,
+   "end": 24.947,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "my",
+   "start": 24.947,
+   "end": 25.027,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "nanny",
+   "start": 25.027,
+   "end": 25.126,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "cuz",
+   "start": 25.126,
+   "end": 25.286,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "I",
+   "start": 25.286,
+   "end": 25.466,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "need",
+   "start": 25.466,
+   "end": 25.606,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "you",
+   "start": 25.606,
+   "end": 25.806,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "around",
+   "start": 25.806,
+   "end": 26.026,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "and",
+   "start": 26.026,
+   "end": 26.206,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "I",
+   "start": 26.206,
+   "end": 26.306,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "need",
+   "start": 26.306,
+   "end": 26.406,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "you",
+   "start": 26.406,
+   "end": 26.586,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "close",
+   "start": 26.586,
+   "end": 26.706,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "but",
+   "start": 26.706,
+   "end": 26.866,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "then",
+   "start": 26.866,
+   "end": 27.006,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "still",
+   "start": 27.006,
+   "end": 27.326,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "didn't",
+   "start": 27.326,
+   "end": 27.566,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "do",
+   "start": 27.566,
+   "end": 27.6,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "anything",
+   "start": 27.6,
+   "end": 27.82,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "about",
+   "start": 27.82,
+   "end": 28.04,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "it",
+   "start": 28.04,
+   "end": 28.14,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "for",
+   "start": 28.14,
+   "end": 28.34,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "the",
+   "start": 28.34,
+   "end": 28.44,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "next",
+   "start": 28.44,
+   "end": 28.64,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "that",
+   "start": 29.7,
+   "end": 29.82,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "not",
+   "start": 29.82,
+   "end": 29.98,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "a",
+   "start": 29.98,
+   "end": 30.18,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "I",
+   "start": 31.06,
+   "end": 31.16,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "know",
+   "start": 31.16,
+   "end": 31.24,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "it's",
+   "start": 31.24,
+   "end": 31.32,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "a",
+   "start": 31.32,
+   "end": 31.36,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "TV",
+   "start": 31.36,
+   "end": 31.58,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "show",
+   "start": 31.58,
+   "end": 31.84,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "know",
+   "start": 31.84,
+   "end": 32.04,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "it's",
+   "start": 32.04,
+   "end": 32.32,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "like",
+   "start": 32.32,
+   "end": 32.46,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "entertainment",
+   "start": 32.46,
+   "end": 33.08,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "and",
+   "start": 33.08,
+   "end": 33.24,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "at",
+   "start": 33.24,
+   "end": 33.32,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "the",
+   "start": 33.32,
+   "end": 33.36,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "end",
+   "start": 33.36,
+   "end": 33.48,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "of",
+   "start": 33.48,
+   "end": 33.62,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "the",
+   "start": 33.62,
+   "end": 33.72,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "day",
+   "start": 33.72,
+   "end": 34.08,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "I",
+   "start": 34.08,
+   "end": 34.26,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "still",
+   "start": 34.26,
+   "end": 34.6,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "love",
+   "start": 34.6,
+   "end": 35.0,
+   "style": "pink",
+   "y": 0.24,
+   "anim": "pop"
+  },
+  {
+   "text": "Maxwell",
+   "start": 35.0,
+   "end": 35.14,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "and",
+   "start": 35.14,
+   "end": 35.3,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "Franny",
+   "start": 35.3,
+   "end": 35.5,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "especially",
+   "start": 35.5,
+   "end": 35.76,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "now",
+   "start": 35.76,
+   "end": 36.02,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "where",
+   "start": 36.02,
+   "end": 36.14,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "I'm",
+   "start": 36.14,
+   "end": 36.3,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "at",
+   "start": 36.3,
+   "end": 36.4,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "where",
+   "start": 36.4,
+   "end": 36.5,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "they're",
+   "start": 36.5,
+   "end": 36.64,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "finally",
+   "start": 36.64,
+   "end": 37.04,
+   "style": "yellowItal",
+   "y": 0.24,
+   "anim": "pop"
+  },
+  {
+   "text": "together",
+   "start": 37.04,
+   "end": 37.28,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "But",
+   "start": 37.28,
+   "end": 37.38,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "the",
+   "start": 37.38,
+   "end": 37.52,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "journey",
+   "start": 37.52,
+   "end": 37.7,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "there",
+   "start": 37.7,
+   "end": 37.88,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "I'm",
+   "start": 37.88,
+   "end": 38.0,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "just",
+   "start": 38.0,
+   "end": 38.1,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "like",
+   "start": 38.1,
+   "end": 38.36,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "come",
+   "start": 38.36,
+   "end": 38.5,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "on",
+   "start": 38.5,
+   "end": 38.92,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "BUCK UP",
+   "start": 38.92,
+   "end": 39.34,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "man",
+   "start": 39.34,
+   "end": 39.82,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "buck up.",
+   "start": 39.82,
+   "end": 40.3,
+   "style": "pinkBlack",
+   "y": 0.24,
+   "anim": "slam"
+  },
+  {
+   "text": "Also",
+   "start": 40.3,
+   "end": 40.58,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "this",
+   "start": 41.16,
+   "end": 41.34,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "is",
+   "start": 41.34,
+   "end": 41.5,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "the",
+   "start": 41.5,
+   "end": 41.62,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "that",
+   "start": 42.567,
+   "end": 42.847,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "show",
+   "start": 42.847,
+   "end": 43.067,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "okay",
+   "start": 43.067,
+   "end": 43.447,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "every",
+   "start": 43.447,
+   "end": 43.767,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "scene",
+   "start": 43.767,
+   "end": 43.967,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "he's",
+   "start": 43.967,
+   "end": 44.207,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "in",
+   "start": 44.207,
+   "end": 44.287,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "he",
+   "start": 44.287,
+   "end": 44.487,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "Fran",
+   "start": 45.586,
+   "end": 45.726,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "Dresher",
+   "start": 45.726,
+   "end": 46.006,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "is",
+   "start": 46.006,
+   "end": 46.186,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "amazing",
+   "start": 46.186,
+   "end": 46.626,
+   "style": "yellow",
+   "y": 0.24,
+   "anim": "pop"
+  },
+  {
+   "text": "but",
+   "start": 46.626,
+   "end": 46.927,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "Niles",
+   "start": 46.927,
+   "end": 47.327,
+   "style": "yellow",
+   "y": 0.24,
+   "anim": "pop"
+  },
+  {
+   "text": "him",
+   "start": 47.327,
+   "end": 47.607,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "and",
+   "start": 47.607,
+   "end": 47.867,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "C.C.",
+   "start": 47.867,
+   "end": 48.027,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "they're",
+   "start": 48.027,
+   "end": 48.407,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "like",
+   "start": 48.407,
+   "end": 48.627,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "back",
+   "start": 48.627,
+   "end": 48.807,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "and",
+   "start": 48.807,
+   "end": 49.027,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "forth",
+   "start": 49.027,
+   "end": 49.187,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "I",
+   "start": 49.187,
+   "end": 49.387,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "need",
+   "start": 49.387,
+   "end": 49.527,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "to",
+   "start": 49.527,
+   "end": 49.667,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "be",
+   "start": 49.667,
+   "end": 49.787,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "able",
+   "start": 49.787,
+   "end": 49.927,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "to",
+   "start": 49.927,
+   "end": 50.107,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "way",
+   "start": 51.087,
+   "end": 51.167,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "he",
+   "start": 51.167,
+   "end": 51.307,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "punishes",
+   "start": 51.307,
+   "end": 51.727,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "C.C.",
+   "start": 51.727,
+   "end": 51.947,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "every",
+   "start": 51.947,
+   "end": 52.167,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "episode",
+   "start": 52.167,
+   "end": 52.386,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "and",
+   "start": 52.386,
+   "end": 52.586,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "they",
+   "start": 52.586,
+   "end": 52.726,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "hit",
+   "start": 52.726,
+   "end": 52.886,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "every",
+   "start": 52.886,
+   "end": 53.226,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "time",
+   "start": 53.226,
+   "end": 53.326,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "like",
+   "start": 53.326,
+   "end": 53.566,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "every",
+   "start": 53.566,
+   "end": 53.946,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "quip",
+   "start": 53.946,
+   "end": 54.166,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "every",
+   "start": 54.166,
+   "end": 54.426,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "line",
+   "start": 54.426,
+   "end": 54.706,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "I'm",
+   "start": 54.706,
+   "end": 55.126,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "over",
+   "start": 55.126,
+   "end": 55.266,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "here",
+   "start": 55.266,
+   "end": 55.346,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "like",
+   "start": 55.346,
+   "end": 55.506,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "damn",
+   "start": 55.506,
+   "end": 55.967,
+   "style": "pinkBlack",
+   "y": 0.24,
+   "anim": "slam"
+  },
+  {
+   "text": "felt",
+   "start": 55.967,
+   "end": 56.107,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "that",
+   "start": 56.107,
+   "end": 56.367,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "one",
+   "start": 56.367,
+   "end": 56.727,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "Like",
+   "start": 56.727,
+   "end": 56.787,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "now?",
+   "start": 56.787,
+   "end": 57.127,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "I'm",
+   "start": 57.127,
+   "end": 57.327,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "sad",
+   "start": 57.327,
+   "end": 57.387,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "I",
+   "start": 57.387,
+   "end": 57.527,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "just",
+   "start": 57.527,
+   "end": 57.687,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "got",
+   "start": 57.687,
+   "end": 57.787,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "into",
+   "start": 57.787,
+   "end": 57.947,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "this",
+   "start": 57.947,
+   "end": 58.127,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "show",
+   "start": 58.127,
+   "end": 58.267,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "and",
+   "start": 58.267,
+   "end": 58.427,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "it's",
+   "start": 58.427,
+   "end": 58.607,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "leaving",
+   "start": 58.607,
+   "end": 58.827,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "in",
+   "start": 58.827,
+   "end": 59.087,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "like",
+   "start": 59.087,
+   "end": 59.287,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "three days",
+   "start": 59.287,
+   "end": 59.687,
+   "style": "yellowItal",
+   "y": 0.24,
+   "anim": "pop"
+  },
+  {
+   "text": "now",
+   "start": 59.687,
+   "end": 59.907,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "But",
+   "start": 59.907,
+   "end": 60.027,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "I'm",
+   "start": 60.027,
+   "end": 60.207,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "going",
+   "start": 60.207,
+   "end": 60.327,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "to",
+   "start": 60.327,
+   "end": 60.487,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "need",
+   "start": 60.487,
+   "end": 60.547,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "a",
+   "start": 60.547,
+   "end": 60.707,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "new",
+   "start": 60.707,
+   "end": 60.847,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "show",
+   "start": 60.847,
+   "end": 61.007,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "after",
+   "start": 61.007,
+   "end": 61.227,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "this",
+   "start": 61.227,
+   "end": 61.347,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "so",
+   "start": 61.347,
+   "end": 61.507,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "do",
+   "start": 61.507,
+   "end": 61.567,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "you",
+   "start": 61.567,
+   "end": 61.647,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "guys",
+   "start": 61.647,
+   "end": 61.807,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "have",
+   "start": 61.807,
+   "end": 61.947,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "any",
+   "start": 61.947,
+   "end": 62.167,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "recommendations",
+   "start": 62.167,
+   "end": 62.927,
+   "style": "pink",
+   "y": 0.24,
+   "anim": "pop"
+  },
+  {
+   "text": "for",
+   "start": 62.927,
+   "end": 63.287,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "after",
+   "start": 63.287,
+   "end": 63.527,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "I",
+   "start": 63.527,
+   "end": 63.687,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "finish",
+   "start": 63.687,
+   "end": 63.887,
+   "style": "caps",
+   "y": 0.24
+  },
+  {
+   "text": "Nanny?",
+   "start": 63.887,
+   "end": 64.2,
+   "style": "yellowItal",
+   "y": 0.24,
+   "anim": "pop"
+  }
+ ],
+ "blocks": [
+  {
+   "start": 6.58,
+   "end": 10.523,
+   "y": 0.24,
+   "items": [
+    {
+     "text": "OH",
+     "style": "caps",
+     "size": 110,
+     "appear": 6.58,
+     "until": 6.906
+    },
+    {
+     "text": "MY GOD",
+     "style": "caps",
+     "size": 150,
+     "appear": 6.906,
+     "until": 7.286
+    },
+    {
+     "text": "no.",
+     "style": "pinkBlack",
+     "size": 220,
+     "rotate": -5,
+     "appear": 7.286,
+     "anim": "slam"
+    }
+   ]
+  },
+  {
+   "start": 9.406,
+   "end": 10.586,
+   "y": 0.166,
+   "items": [
+    {
+     "text": "EVERYONE KNOWS",
+     "style": "caps",
+     "size": 100,
+     "appear": 9.406
+    },
+    {
+     "text": "meant to be",
+     "style": "yellowItal",
+     "size": 150,
+     "rotate": -3,
+     "appear": 10.046,
+     "anim": "pop",
+     "gap": -6
+    },
+    {
+     "text": "TOGETHER",
+     "style": "caps",
+     "size": 140,
+     "appear": 10.386,
+     "gap": -4
+    }
+   ]
+  },
+  {
+   "start": 10.586,
+   "end": 11.636,
+   "y": 0.24,
+   "items": [
+    {
+     "text": "EVERYONE KNOWS",
+     "style": "caps",
+     "size": 100,
+     "appear": 10.586
+    },
+    {
+     "text": "in love",
+     "style": "pinkBlack",
+     "size": 190,
+     "rotate": -4,
+     "appear": 11.246,
+     "anim": "slam",
+     "gap": -6
+    }
+   ]
+  },
+  {
+   "start": 14.7,
+   "end": 15.64,
+   "y": 0.24,
+   "items": [
+    {
+     "text": "ACTIVELY",
+     "style": "caps",
+     "size": 100,
+     "appear": 14.7
+    },
+    {
+     "text": "sabotage",
+     "style": "pinkBlack",
+     "size": 190,
+     "rotate": -4,
+     "appear": 15.06,
+     "anim": "slam",
+     "gap": -6
+    }
+   ]
+  },
+  {
+   "start": 21.014,
+   "end": 22.044,
+   "y": 0.226,
+   "items": [
+    {
+     "text": "COME BACK",
+     "style": "caps",
+     "size": 140,
+     "appear": 21.014
+    },
+    {
+     "text": "& be my",
+     "style": "hand",
+     "size": 110,
+     "rotate": -5,
+     "appear": 21.294,
+     "anim": "pop",
+     "gap": -10
+    },
+    {
+     "text": "nanny",
+     "style": "yellowItal",
+     "size": 190,
+     "appear": 21.694,
+     "anim": "slam",
+     "gap": -8
+    }
+   ]
+  },
+  {
+   "start": 28.64,
+   "end": 29.66,
+   "y": 0.24,
+   "items": [
+    {
+     "text": "two to three",
+     "style": "yellowItal",
+     "size": 150,
+     "appear": 28.64,
+     "anim": "pop"
+    },
+    {
+     "text": "SEASONS",
+     "style": "caps",
+     "size": 140,
+     "appear": 29.06,
+     "gap": -4
+    }
+   ]
+  },
+  {
+   "start": 30.18,
+   "end": 31.05,
+   "y": 0.24,
+   "items": [
+    {
+     "text": "horror",
+     "style": "yellow",
+     "size": 190,
+     "rotate": 3,
+     "appear": 30.18,
+     "anim": "slam"
+    },
+    {
+     "text": "STORY?",
+     "style": "caps",
+     "size": 150,
+     "appear": 30.38,
+     "gap": -6
+    }
+   ]
+  },
+  {
+   "start": 40.58,
+   "end": 41.15,
+   "y": 0.24,
+   "items": [
+    {
+     "text": "(side note)",
+     "style": "hand",
+     "size": 120,
+     "rotate": -6,
+     "appear": 40.58,
+     "anim": "pop"
+    }
+   ]
+  },
+  {
+   "start": 41.62,
+   "end": 42.287,
+   "y": 0.24,
+   "items": [
+    {
+     "text": "the best",
+     "style": "yellowItal",
+     "size": 150,
+     "appear": 41.5,
+     "anim": "pop"
+    },
+    {
+     "text": "CHARACTER",
+     "style": "caps",
+     "size": 150,
+     "appear": 41.667,
+     "gap": -4
+    }
+   ]
+  },
+  {
+   "start": 44.487,
+   "end": 45.316,
+   "y": 0.24,
+   "items": [
+    {
+     "text": "TAKES THE",
+     "style": "caps",
+     "size": 110,
+     "appear": 44.487
+    },
+    {
+     "text": "cake",
+     "style": "pinkBlack",
+     "size": 200,
+     "rotate": -5,
+     "appear": 44.927,
+     "anim": "slam",
+     "gap": -8
+    }
+   ]
+  },
+  {
+   "start": 50.107,
+   "end": 50.947,
+   "y": 0.24,
+   "items": [
+    {
+     "text": "PUNISH",
+     "style": "caps",
+     "size": 160,
+     "appear": 50.107
+    },
+    {
+     "text": "my enemies",
+     "style": "hand",
+     "size": 120,
+     "rotate": -5,
+     "appear": 50.287,
+     "anim": "pop",
+     "gap": -10
+    }
+   ]
+  }
+ ],
+ "title2": {
+  "end": 2.233,
+  "lines": [
+   {
+    "text": "T",
+    "font": "Anton",
+    "weight": 400,
+    "size": 412,
+    "color": "#F4E9A6",
+    "x": 0.2509,
+    "y": 0.03,
+    "scaleY": 0.87,
+    "layer": "front",
+    "appear": 0.0,
+    "anim": "drop",
+    "lineHeight": 0.9,
+    "shadow": "0 8px 22px rgba(0,0,0,0.35)"
+   },
+   {
+    "text": "H",
+    "font": "Anton",
+    "weight": 400,
+    "size": 412,
+    "color": "#F4E9A6",
+    "x": 0.4017,
+    "y": 0.03,
+    "scaleY": 0.87,
+    "layer": "front",
+    "appear": 0.05,
+    "anim": "drop",
+    "lineHeight": 0.9,
+    "shadow": "0 8px 22px rgba(0,0,0,0.35)"
+   },
+   {
+    "text": "E",
+    "font": "Anton",
+    "weight": 400,
+    "size": 412,
+    "color": "#F4E9A6",
+    "x": 0.5921,
+    "y": 0.03,
+    "scaleY": 0.87,
+    "layer": "front",
+    "appear": 0.1,
+    "anim": "drop",
+    "lineHeight": 0.9,
+    "shadow": "0 8px 22px rgba(0,0,0,0.35)"
+   },
+   {
+    "text": "N",
+    "font": "Anton",
+    "weight": 400,
+    "size": 412,
+    "color": "#F4E9A6",
+    "x": 0.0373,
+    "y": 0.205,
+    "scaleY": 1.32,
+    "layer": "front",
+    "appear": 0.18,
+    "anim": "drop",
+    "lineHeight": 0.9,
+    "shadow": "0 8px 22px rgba(0,0,0,0.35)"
+   },
+   {
+    "text": "A",
+    "font": "Anton",
+    "weight": 400,
+    "size": 412,
+    "color": "#F4E9A6",
+    "x": 0.2273,
+    "y": 0.205,
+    "scaleY": 1.32,
+    "layer": "behind",
+    "appear": 0.23,
+    "anim": "drop",
+    "lineHeight": 0.9,
+    "shadow": "0 8px 22px rgba(0,0,0,0.35)"
+   },
+   {
+    "text": "N",
+    "font": "Anton",
+    "weight": 400,
+    "size": 412,
+    "color": "#F4E9A6",
+    "x": 0.4125,
+    "y": 0.205,
+    "scaleY": 1.32,
+    "layer": "front",
+    "appear": 0.28,
+    "anim": "drop",
+    "lineHeight": 0.9,
+    "shadow": "0 8px 22px rgba(0,0,0,0.35)"
+   },
+   {
+    "text": "N",
+    "font": "Anton",
+    "weight": 400,
+    "size": 412,
+    "color": "#F4E9A6",
+    "x": 0.6024,
+    "y": 0.205,
+    "scaleY": 1.32,
+    "layer": "behind",
+    "appear": 0.33,
+    "anim": "drop",
+    "lineHeight": 0.9,
+    "shadow": "0 8px 22px rgba(0,0,0,0.35)"
+   },
+   {
+    "text": "Y",
+    "font": "Anton",
+    "weight": 400,
+    "size": 412,
+    "color": "#F4E9A6",
+    "x": 0.7924,
+    "y": 0.205,
+    "scaleY": 1.32,
+    "layer": "front",
+    "appear": 0.38,
+    "anim": "drop",
+    "lineHeight": 0.9,
+    "shadow": "0 8px 22px rgba(0,0,0,0.35)"
+   }
+  ]
+ },
+ "tiles": [],
+ "inserts": [],
+ "callouts": [
+  {
+   "text": "drop your recs",
+   "start": 61.767,
+   "end": 64.2,
+   "x": 0.7,
+   "y": 0.44,
+   "w": 0.28,
+   "size": 62,
+   "align": "right",
+   "arrow": "arrow_curve_down",
+   "arrowW": 220,
+   "arrowX": 40
+  }
+ ],
+ "decor": [],
+ "camera": [
+  {
+   "start": 6.58,
+   "end": 6.581,
+   "from": 1.12,
+   "to": 1.12,
+   "ease": "snap",
+   "until": 6.906,
+   "ox": 0.511,
+   "oy": 0.65
+  },
+  {
+   "start": 6.906,
+   "end": 6.907,
+   "from": 1.24,
+   "to": 1.24,
+   "ease": "snap",
+   "until": 7.286,
+   "ox": 0.511,
+   "oy": 0.634
+  },
+  {
+   "start": 7.286,
+   "end": 7.287,
+   "from": 1.38,
+   "to": 1.38,
+   "ease": "snap",
+   "until": 10.533,
+   "ox": 0.508,
+   "oy": 0.634
+  },
+  {
+   "start": 15.06,
+   "end": 15.061,
+   "from": 1.12,
+   "to": 1.12,
+   "ease": "snap",
+   "until": 16.889999999999997,
+   "ox": 0.443,
+   "oy": 0.627
+  },
+  {
+   "start": 30.18,
+   "end": 30.181,
+   "from": 1.1,
+   "to": 1.1,
+   "ease": "snap",
+   "until": 30.79,
+   "ox": 0.544,
+   "oy": 0.69
+  },
+  {
+   "start": 38.92,
+   "end": 38.921,
+   "from": 1.12,
+   "to": 1.12,
+   "ease": "snap",
+   "until": 39.82,
+   "ox": 0.293,
+   "oy": 0.598
+  },
+  {
+   "start": 39.82,
+   "end": 39.821,
+   "from": 1.26,
+   "to": 1.26,
+   "ease": "snap",
+   "until": 40.29,
+   "ox": 0.43,
+   "oy": 0.639
+  },
+  {
+   "start": 55.506,
+   "end": 55.507,
+   "from": 1.15,
+   "to": 1.15,
+   "ease": "snap",
+   "until": 55.957,
+   "ox": 0.511,
+   "oy": 0.548
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.02,
+   "name": "swoosh",
+   "volume": 0.16
+  },
+  {
+   "t": 0.42,
+   "name": "impact_soft",
+   "volume": 0.16
+  },
+  {
+   "t": 6.58,
+   "name": "thud",
+   "volume": 0.3,
+   "dur": 0.25
+  },
+  {
+   "t": 6.906,
+   "name": "thud",
+   "volume": 0.34,
+   "dur": 0.25
+  },
+  {
+   "t": 7.286,
+   "name": "thud",
+   "volume": 0.38,
+   "dur": 0.25
+  },
+  {
+   "t": 11.246,
+   "name": "pop_hi",
+   "volume": 0.16
+  },
+  {
+   "t": 15.06,
+   "name": "impact_soft",
+   "volume": 0.3
+  },
+  {
+   "t": 18.58,
+   "name": "pop",
+   "volume": 0.16
+  },
+  {
+   "t": 21.694,
+   "name": "boing",
+   "volume": 0.14
+  },
+  {
+   "t": 30.18,
+   "name": "impact_deep",
+   "volume": 0.26,
+   "dur": 0.5
+  },
+  {
+   "t": 36.64,
+   "name": "sparkle",
+   "volume": 0.16
+  },
+  {
+   "t": 38.92,
+   "name": "thud",
+   "volume": 0.3,
+   "dur": 0.25
+  },
+  {
+   "t": 39.82,
+   "name": "thud",
+   "volume": 0.36,
+   "dur": 0.25
+  },
+  {
+   "t": 40.58,
+   "name": "scribble",
+   "volume": 0.1
+  },
+  {
+   "t": 44.927,
+   "name": "chime",
+   "volume": 0.15
+  },
+  {
+   "t": 46.186,
+   "name": "sparkle",
+   "volume": 0.16
+  },
+  {
+   "t": 50.107,
+   "name": "impact_soft",
+   "volume": 0.26
+  },
+  {
+   "t": 55.506,
+   "name": "impact_deep",
+   "volume": 0.24,
+   "dur": 0.45
+  },
+  {
+   "t": 59.287,
+   "name": "pop_hi",
+   "volume": 0.14
+  },
+  {
+   "t": 61.767,
+   "name": "pop",
+   "volume": 0.24
+  }
+ ]
+}

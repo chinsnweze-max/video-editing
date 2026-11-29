@@ -134,8 +134,9 @@ const cameraAt = (t, moves) => {
 const TitleLine = ({ l, width }) => {
   const e = useEnter(l.appear || 0, l.anim || "rise");
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: l.y * 1920, textAlign: l.align || "center",
-      padding: `0 ${l.pad ?? 50}px`, opacity: e.opacity, transform: `rotate(${l.rotate || 0}deg) ${e.transform}` }}>
+    <div style={{ position: "absolute", left: l.x != null ? l.x * 1080 : 0, right: l.x != null ? "auto" : 0, top: l.y * 1920,
+      textAlign: l.x != null ? "left" : (l.align || "center"), padding: l.x != null ? 0 : `0 ${l.pad ?? 50}px`, opacity: e.opacity,
+      transformOrigin: "top left", transform: `rotate(${l.rotate || 0}deg) ${e.transform} scaleY(${l.scaleY || 1})` }}>
       <span style={{ fontFamily: l.font, fontWeight: l.weight, fontSize: l.size, lineHeight: l.lineHeight || 0.86, color: l.color,
         letterSpacing: l.tracking || 0, textShadow: l.shadow || "0 6px 18px rgba(0,0,0,0.35)", whiteSpace: "nowrap" }}>{l.text}</span>
       {l.star && <span style={{ fontFamily: "Inter", fontWeight: 900, fontSize: l.size * 0.95, color: l.starColor || l.color,
