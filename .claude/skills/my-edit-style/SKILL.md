@@ -180,6 +180,8 @@ timeline, and moving captions off important parts of inserted assets.
 - **Captions above the head** (when asked, or when the framing leaves empty space above): measure the hair top from the subject matte every 0.5s and keep each caption's bottom 2% above it, accounting for any active zoom. Centre around y 0.24, never above 0.13 (top UI).
 - **Weaving titles:** per-letter layers (front/behind) in tall Anton capitals, stretched with scaleY. Put the word where the subject only cuts off the bottom ~25% of the "behind" letters, or the word becomes unreadable (a close-up head hides whole letters). Measure the hairline per letter column first.
 - **Loudness:** gain depends on the source. Always measure the final render and bring it to -14 LUFS (a final volume and limiter pass is fine).
+- **Product / "luxury" videos (restrained mode):** B-roll first while the narration runs continuously; clean hard cuts; no camera moves; the title in one font with only a fade; ivory + gold palette; emphasis words about 1 in 25; only real sounds from the footage (taps, sprays). Sync product actions to measured word onsets, not the transcript's timestamps. Put a soft dark gradient under captions on bright B-roll. See `examples/she-smells-me/`.
+- **Per-take gain:** measure each raw take and set its own gain to about -14 LUFS before mixing.
 - **Sparkle sound: at most 2 per video,** and only where a sparkle graphic is on screen. Repeated glitter reads as overused.
 - **Outfit clips stay minimal:** no annotations over a full-screen outfit; let the outfit speak.
 - **Photo sequences:** identical intervals between entrances (0.42s worked), each with a shutter.

@@ -27,6 +27,7 @@ const useEnter = (startSec, anim = "none") => {
   const fr = frame - f(startSec, fps);
   if (anim === "none" || fr < 0) return { transform: "", opacity: fr < 0 ? 0 : 1 };
   const sp = spring({ frame: fr, fps, config: { damping: 12, stiffness: 240, mass: 0.6 } });
+  if (anim === "fade")  return { transform: `translateY(${interpolate(fr, [0, 15], [10, 0], { extrapolateRight: "clamp" })}px)`, opacity: interpolate(fr, [0, 15], [0, 1], { extrapolateRight: "clamp" }) };
   if (anim === "pop")   return { transform: `scale(${interpolate(sp, [0, 1], [0.55, 1])})`, opacity: Math.min(1, fr / 2 + 0.3) };
   if (anim === "slam")  return { transform: `scale(${interpolate(sp, [0, 1], [1.6, 1])})`, opacity: Math.min(1, fr / 2 + 0.2) };
   if (anim === "rise")  return { transform: `translateY(${interpolate(sp, [0, 1], [90, 0])}px)`, opacity: Math.min(1, fr / 3) };
@@ -38,14 +39,16 @@ const useEnter = (startSec, anim = "none") => {
 };
 
 const Text = ({ it, width }) => {
-  const s = STYLE[it.style] || STYLE.caps;
+  const s = { ...(STYLE[it.style] || STYLE.caps), ...(it.fontFamily ? { fontFamily: it.fontFamily } : {}),
+    ...(it.fontWeight ? { fontWeight: it.fontWeight } : {}), ...(it.fontStyle ? { fontStyle: it.fontStyle } : {}),
+    ...(it.upper != null ? { upper: it.upper } : {}), ...(it.k ? { k: it.k } : {}), ...(it.tshadow ? { tshadow: it.tshadow } : {}) };
   const text = s.upper ? it.text.toUpperCase() : it.text;
   const base = it.size || s.size;
   const size = it.noFit ? base : Math.min(base, (width * (it.maxW || 0.88)) / Math.max(1, text.length * s.k));
   const e = useEnter(it.appear ?? 0, it.anim);
   return (
     <div style={{ fontFamily: s.fontFamily, fontWeight: s.fontWeight, fontStyle: s.fontStyle || "normal",
-      fontSize: size, lineHeight: it.lineHeight || 0.98, color: it.color || s.color, textShadow: it.shadow === false ? "none" : SHADOW,
+      fontSize: size, lineHeight: it.lineHeight || 0.98, color: it.color || s.color, textShadow: it.shadow === false ? "none" : (s.tshadow || SHADOW),
       letterSpacing: it.tracking ?? (s.upper ? 1 : 0), whiteSpace: "nowrap", opacity: e.opacity,
       transform: `translate(${it.dx || 0}px, ${it.dy || 0}px) rotate(${it.rotate || 0}deg) ${e.transform}`,
       transformOrigin: "center", marginTop: it.gap || 0 }}>{text}</div>
@@ -167,7 +170,9 @@ export const TalkingEdit = ({ base, fgVideo, captions = [], blocks = [], title, 
 
       {inserts.map((m, i) => (
         <Sequence key={`in${i}`} from={f(m.start, fps)} durationInFrames={f(m.end - m.start, fps)}>
-          <AbsoluteFill><Media m={m} /></AbsoluteFill>
+          <AbsoluteFill><Media m={m} />
+            {m.shade && <AbsoluteFill style={{ background: `linear-gradient(to top, rgba(20,14,8,${m.shade}) 0%, rgba(20,14,8,0) 42%)` }} />}
+          </AbsoluteFill>
         </Sequence>))}
 
       {tiles.map((m, i) => (
