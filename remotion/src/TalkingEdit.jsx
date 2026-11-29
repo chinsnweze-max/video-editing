@@ -172,6 +172,7 @@ export const TalkingEdit = ({ base, fgVideo, captions = [], blocks = [], title, 
         <Sequence key={`in${i}`} from={f(m.start, fps)} durationInFrames={f(m.end - m.start, fps)}>
           <AbsoluteFill><Media m={m} />
             {m.shade && <AbsoluteFill style={{ background: `linear-gradient(to top, rgba(20,14,8,${m.shade}) 0%, rgba(20,14,8,0) 42%)` }} />}
+            {m.shadeTop && <AbsoluteFill style={{ background: `linear-gradient(to bottom, rgba(20,14,8,${m.shadeTop}) 0%, rgba(20,14,8,0) 30%)` }} />}
           </AbsoluteFill>
         </Sequence>))}
 

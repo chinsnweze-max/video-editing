@@ -10,9 +10,11 @@ FPS = 30
 def clip(name, parts, interp=False):
     """parts: [(src_start, src_dur, out_dur)] from f2.mov; speed = src_dur/out_dur. Video only, concatenated."""
     fc, labs = [], []
-    for i, (a, d, od) in enumerate(parts):
-        sp = d / od
+    for i, part in enumerate(parts):
+        a, d, od = part[:3]; hold = len(part) > 3 and part[3] == "hold"
+        sp = 1.0 if hold else d / od
         v = f"[0:v]trim={a:.4f}:{a + d:.4f},setpts=(PTS-STARTPTS)/{sp:.5f}"
+        if hold and od > d: v += f",tpad=stop_mode=clone:stop_duration={od - d + 0.1:.4f}"
         if interp and sp < 0.97: v += f",minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:vsbmc=1"
         v += f",fps={FPS},tpad=stop_mode=clone:stop_duration=0.2,trim=duration={od + (0.034 if i == len(parts) - 1 else 0):.4f},setpts=PTS-STARTPTS,format=yuv420p[v{i}]"
         fc.append(v); labs.append(f"[v{i}]")
@@ -26,19 +28,17 @@ ins = {}
 # 1. "This is hands down the best affordable perfume I've ever found on Amazon": box, then spray + mist
 s1, e1 = out("t1.mov", 10.74), out("t1.mov", 13.90)
 D = e1 - s1; ins["box_mist"] = dict(start=s1, end=e1, parts=[(3.367, 0.8, 0.8), (4.6, D - 0.8, D - 0.8)])
-# 2. "one, two, three, (empty) bottles": four placement sub-shots on the counted words, then the line-up
-cues = [out("t2.mov", t) for t in (5.12, 5.50, 5.82, 6.20)]
-sub = [(0.0, 0.367), (0.367, 0.300), (0.667, 0.467), (1.133, 0.367)]
-end2 = out("t2.mov", 6.87)                                   # cut back on "the one I'm currently using"
+# 2. counted bottles, held until the next spoken cue: one / two / three / "the one I'm currently using" / box on "the emergency supply"
+cues = [out("t2.mov", t) for t in (5.12, 5.50, 5.82, 6.94, 7.91)]
+sub = [(0.0, 0.367), (0.367, 0.300), (0.667, 0.467), (1.133, 0.367), (1.5, 0.433)]
+end2 = out("t3.mov", 1.20)                                   # through "...I always keep on deck this one"
 parts = []
 for i, (a, L) in enumerate(sub):
-    need = (cues[i + 1] if i + 1 < 4 else cues[3] + L) - cues[i]
-    parts.append((a, min(L, need) if need <= L else L, need))  # slightly slow a sub-shot only if it is short (>= 0.94x)
-line_start = cues[3] + sub[3][1]
-parts.append((1.5, min(0.433, end2 - line_start), end2 - line_start))
+    need = (cues[i + 1] if i + 1 < len(cues) else end2) - cues[i]
+    parts.append((a, min(L, need), need, "hold"))
 ins["placements"] = dict(start=cues[0], end=end2, parts=parts)
-# 3. decapitated bottle from "decapitation" to the end of "...I do not play about this perfume"
-s3, e3 = out("t3.mov", 2.46), out("t3.mov", 4.37)
+# 3. decapitated bottle: already on screen from "I literally loved it..." through "...I do not play about this perfume"
+s3, e3 = end2, out("t3.mov", 4.37)
 ins["decap"] = dict(start=s3, end=e3, parts=[(1.933, 1.434, e3 - s3)], interp=True)
 # 4. mirror spray: "that girl without the that girl price tag" to the end (not the neck close-up after 8.87)
 s4 = out("t3.mov", 7.62); e4 = round(TL[-1]["out"] + TL[-1]["b"] - TL[-1]["a"], 3)

@@ -181,6 +181,12 @@ timeline, and moving captions off important parts of inserted assets.
 - **Weaving titles:** per-letter layers (front/behind) in tall Anton capitals, stretched with scaleY. Put the word where the subject only cuts off the bottom ~25% of the "behind" letters, or the word becomes unreadable (a close-up head hides whole letters). Measure the hairline per letter column first.
 - **Loudness:** gain depends on the source. Always measure the final render and bring it to -14 LUFS (a final volume and limiter pass is fine).
 - **Product / "luxury" videos (restrained mode):** B-roll first while the narration runs continuously; clean hard cuts; no camera moves; the title in one font with only a fade; ivory + gold palette; emphasis words about 1 in 25; only real sounds from the footage (taps, sprays). Sync product actions to measured word onsets, not the transcript's timestamps. Put a soft dark gradient under captions on bright B-roll. See `examples/she-smells-me/`.
+- **Restrained-mode feedback (perfume v2, what I actually want):**
+  - **One elegant font for everything** (title and captions: Instrument Serif caps, ivory). Switching fonts on emphasis words looks cheap in this mode. Emphasise only a genuine punchline number (e.g. "18") with soft gold in the same font.
+  - **Title fills the screen:** each line sized to the full width, stacked from the top down to about 76% height (above TikTok's caption area). No speaking captions under it; it disappears when the hook ends.
+  - **B-roll follows the words, not just the first mention:** a product montage holds on each action (freeze the last frame) until the next spoken cue, and lasts the whole passage about it. Each action lands on its own phrase ("the one I'm currently using" = bottle 4; "the emergency supply" = the box).
+  - **Land the joke's B-roll early:** be on it before the setup line ("I literally loved it to the point of…"), not on the punch word.
+  - **Product name and price** appear in simple text in the same font when the product is first shown, with a soft top gradient for legibility.
 - **Per-take gain:** measure each raw take and set its own gain to about -14 LUFS before mixing.
 - **Sparkle sound: at most 2 per video,** and only where a sparkle graphic is on screen. Repeated glitter reads as overused.
 - **Outfit clips stay minimal:** no annotations over a full-screen outfit; let the outfit speak.

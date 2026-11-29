@@ -32,7 +32,9 @@ fix(["base", "was", "a", "checking"], ["Bezos", "was", "checking"]); fix(["undag
 # ---- palette & type ----
 IVORY, CREAM, GOLD, SOFTGOLD = "#FBF5E8", "#F3E7CF", "#E6CB86", "#D9B970"
 SOFT_SHADOW = "0 2px 10px rgba(30,20,10,0.55), 0 0 2px rgba(30,20,10,0.4)"
-CAP = dict(style="caps", color=IVORY, tshadow=SOFT_SHADOW, size=140)
+SERIF_CAPS_SHADOW = "0 2px 10px rgba(30,20,10,0.7), 0 0 3px rgba(30,20,10,0.55), 0 0 22px rgba(30,20,10,0.35)"
+CAP = dict(style="caps", fontFamily="Instrument Serif", fontWeight=400, fontStyle="normal", upper=True, k=0.62, tracking=3,
+           color=IVORY, tshadow=SERIF_CAPS_SHADOW, size=160)
 SERIF_SHADOW = "0 2px 12px rgba(30,20,10,0.75), 0 0 3px rgba(30,20,10,0.6), 0 0 24px rgba(30,20,10,0.35)"
 SERIF = dict(style="caps", fontFamily="Instrument Serif", fontWeight=400, fontStyle="italic", upper=False, k=0.40, color=GOLD, tshadow=SERIF_SHADOW)
 
@@ -57,23 +59,23 @@ def S(t, name, vol, dur=None):
 def block(start, end, items, h=0.16):
     blocks.append(dict(start=round(start, 3), end=round(end, 3), y=cap_y(start, end, h), items=items))
 
-# series name: AMAZON FINDS / that will get you / chased down.
+# series name, same font: AMAZON FINDS / THAT WILL GET YOU / CHASED DOWN.
 am = at(["amazon", "finds"], after=9); kk = W.index(am)
 th = W[kk + 2]; ch = at(["chased", "down"]); dn = W[W.index(ch) + 1]
 block(am["start"], nxt(dn), [
-    dict(**{**SERIF, "size": 170}, text="Amazon Finds", appear=am["start"], anim="fade"),
-    dict(**{**CAP, "size": 84}, text="THAT WILL GET YOU", appear=th["start"], gap=2),
-    dict(**{**SERIF, "size": 130, "color": SOFTGOLD}, text="chased down.", appear=ch["start"], gap=-4)], h=0.2)
+    dict(**{**CAP, "size": 150}, text="Amazon Finds", appear=am["start"]),
+    dict(**{**CAP, "size": 82, "tracking": 6}, text="that will get you", appear=th["start"], gap=6),
+    dict(**{**CAP, "size": 130}, text="chased down.", appear=ch["start"], gap=4)], h=0.2)
 
-# ending over the mirror shot: THAT GIRL / without the / "that girl" price tag
+# ending over the mirror shot, same font
 tg = at(["that", "girl", "without"]); kk = W.index(tg); wo = W[kk + 2]; tg2 = W[kk + 4]
 block(tg["start"], total, [
-    dict(**{**CAP, "size": 130}, text="THAT GIRL", appear=tg["start"]),
-    dict(**{**SERIF, "size": 100, "color": IVORY}, text="without the", appear=wo["start"], gap=-2),
-    dict(**{**SERIF, "size": 136}, text="“that girl” price tag", appear=tg2["start"], gap=-2)], h=0.2)
+    dict(**{**CAP, "size": 140}, text="that girl", appear=tg["start"]),
+    dict(**{**CAP, "size": 82, "tracking": 6}, text="without the", appear=wo["start"], gap=6),
+    dict(**{**CAP, "size": 120}, text="“that girl” price tag", appear=tg2["start"], gap=4)], h=0.2)
 
 # ---- plain captions (one word at a time), a few serif-gold emphasis words ----
-EMPH = {"compliments", "affordable", "bezos", "18", "decapitation"}
+
 caps, k = [], 0
 in_block = lambda s: any(b["start"] <= s < b["end"] for b in blocks)
 while k < len(W):
@@ -81,18 +83,16 @@ while k < len(W):
     if in_block(s): k += 1; continue
     nx = W[k + 1]["start"] if k + 1 < len(W) else total
     end = min(nx, w["end"] + 0.5, min([b["start"] for b in blocks if b["start"] > s] + [total]))
-    if key in EMPH and on_broll(s):                           # over bright B-roll: heavier gold serif for legibility
-        c = dict(**{**SERIF, "fontFamily": "Fraunces", "fontWeight": 700, "k": 0.5, "size": 150, "color": "#EBD08C"},
-                 text=w["t"].strip(",.") if key != "decapitation" else "decapitation.", anim="fade")
-    elif key in EMPH:
-        c = dict(**{**SERIF, "size": 170}, text=w["t"].strip(",.") if key != "decapitation" else "decapitation.", anim="fade")
+    if s < TITLE_END: k += 1; continue                       # full-screen title: no speaking captions under it
+    if key == "18":
+        c = dict(**{**CAP, "size": 190, "color": GOLD}, text="18")
     else:
         c = dict(**CAP, text=w["t"].rstrip(",."))
     c.update(start=round(s, 3), end=round(end, 3), y=cap_y(s, end))
     caps.append(c); k += 1
 # counted words start exactly on their measured onsets (with the bottle landings)
 for c in caps:
-    for word, cue in zip(("one", "two", "three", "bottles"), BR["cues"]):
+    for word, cue in zip(("one", "two", "three"), BR["cues"]):
         if norm(c["text"]) == word and abs(c["start"] - cue) < 0.25:
             prev = [p for p in caps if p["end"] > cue and p["start"] < cue and p is not c]
             for p in prev: p["end"] = cue
@@ -101,34 +101,37 @@ caps = sorted(caps, key=lambda c: c["start"])
 # very short plain words join the next plain word ("MY NAME", "I LITERALLY") instead of flashing for a frame
 merged = []
 for c in caps:
-    if merged and not merged[-1].get("fontFamily") and not c.get("fontFamily") and merged[-1]["end"] - merged[-1]["start"] < 0.1 \
-            and len(merged[-1]["text"]) + len(c["text"]) <= 12 and norm(c["text"]) not in ("one", "two", "three", "bottles"):
+    if merged and merged[-1]["text"] != "18" and c["text"] != "18" and merged[-1]["end"] - merged[-1]["start"] < 0.1 \
+            and len(merged[-1]["text"]) + len(c["text"]) <= 12 and norm(c["text"]) not in ("one", "two", "three"):
         m = merged[-1]; m["text"] = m["text"] + " " + c["text"]; m["end"] = c["end"]
     else: merged.append(c)
 caps = merged
 for j, c in enumerate(caps[:-1]):                            # emphasis words readable ~0.45 s, never swallowing the next word
-    if c.get("fontFamily") and c["end"] - c["start"] < 0.45:
+    if c["text"] == "18" and c["end"] - c["start"] < 0.45:
         nx = caps[j + 1]; c["end"] = round(min(c["start"] + 0.45, nx["end"] - 0.12), 3)
         if nx["start"] < c["end"]: nx["start"] = c["end"]
 caps = [c for c in caps if c["end"] - c["start"] > 0.03]
 
 # ---- B-roll inserts: clean hard cuts, narration continuous, soft shade for caption legibility ----
-inserts = [dict(type="video", src=f"media/{k}.mp4", start=v["start"], end=v["end"], muted=True, shade=0.55) for k, v in BR["inserts"].items()]
+inserts = [dict(type="video", src=f"media/{k}.mp4", start=v["start"], end=v["end"], muted=True, shade=0.55, **({"shadeTop": 0.5} if k == "box_mist" else {})) for k, v in BR["inserts"].items()]
 
 # ---- sound: only where it earns it ----
-for c in BR["cues"]: S(c, "tap_real", 0.55, dur=0.25)       # each bottle touching down, synced to one/two/three/bottles
+for c in BR["cues"]: S(c, "tap_real", 0.5, dur=0.25)        # each bottle (and the box) touching down on its cue
 S(BR["inserts"]["box_mist"]["start"] + 0.8 + (5.30 - 4.6) - 0.02, "spray_real", 0.45, dur=0.6)   # the real spray, under the mist
 
 # ---- title: SHE SMELLS ME. — one font, cream, large caps over the face, minimal fade ----
-title2 = dict(end=TITLE_END, lines=[
-    dict(text="SHE", font="Instrument Serif", weight=400, size=330, color=CREAM, y=0.085, layer="front", appear=0.05, anim="fade", lineHeight=0.9, tracking=4,
-         shadow="0 4px 24px rgba(30,20,10,0.45)"),
-    dict(text="SMELLS", font="Instrument Serif", weight=400, size=330, color=CREAM, y=0.235, layer="front", appear=0.05, anim="fade", lineHeight=0.9, tracking=4,
-         shadow="0 4px 24px rgba(30,20,10,0.45)"),
-    dict(text="ME.", font="Instrument Serif", weight=400, size=330, color=CREAM, y=0.385, layer="front", appear=0.05, anim="fade", lineHeight=0.9, tracking=4,
-         shadow="0 4px 24px rgba(30,20,10,0.45)")])
+TS = "0 6px 30px rgba(30,20,10,0.45), 0 0 3px rgba(30,20,10,0.35)"
+def tline(text, size, y): return dict(text=text, font="Instrument Serif", weight=400, size=size, color=CREAM, y=y, pad=40,
+                                      layer="front", appear=0.0, anim="fade", lineHeight=0.72, tracking=0, shadow=TS)
+title2 = dict(end=TITLE_END, lines=[tline("SHE", 711, 0.035), tline("SMELLS", 363, 0.322), tline("ME.", 751, 0.479)])
 
+# product name + price, simple text in the same font, where the perfume is first shown (box shot) through the mist
+bm = BR["inserts"]["box_mist"]
+decor = [dict(type="text", text="Al Rehab Soft Eau de Parfum", **{**CAP, "size": 60, "tracking": 5}, x=0.5, y=0.115,
+              appear=bm["start"] + 0.15, anim="fade", end=bm["end"], noFit=False, maxW=0.9),
+         dict(type="text", text="$9.47", **{**CAP, "size": 96, "tracking": 4}, x=0.5, y=0.165,
+              appear=bm["start"] + 0.35, anim="fade", end=bm["end"])]
 props = dict(durationInFrames=round(total * 30), base="media/base.mp4", captions=caps, blocks=blocks, title2=title2,
-             tiles=[], inserts=inserts, callouts=[], decor=[], camera=[], sfx=sorted(sfx, key=lambda x: x["t"]))
+             tiles=[], inserts=inserts, callouts=[], decor=decor, camera=[], sfx=sorted(sfx, key=lambda x: x["t"]))
 json.dump(props, open("edit_p.json", "w"), indent=1)
 print(f"{total}s: {len(caps)} captions ({sum(1 for c in caps if c.get('fontFamily'))} serif), {len(blocks)} blocks, {len(inserts)} inserts, {len(sfx)} sfx")
