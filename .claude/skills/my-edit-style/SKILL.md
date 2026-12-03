@@ -10,6 +10,15 @@ Built from two reference videos (Nov 2026; both 576x1024, 9:16, 30 fps) plus my 
 - **Ref A**: 2:27 "how to make boring content addictive". Polished, designed, graphic-heavy, one cream-yellow accent.
 - **Ref B**: 2:48 "the final cut ep.1 – beginners guide". Casual, high energy, jump cuts, fonts and colours that keep switching, sound effects.
 
+## Default text style (from Dec 2026; overrides older caption rules)
+The perfume video's text is my style going forward:
+- **One elegant serif for everything:** Instrument Serif in caps for the title, captions and blocks. Captions are ivory **#FBF5E8**, with a soft warm shadow, and sit in the lower third (or above the head when there's room).
+- **Accents, used rarely:** soft gold **#E6CB86** for a number or punch word, and soft red **#EBA39A** for a phrase that's a joke or a callback. Same font, colour change only. No font switching.
+- **Hook title:** full-screen stacked caps in cream **#F3E7CF**, with a fade only.
+- Product names and prices go in small spaced caps in the same font.
+- The older Anton / pink / yellow-serif caption rules below apply only if I ask for that look.
+- **Editing direction** is under review: see `references/editing-refs-dec-2026.md`.
+
 ## My decisions (these override everything below)
 1. **Lean to Ref B overall:** pacing, jump cuts, overlays, sound effects, energy, voice-only audio.
 2. **Captions: Ref A's font as the base, Ref B's switch-ups on top.** The base is white, heavy, rounded geometric sans in normal case. Emphasis words switch both font and colour the way B does (yellow bold serif, pink rounded bold, pink italic serif for numbers, plus A's cream serif italic), rotating so two accents in a row never look the same. A few punchy interjections ("okay", "duh", "so") switch to condensed caps.
