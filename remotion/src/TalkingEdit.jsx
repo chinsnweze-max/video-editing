@@ -44,14 +44,22 @@ const Text = ({ it, width }) => {
     ...(it.upper != null ? { upper: it.upper } : {}), ...(it.k ? { k: it.k } : {}), ...(it.tshadow ? { tshadow: it.tshadow } : {}) };
   const text = s.upper ? it.text.toUpperCase() : it.text;
   const base = it.size || s.size;
-  const size = it.noFit ? base : Math.min(base, (width * (it.maxW || 0.88)) / Math.max(1, text.length * s.k));
+  const size = it.noFit ? base : Math.min(base, (width * (it.maxW || 0.88)) / Math.max(1, (text.length + (it.icon ? 1.6 : 0)) * s.k));
   const e = useEnter(it.appear ?? 0, it.anim);
+  const fnow = useCurrentFrame(); const { fps: fpsT } = useVideoConfig();
+  const strikeP = it.strike ? Math.max(0, Math.min(1, (fnow / fpsT - it.strike.at) / (it.strike.draw || 0.3))) : 0;
+  const body = it.spans ? it.spans.map((sp, i) => <span key={i} style={sp.color ? { color: sp.color } : undefined}>{s.upper ? sp.text.toUpperCase() : sp.text}</span>) : text;
   return (
     <div style={{ fontFamily: s.fontFamily, fontWeight: s.fontWeight, fontStyle: s.fontStyle || "normal",
       fontSize: size, lineHeight: it.lineHeight || 0.98, color: it.color || s.color, textShadow: it.shadow === false ? "none" : (s.tshadow || SHADOW),
       letterSpacing: it.tracking ?? (s.upper ? 1 : 0), whiteSpace: "nowrap", opacity: e.opacity,
       transform: `translate(${it.dx || 0}px, ${it.dy || 0}px) rotate(${it.rotate || 0}deg) ${e.transform}`,
-      transformOrigin: "center", marginTop: it.gap || 0 }}>{it.spans ? it.spans.map((sp, i) => <span key={i} style={sp.color ? { color: sp.color } : undefined}>{s.upper ? sp.text.toUpperCase() : sp.text}</span>) : text}</div>
+      transformOrigin: "center", marginTop: it.gap || 0, display: "flex", alignItems: "center", justifyContent: it.justify || "center", gap: size * 0.28 }}>
+      {it.icon && <Img src={staticFile(it.icon)} style={{ height: size * 0.82, width: size * 0.82, flex: "none", filter: "drop-shadow(0 2px 6px rgba(30,20,10,0.6))" }} />}
+      <span style={{ position: "relative", display: "inline-block" }}>{body}
+        {it.strike && strikeP > 0 && <span style={{ position: "absolute", left: "-3%", top: "50%", height: Math.max(4, size * 0.07), width: `${106 * strikeP}%`,
+          background: it.strike.color || "#EBA39A", borderRadius: 99, transform: "translateY(-50%) rotate(-2deg)", boxShadow: "0 2px 6px rgba(30,20,10,0.4)" }} />}
+      </span></div>
   );
 };
 
@@ -105,6 +113,84 @@ const DecorImg = ({ d }) => {
   const { width, height } = useVideoConfig(); const e = useEnter(d.appear || 0, d.anim || "pop");
   return <Img src={staticFile(d.src)} style={{ position: "absolute", left: d.x * width, top: d.y * height, width: d.w * width,
     transform: `translate(-50%,-50%) rotate(${d.rotate || 0}deg) ${e.transform}`, opacity: e.opacity }} />;
+};
+
+
+// ---------- episode graphics: counter, crowd of figures, single figure, full-screen card ----------
+const Person = ({ x, y, h, color, opacity = 1 }) => (
+  <g transform={`translate(${x} ${y})`} opacity={opacity}>
+    <circle cx={0} cy={-h * 0.72} r={h * 0.17} fill={color} />
+    <path d={`M ${-h * 0.27} 0 Q ${-h * 0.27} ${-h * 0.46} 0 ${-h * 0.48} Q ${h * 0.27} ${-h * 0.46} ${h * 0.27} 0 Z`} fill={color} />
+  </g>
+);
+const Counter = ({ d }) => {
+  const frame = useCurrentFrame(); const { fps, width, height } = useVideoConfig();
+  const p = Math.max(0, Math.min(1, (frame / fps - d.appear) / (d.dur || 1)));
+  const v = Math.round(d.from + (d.to - d.from) * Easing.out(Easing.cubic)(p));
+  const e = useEnter(d.appear, "fade");
+  return <div style={{ position: "absolute", left: 0, right: 0, top: d.y * height, textAlign: "center", opacity: e.opacity * (d.opacity ?? 1),
+    fontFamily: "Instrument Serif", fontSize: d.size, color: d.color, letterSpacing: 2, fontVariantNumeric: "tabular-nums",
+    textShadow: "0 3px 14px rgba(30,20,10,0.7)" }}>{v.toLocaleString("en-US")}</div>;
+};
+const Crowd = ({ d }) => {
+  const frame = useCurrentFrame(); const { fps, width, height } = useVideoConfig(); const t = frame / fps;
+  const cols = d.cols, rows = d.rows, x0 = d.x0 * width, y0 = d.y0 * height, w = d.w * width, hgt = d.h * height;
+  const cw = w / cols, ch = hgt / rows, fh = Math.min(cw, ch) * 0.9;
+  const ci = Math.floor(rows / 2) * cols + Math.floor(cols / 2);
+  const col = (k) => { let s = (k + 1) * 9301 % 233280; return s / 233280; };
+  const cp = Math.max(0, Math.min(1, (t - d.collapse) / 0.4));
+  const bigP = spring({ frame: frame - Math.round(d.collapse * fps), fps, config: { damping: 13, stiffness: 180 } });
+  const people = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const k = r * cols + c; const delay = col(k) * (d.fill || 0.8);
+    const a = Math.max(0, Math.min(1, (t - d.appear - delay) / 0.12));
+    if (k === ci) continue;
+    people.push(<Person key={k} x={x0 + c * cw + cw / 2} y={y0 + r * ch + ch * 0.95} h={fh} color="#FBF5E8" opacity={a * (1 - cp) * 0.9} />);
+  }
+  const cx = x0 + (ci % cols) * cw + cw / 2, cy = y0 + Math.floor(ci / cols) * ch + ch * 0.95;
+  const scale = 1 + bigP * ((d.bigH || 260) / fh - 1);
+  const tx = cx + (width / 2 - cx) * bigP, ty = cy + ((d.bigY || 0.42) * height - cy) * bigP;
+  const appearC = Math.max(0, Math.min(1, (t - d.appear) / 0.12));
+  const heart = t > d.collapse + 0.25 ? spring({ frame: frame - Math.round((d.collapse + 0.25) * fps), fps, config: { damping: 10 } }) : 0;
+  return (
+    <svg width={width} height={height} style={{ position: "absolute", left: 0, top: 0, filter: "drop-shadow(0 2px 4px rgba(30,20,10,0.55))" }}>
+      {people}
+      <g transform={`translate(${tx} ${ty}) scale(${scale})`}><Person x={0} y={0} h={fh} color={cp > 0 ? "#E6CB86" : "#FBF5E8"} opacity={appearC} /></g>
+      {heart > 0 && <g transform={`translate(${tx + fh * scale * 0.42} ${ty - fh * scale * 1.0}) scale(${heart * fh * scale * 0.012})`}>
+        <path d="M0 6 C-6 -2 -16 2 -12 10 C-9 16 0 22 0 22 C0 22 9 16 12 10 C16 2 6 -2 0 6 Z" fill="#EBA39A" /></g>}
+    </svg>
+  );
+};
+const Figure = ({ d }) => {
+  const frame = useCurrentFrame(); const { fps, width, height } = useVideoConfig();
+  const sp = spring({ frame: frame - Math.round(d.appear * fps), fps, config: { damping: 12, stiffness: 220 } });
+  if (frame / fps < d.appear) return null;
+  return <svg width={width} height={height} style={{ position: "absolute", left: 0, top: 0, filter: "drop-shadow(0 2px 6px rgba(30,20,10,0.6))" }}>
+    <g transform={`translate(${d.x * width} ${d.y * height}) scale(${sp})`}><Person x={0} y={0} h={d.h} color={d.color || "#E6CB86"} /></g></svg>;
+};
+const Card = ({ d }) => {
+  const frame = useCurrentFrame(); const { fps, width, height } = useVideoConfig(); const t = frame / fps;
+  const fadeIn = Math.min(1, (t - d.appear) / (d.fade ?? 0.18)), fadeOut = d.fadeOut ? Math.min(1, (d.end - t) / d.fadeOut) : 1;
+  const push = 1 + (d.push || 0) * Math.min(1, (t - d.appear) / Math.max(0.1, d.end - d.appear));
+  return (
+    <AbsoluteFill style={{ opacity: Math.max(0, Math.min(fadeIn, fadeOut)), background: d.bg || "#2A211C" }}>
+      <AbsoluteFill style={{ transform: `scale(${push})`, display: "flex", flexDirection: "column", justifyContent: d.justify || "center",
+        alignItems: d.align || "center", padding: `${d.padTop ?? 0}px ${d.padX ?? 80}px 0`, gap: d.rowGap ?? 26 }}>
+        {(d.rows || []).filter((r) => t >= (r.appear ?? d.appear)).map((r, i) => r.img
+          ? <DecorRowImg key={i} r={r} />
+          : <div key={i} style={{ width: "100%" }}><Text it={{ style: "caps", noFit: !!r.noFit, ...r }} width={width} />
+              {r.line && <div style={{ height: 3, background: r.lineColor || "rgba(230,203,134,0.55)", marginTop: 10,
+                width: `${100 * Math.min(1, (t - (r.appear ?? 0)) / 0.35)}%` }} />}
+              {r.sub && <div style={{ fontFamily: "Instrument Serif", fontSize: r.subSize || 46, color: r.subColor || "#D8C9B2", textAlign: r.justify === "flex-start" ? "left" : "center", marginTop: 6 }}>{r.sub}</div>}
+            </div>)}
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+const DecorRowImg = ({ r }) => {
+  const e = useEnter(r.appear ?? 0, r.anim || "pop");
+  return <div style={{ display: "flex", justifyContent: "center", opacity: e.opacity, transform: e.transform }}>
+    <Img src={staticFile(r.img)} style={{ height: r.h || 220, filter: "drop-shadow(0 4px 14px rgba(0,0,0,0.35))" }} /></div>;
 };
 
 const Pop = ({ children, style }) => {
@@ -188,6 +274,10 @@ export const TalkingEdit = ({ base, fgVideo, captions = [], blocks = [], title, 
       {decor.filter((d) => t >= (d.appear ?? d.at1 ?? 0) && t < d.end).map((d, i) =>
         d.type === "flipArrow" ? <FlipArrow key={`d${i}`} d={d} /> :
         d.type === "img" ? <DecorImg key={`d${i}`} d={d} /> :
+        d.type === "counter" ? <Counter key={`d${i}`} d={d} /> :
+        d.type === "crowd" ? <Crowd key={`d${i}`} d={d} /> :
+        d.type === "figure" ? <Figure key={`d${i}`} d={d} /> :
+        d.type === "card" ? <Card key={`d${i}`} d={d} /> :
         d.type === "text" ? (
           <div key={`d${i}`} style={{ position: "absolute", left: d.x * width, top: d.y * height, transform: "translate(-50%,-50%)" }}>
             <Text it={d} width={width} />
@@ -205,7 +295,7 @@ export const TalkingEdit = ({ base, fgVideo, captions = [], blocks = [], title, 
       {blk && (
         <div style={{ position: "absolute", left: 0, right: 0, top: `${blk.y * 100}%`, transform: `translateY(-50%) rotate(${blk.rotate || 0}deg)`,
           display: "flex", flexDirection: "column", alignItems: blk.align || "center", padding: "0 50px" }}>
-          {blk.items.filter((it) => t >= (it.appear ?? blk.start) && t < (it.until ?? blk.end)).map((it, i) => <Text key={i} it={it} width={width} />)}
+          {blk.items.filter((it) => t >= (it.show ?? it.appear ?? blk.start) && t < (it.until ?? blk.end)).map((it, i) => <Text key={i} it={it} width={width} />)}
         </div>)}
 
       {cap && (

@@ -17,6 +17,7 @@ The perfume video's text is my style going forward:
 - **Hook title:** full-screen stacked caps in cream **#F3E7CF**, with a fade only.
 - Product names and prices go in small spaced caps in the same font.
 - The older Anton / pink / yellow-serif caption rules below apply only if I ask for that look.
+- **Visual-interest toolkit (ep. 1, liked):** full-screen series slate (no stars) with the glitter sound only on the payoff word; icons beside list items; the shrink cut for overwhelm; a crowd of figures collapsing to one, with a callback later; full-screen cocoa cards for profiles, stories and the closing quote; two-level text (captions underneath, big key phrases mid-frame); strike-throughs in soft red. Always review the transcript with me first (the per-line audio review page).
 - **Editing direction** is under review: see `references/editing-refs-dec-2026.md`.
 
 ## My decisions (these override everything below)
