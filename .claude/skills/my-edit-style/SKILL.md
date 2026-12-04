@@ -22,6 +22,9 @@ The perfume video's text is my style going forward:
 - **Clip joins:** check for a word started at the end of one take and repeated at the start of the next (e.g. "f… favorite"). Cut before the onset.
 - **TikTok safe zone (always):** keep every text and graphic centre between y 0.14 and 0.72 and x <= 0.80, clear of the search bar, the caption/username block and the right-hand buttons. `build_props_b.py` asserts this.
 - **Lifestyle / opinion videos (not educational):** no labels, cards or lists; use editorial moodboard graphics instead (self-drawing line art via `draw`, colour and price `chip`s, fabric/button cut-outs) and small line icons. Graphics FRAME my face (corners above the head, beside the cheeks), never cover it, and each drawing sits directly under its own word label. See `examples/being-broke/`.
+- **Volume:** if I say don't touch the volume, use no gain, loudnorm or limiter at all (`[ac]anull`).
+- **Name intro:** just my name with a gold arrow at me, plus a matching graphic for the credential (e.g. a podium for "top 3"). No name-tag card.
+- **Always build from one consistent set of footage;** never mix old and re-graded clips.
 - **Editing direction** is under review: see `references/editing-refs-dec-2026.md`.
 
 ## My decisions (these override everything below)

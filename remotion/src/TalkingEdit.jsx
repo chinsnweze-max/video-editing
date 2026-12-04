@@ -237,6 +237,59 @@ const Chip = ({ d }) => {
   </div>;
 };
 
+
+// ---------- row of friends with hearts -> most hearts fade, a few go gold (likes vs. buyers) ----------
+const Friends = ({ d }) => {
+  const frame = useCurrentFrame(); const { fps, width, height } = useVideoConfig(); const t = frame / fps;
+  const n = d.n || 10, x0 = d.x0 * width, w = d.w * width, cw = w / n, fh = cw * 0.95, y = d.y * height;
+  const heart = (cx, cy, s, fill, op) => <path transform={`translate(${cx} ${cy}) scale(${s})`} opacity={op}
+    d="M0 6 C-6 -2 -16 2 -12 10 C-9 16 0 22 0 22 C0 22 9 16 12 10 C16 2 6 -2 0 6 Z" fill={fill} />;
+  const out = [];
+  for (let k = 0; k < n; k++) {
+    const cx = x0 + k * cw + cw / 2;
+    const a = Math.max(0, Math.min(1, (t - d.appear - k * 0.05) / 0.15));
+    const keep = (d.keep || []).includes(k);
+    const after = d.priceAt != null && t >= d.priceAt;
+    const fade = after && !keep ? Math.max(0.25, 1 - (t - d.priceAt - k * 0.04) / 0.35) : 1;
+    const ha = d.heartsAt != null ? Math.max(0, Math.min(1, (t - d.heartsAt - k * 0.06) / 0.15)) : 0;
+    const hFade = after && !keep ? Math.max(0, 1 - (t - d.priceAt - k * 0.04) / 0.3) : 1;
+    const col = after && keep ? "#E6CB86" : "#FBF5E8";
+    out.push(<g key={k} opacity={a * fade}><Person x={cx} y={y} h={fh} color={col} /></g>);
+    if (ha > 0) out.push(<g key={"h" + k}>{heart(cx + fh * 0.18, y - fh * 1.02, fh * 0.018 * (0.6 + 0.4 * ha), after && keep ? "#E6CB86" : "#EBA39A", ha * hFade)}</g>);
+  }
+  return <svg width={width} height={height} style={{ position: "absolute", left: 0, top: 0, filter: "drop-shadow(0 2px 5px rgba(20,12,6,0.6))" }}>{out}</svg>;
+};
+
+// ---------- mini landing page: product, price, early-access button with a click, sign-up counter ----------
+const Landing = ({ d }) => {
+  const frame = useCurrentFrame(); const { fps, width, height } = useVideoConfig(); const t = frame / fps;
+  const pop = spring({ frame: frame - Math.round(d.appear * fps), fps, config: { damping: 14, stiffness: 200 } });
+  const out = d.fadeOut && t > d.end - d.fadeOut ? (d.end - t) / d.fadeOut : 1;
+  const W = d.w * width, H = d.h * height;
+  const vis = (at) => Math.max(0, Math.min(1, (t - at) / 0.25));
+  const clickP = d.clickAt != null ? Math.max(0, Math.min(1, (t - d.clickAt + 0.5) / 0.5)) : 0;
+  const pressed = d.clickAt != null && t >= d.clickAt && t < d.clickAt + 0.18;
+  const cnt = d.countAt != null && t >= d.countAt ? Math.round(d.countTo * Easing.out(Easing.cubic)(Math.min(1, (t - d.countAt) / (d.countDur || 1.6)))) : 0;
+  const serif = { fontFamily: "Instrument Serif", color: "#2A211C" };
+  return (
+    <div style={{ position: "absolute", left: d.x * width - W / 2, top: d.y * height - H / 2, width: W, height: H, opacity: out,
+      transform: `scale(${0.85 + 0.15 * pop})`, background: "#FBF5E8", borderRadius: 30, boxShadow: "0 18px 50px rgba(0,0,0,0.45)",
+      display: "flex", flexDirection: "column", alignItems: "center", padding: "26px 30px", gap: 14, overflow: "hidden" }}>
+      <div style={{ width: "100%", display: "flex", justifyContent: "space-between", ...serif, fontSize: 34, letterSpacing: 4 }}>
+        <span>YOUR BRAND</span><span style={{ opacity: 0.5 }}>≡</span></div>
+      <div style={{ width: "100%", height: H * 0.34, background: "#EFE3CC", borderRadius: 18, display: "flex", alignItems: "center", justifyContent: "center", opacity: vis(d.productAt ?? d.appear) }}>
+        <Img src={staticFile(d.productIcon)} style={{ height: "70%" }} /></div>
+      <div style={{ ...serif, fontSize: 64, opacity: vis(d.priceAt ?? d.appear) }}>{d.price}</div>
+      <div style={{ position: "relative", opacity: vis(d.buttonAt ?? d.appear), background: pressed ? "#B98A2E" : "#2A211C", color: "#FBF5E8",
+        fontFamily: "Instrument Serif", fontSize: 40, letterSpacing: 3, padding: "16px 36px", borderRadius: 99, transform: `scale(${pressed ? 0.95 : 1})` }}>
+        JOIN EARLY ACCESS
+        {clickP > 0 && <Img src={staticFile(d.cursor)} style={{ position: "absolute", width: 70, left: `${70 + 40 * (1 - clickP)}%`, top: `${60 + 60 * (1 - clickP)}%` }} />}
+      </div>
+      <div style={{ ...serif, fontSize: 38, opacity: d.countAt != null && t >= d.countAt ? 1 : 0, fontVariantNumeric: "tabular-nums" }}>
+        <span style={{ color: "#B98A2E" }}>{cnt}</span> signed up</div>
+    </div>);
+};
+
 const Pop = ({ children, style }) => {
   const frame = useCurrentFrame(); const { fps } = useVideoConfig();
   const sc = spring({ frame, fps, config: { damping: 11, stiffness: 260, mass: 0.6 } });
@@ -319,6 +372,8 @@ export const TalkingEdit = ({ base, fgVideo, captions = [], blocks = [], title, 
         d.type === "flipArrow" ? <FlipArrow key={`d${i}`} d={d} /> :
         d.type === "img" ? <DecorImg key={`d${i}`} d={d} /> :
         d.type === "counter" ? <Counter key={`d${i}`} d={d} /> :
+        d.type === "friends" ? <Friends key={`d${i}`} d={d} /> :
+        d.type === "landing" ? <Landing key={`d${i}`} d={d} /> :
         d.type === "draw" ? <DrawOn key={`d${i}`} d={d} /> :
         d.type === "chip" ? <Chip key={`d${i}`} d={d} /> :
         d.type === "crowd" ? <Crowd key={`d${i}`} d={d} /> :
