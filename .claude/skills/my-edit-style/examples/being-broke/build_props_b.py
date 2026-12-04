@@ -62,18 +62,19 @@ mb0 = at(["pay", "attention"])["start"]; mb1 = at(["and", "this", "applies"])["s
 si, co, tx, de, be = at(["silhouette"]), at(["colors"]), at(["texture"]), at(["details"]), at(["beautiful"])
 DRESS = ["M410 120 Q500 170 590 120", "M410 120 L380 260 Q500 300 620 260 L590 120",
          "M380 260 Q330 520 220 860 Q500 930 780 860 Q670 520 620 260", "M440 300 Q470 600 400 880", "M560 300 Q530 600 600 880"]
-decor += [dict(type="draw", paths=DRESS, x=0.30, y=safe(0.45), w=0.46, appear=si["start"], draw=0.9, end=mb1, fadeOut=0.3, sw=13),
-          X(**T("silhouette", 76, color=GOLD, **ITAL), x=0.28, y=0.22, appear=si["start"] + 0.1, anim="fade", end=mb1)]
-for k, (col, x, r) in enumerate([("#A8232E", 0.55, -7), ("#C19A6B", 0.665, 3), ("#EFE3CC", 0.78, 9)]):
-    decor.append(dict(type="chip", color=col, h=0.095, x=x, y=safe(0.43), w=0.13, rotate=r, appear=co["start"] + k * 0.12, anim="slideR", end=mb1, fadeOut=0.3, pad=10))
-decor.append(X(**T("colour", 76, color=GOLD, **ITAL), x=0.66, y=0.31, appear=co["start"] + 0.1, anim="fade", end=mb1))
-decor += [dict(type="chip", img="media/fabric.png", x=0.42, y=safe(0.52), w=0.31, rotate=-5, appear=tx["start"], anim="rise", end=mb1, fadeOut=0.3, pad=0, paper="transparent", radius=0),
-          X(**T("texture", 72, color=GOLD, **ITAL), x=0.42, y=0.66, appear=tx["start"] + 0.1, anim="fade", end=mb1)]
 MAG = ["M500 150 A270 270 0 1 1 499 150", "M690 690 L880 880"]
-decor += [dict(type="img", src="media/button.png", x=0.67, y=safe(0.53), w=0.17, appear=de["start"], anim="pop", end=mb1),
-          dict(type="draw", paths=MAG, x=0.68, y=safe(0.54), w=0.32, appear=de["start"], draw=0.45, end=mb1, fadeOut=0.3, sw=22),
-          X(**T("details", 72, color=GOLD, **ITAL), x=0.70, y=0.66, appear=de["start"] + 0.1, anim="fade", end=mb1)]
-push(mb0, mb1, 1.05)
+L = lambda txt, x, y, t: X(**T(txt, 66, color=GOLD, **ITAL), x=x, y=y, appear=t, anim="fade", end=mb1)
+# frame AROUND the face (face skin ~x 0.32-0.68, y 0.32-0.60): top-left, top-right, left cheek, right cheek; each drawing right under its word
+decor += [L("silhouette", 0.22, 0.16, si["start"]),
+          dict(type="draw", paths=DRESS, x=0.22, y=safe(0.255), w=0.17, appear=si["start"], draw=0.9, end=mb1, fadeOut=0.3, sw=22)]
+decor.append(L("colour", 0.76, 0.16, co["start"]))
+for k, (col, x, r) in enumerate([("#A8232E", 0.69, -7), ("#C19A6B", 0.765, 3), ("#EFE3CC", 0.84 - 0.04, 8)]):
+    decor.append(dict(type="chip", color=col, h=0.055, x=x, y=safe(0.245), w=0.075, rotate=r, appear=co["start"] + k * 0.12, anim="slideR", end=mb1, fadeOut=0.3, pad=7))
+decor += [L("texture", 0.15, 0.40, tx["start"]),
+          dict(type="chip", img="media/fabric.png", x=0.15, y=safe(0.485), w=0.17, rotate=-5, appear=tx["start"], anim="rise", end=mb1, fadeOut=0.3, pad=0, paper="transparent", radius=0)]
+decor += [L("details", 0.80, 0.40, de["start"]),
+          dict(type="img", src="media/button.png", x=0.80, y=safe(0.48), w=0.10, appear=de["start"], anim="pop", end=mb1),
+          dict(type="draw", paths=MAG, x=0.805, y=safe(0.485), w=0.18, appear=de["start"], draw=0.45, end=mb1, fadeOut=0.3, sw=28)]
 for t in (si["start"], co["start"], tx["start"], de["start"]): S(t, "swish_fwd", 0.08, dur=0.3)
 S(be["start"], "sparkle", 0.13)
 

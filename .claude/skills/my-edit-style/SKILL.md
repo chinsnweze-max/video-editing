@@ -21,7 +21,7 @@ The perfume video's text is my style going forward:
 - **Don't cut away from my face for cards:** profile/story cards are rounded panels (`card` with `panel`) over the centre of the talking head. The closing line's text animates straight over my face and the video ends on me. A "correct answer" ding (`correct.wav`) plays on an answer/payoff line.
 - **Clip joins:** check for a word started at the end of one take and repeated at the start of the next (e.g. "f… favorite"). Cut before the onset.
 - **TikTok safe zone (always):** keep every text and graphic centre between y 0.14 and 0.72 and x <= 0.80, clear of the search bar, the caption/username block and the right-hand buttons. `build_props_b.py` asserts this.
-- **Lifestyle / opinion videos (not educational):** no labels, cards or lists; use editorial moodboard graphics instead (self-drawing line art via `draw`, colour and price `chip`s, fabric/button cut-outs) and small line icons. Use graphics to cover my eyes where I glance away. See `examples/being-broke/`.
+- **Lifestyle / opinion videos (not educational):** no labels, cards or lists; use editorial moodboard graphics instead (self-drawing line art via `draw`, colour and price `chip`s, fabric/button cut-outs) and small line icons. Graphics FRAME my face (corners above the head, beside the cheeks), never cover it, and each drawing sits directly under its own word label. See `examples/being-broke/`.
 - **Editing direction** is under review: see `references/editing-refs-dec-2026.md`.
 
 ## My decisions (these override everything below)
