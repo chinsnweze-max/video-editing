@@ -48,6 +48,10 @@ const Text = ({ it, width }) => {
   const e = useEnter(it.appear ?? 0, it.anim);
   const fnow = useCurrentFrame(); const { fps: fpsT } = useVideoConfig();
   const strikeP = it.strike ? Math.max(0, Math.min(1, (fnow / fpsT - it.strike.at) / (it.strike.draw || 0.3))) : 0;
+  if (it.img) return (
+    <div style={{ opacity: e.opacity, transform: `rotate(${it.rotate || 0}deg) ${e.transform}`, marginTop: it.gap || 0, display: "flex", justifyContent: "center" }}>
+      <Img src={staticFile(it.img)} style={{ height: it.imgH || 200, filter: "drop-shadow(0 6px 14px rgba(20,12,6,0.5))" }} />
+    </div>);
   const body = it.spans ? it.spans.map((sp, i) => <span key={i} style={sp.color ? { color: sp.color } : undefined}>{s.upper ? sp.text.toUpperCase() : sp.text}</span>) : text;
   return (
     <div style={{ fontFamily: s.fontFamily, fontWeight: s.fontWeight, fontStyle: s.fontStyle || "normal",
