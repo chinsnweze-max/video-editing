@@ -105,17 +105,18 @@ snap(W[W.index(ab) + 1]["start"], 1.1, cut_after(ab["start"]))
 
 # 12. "just one person" callback
 op = at(["one", "person"], line=12); e12 = lend(12)
+S(op["start"], "correct", 0.22, dur=0.9)
 decor += [dict(type="figure", appear=op["start"], x=0.5, y=0.2, h=150, end=e12 + 0.1),
           T("one person", 110, type="text", color=GOLD, x=0.5, y=0.245, appear=op["start"], anim="fade", end=e12 + 0.1)]
 
 # 13-14. customer profile card (captions continue underneath)
 s13, e14 = lstart(13), lend(14) + 0.15
 def qa(seq, line): return at(seq, line=line)["start"]
-rows = [T("customer profile", 64, tracking=10, color=GOLD, appear=s13)]
+rows = [T("customer profile", 54, tracking=10, color=GOLD, appear=s13)]
 for lab, t in [("who", qa(["who"], 13)), ("what they do", qa(["what", "do", "they", "do"], 13)), ("their day", qa(["what", "does"], 13)),
                ("their problems", qa(["what", "problems"], 13)), ("your solution", qa(["how", "can", "you", "solve"], 14))]:
-    rows.append(T(lab, 104, appear=t, justify="flex-start", anim="fade", line=True, noFit=True)); S(t, "typing_short", 0.06, dur=0.45)
-decor.append(dict(type="card", appear=s13, end=e14, bg=COCOA, justify="flex-start", align="stretch", padTop=230, padX=110, rowGap=34, rows=rows))
+    rows.append(T(lab, 84, appear=t, justify="flex-start", anim="fade", line=True, noFit=True)); S(t, "typing_short", 0.06, dur=0.45)
+decor.append(dict(type="card", appear=s13, end=e14, panel=dict(x=0.06, y=0.13, w=0.88, h=0.385), bg="rgba(42,33,28,0.88)", fade=0.12, justify="flex-start", align="stretch", padTop=60, padX=70, rowGap=22, rows=rows))
 low.append((s13, e14))
 
 # 15. Airbnb + logo
@@ -127,11 +128,11 @@ S(ab1["start"], "click", 0.4)
 # 16. origin story card
 s16, e16 = lstart(16), lend(16) + 0.15
 sf, tg, dc, cf = qa(["san", "francisco"], 16), qa(["two", "guys"], 16), qa(["design", "conference"], 16), qa(["couldn't", "find"], 16)
-decor.append(dict(type="card", appear=tg - 0.12, end=e16, bg=COCOA, push=0.04, justify="flex-start", padTop=300, rowGap=40, rows=[
-    T("two guys", 110, appear=tg, icon="icons/bed-double.svg", anim="pop", sub="renting out air mattresses"),
-    T("san francisco", 96, appear=sf, icon="icons/map-pin.svg", anim="pop"),
-    T("design conference", 96, appear=dc, anim="fade", color=GOLD),
-    T("no hotel rooms", 96, appear=cf, anim="pop", color=RED)]))
+decor.append(dict(type="card", appear=tg - 0.12, end=e16, panel=dict(x=0.06, y=0.15, w=0.88, h=0.37), bg="rgba(42,33,28,0.88)", fade=0.12, push=0.03, rowGap=30, rows=[
+    T("two guys", 100, appear=tg, icon="icons/bed-double.svg", anim="pop", sub="renting out air mattresses"),
+    T("san francisco", 88, appear=sf, icon="icons/map-pin.svg", anim="pop"),
+    T("design conference", 88, appear=dc, anim="fade", color=GOLD),
+    T("no hotel rooms", 88, appear=cf, anim="pop", color=RED)]))
 S(tg, "pop", 0.1, dur=0.2); S(sf, "pop_hi", 0.1, dur=0.2); low.append((tg - 0.12, e16))
 
 # 17. strike-through
@@ -153,12 +154,13 @@ S(k1["start"], "thud", 0.26, dur=0.25); S(k2["start"], "thud", 0.32, dur=0.25)
 # 19-20. closing card
 s19 = lstart(19); its = lstart(20); wh = at(["where"], line=20)
 st = dict(at=its, color=RED, draw=0.35)
-decor.append(dict(type="card", appear=s19, end=total + 0.1, bg=COCOA, push=0.06, rowGap=4, rows=[
-    T("think smaller about", 98, appear=s19, color=IVORY, noFit=True),
-    T("what your business", 108, appear=s19 + 0.45, color=RED, strike=st, noFit=True, gap=30),
-    T("could become", 108, appear=s19 + 0.45, color=RED, strike=dict(at=its + 0.15, color=RED, draw=0.3), noFit=True),
-    T("where it needs", 140, appear=wh["start"], color=GOLD, anim="fade", gap=40, noFit=True),
-    T("to start.", 140, appear=wh["start"], color=GOLD, anim="fade", noFit=True)]))
+def over(text, size, y, **kw): return T(text, size, type="text", x=0.5, y=y, end=total + 0.1, noFit=True, **kw)
+decor += [over("think smaller about", 84, 0.075, appear=s19, color=IVORY, anim="fade"),
+          over("what your business", 94, 0.13, appear=s19 + 0.45, color=RED, anim="fade", strike=st),
+          over("could become", 94, 0.18, appear=s19 + 0.45, color=RED, anim="fade", strike=dict(at=its + 0.15, color=RED, draw=0.3)),
+          over("where it needs", 118, 0.245, appear=wh["start"], color=GOLD, anim="fade"),
+          over("to start.", 118, 0.305, appear=wh["start"], color=GOLD, anim="fade")]
+push(s19, total, 1.06)
 hide.append((s19, total + 0.1))
 
 # ---- plain captions ----

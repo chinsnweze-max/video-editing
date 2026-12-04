@@ -31,6 +31,10 @@ for i in range(1,5):
         for x,y in zip(cuts,cuts[1:]):
             segs.append([src,x,y,"talk"])
             if joke and abs(y-joke)<1e-6: segs.append(["assetV4.mov",0,3.4,"joke"])
+# clip 1 ends on the onset of "f(avorite)" and clip 2 repeats the word: cut clip 1 before the "f", skip clip 2's lead-in silence
+for s_ in segs:
+    if s_[0] == "t1.mov" and s_[2] > 19.3: s_[2] = 19.30
+    if s_[0] == "t2.mov" and s_[1] < 0.04: s_[1] = 0.04
 # snap every cut to an exact frame so video and audio segment lengths match (no A/V drift)
 fr=lambda t: round(round(t*FPS)/FPS, 4)
 for s_ in segs: s_[1], s_[2] = fr(s_[1]), fr(s_[2])

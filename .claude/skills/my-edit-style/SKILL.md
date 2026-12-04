@@ -18,6 +18,8 @@ The perfume video's text is my style going forward:
 - Product names and prices go in small spaced caps in the same font.
 - The older Anton / pink / yellow-serif caption rules below apply only if I ask for that look.
 - **Visual-interest toolkit (ep. 1, liked):** full-screen series slate (no stars) with the glitter sound only on the payoff word; icons beside list items; the shrink cut for overwhelm; a crowd of figures collapsing to one, with a callback later; full-screen cocoa cards for profiles, stories and the closing quote; two-level text (captions underneath, big key phrases mid-frame); strike-throughs in soft red. Always review the transcript with me first (the per-line audio review page).
+- **Don't cut away from my face for cards:** profile/story cards are rounded panels (`card` with `panel`) over the centre of the talking head. The closing line's text animates straight over my face and the video ends on me. A "correct answer" ding (`correct.wav`) plays on an answer/payoff line.
+- **Clip joins:** check for a word started at the end of one take and repeated at the start of the next (e.g. "f… favorite"). Cut before the onset.
 - **Editing direction** is under review: see `references/editing-refs-dec-2026.md`.
 
 ## My decisions (these override everything below)

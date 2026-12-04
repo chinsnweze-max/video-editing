@@ -128,4 +128,8 @@ def thud(f0=150, f1=48, dur=0.2):                                     # short pu
     click = bandnoise(n, 300, 4000) * env(n, 0.0003, 0.004) * 0.5
     return np.tanh(2.2 * (body + click))                                    # a little saturation for punch
 save(f"{out}/thud.wav", thud(), peak_db=-3)
+# "correct answer" ding: two quick bright bell notes rising a major sixth (C6 -> A6), game-show style but soft
+cn = np.zeros(int(SR * 0.9)); n1, n2 = bell(1046.5, 0.55) * 0.8, bell(1760.0, 0.75)
+cn[:len(n1)] += n1; k = int(0.11 * SR); cn[k:k + len(n2)] += n2[: len(cn) - k]
+save(f"{out}/correct.wav", cn, peak_db=-5)
 print(f"SFX kit -> {out}/: " + ", ".join(sorted(f[:-4] for f in os.listdir(out) if f.endswith(".wav"))))

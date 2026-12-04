@@ -172,10 +172,16 @@ const Card = ({ d }) => {
   const frame = useCurrentFrame(); const { fps, width, height } = useVideoConfig(); const t = frame / fps;
   const fadeIn = Math.min(1, (t - d.appear) / (d.fade ?? 0.18)), fadeOut = d.fadeOut ? Math.min(1, (d.end - t) / d.fadeOut) : 1;
   const push = 1 + (d.push || 0) * Math.min(1, (t - d.appear) / Math.max(0.1, d.end - d.appear));
+  const P = d.panel;                                      // overlay mode: a rounded panel over the centre of the footage
+  const pop = P ? spring({ frame: frame - Math.round(d.appear * fps), fps, config: { damping: 14, stiffness: 200, mass: 0.7 } }) : 1;
   return (
-    <AbsoluteFill style={{ opacity: Math.max(0, Math.min(fadeIn, fadeOut)), background: d.bg || "#2A211C" }}>
-      <AbsoluteFill style={{ transform: `scale(${push})`, display: "flex", flexDirection: "column", justifyContent: d.justify || "center",
-        alignItems: d.align || "center", padding: `${d.padTop ?? 0}px ${d.padX ?? 80}px 0`, gap: d.rowGap ?? 26 }}>
+    <AbsoluteFill style={{ opacity: Math.max(0, Math.min(fadeIn, fadeOut)), background: P ? "transparent" : (d.bg || "#2A211C") }}>
+      {P && <div style={{ position: "absolute", left: P.x * width, top: P.y * height, width: P.w * width, height: P.h * height,
+        background: d.bg || "rgba(42,33,28,0.93)", borderRadius: P.radius ?? 36, boxShadow: "0 18px 50px rgba(0,0,0,0.45)",
+        transform: `scale(${0.85 + 0.15 * pop})`, transformOrigin: "center" }} />}
+      <AbsoluteFill style={{ transform: `scale(${push * (P ? 0.85 + 0.15 * pop : 1)})`, display: "flex", flexDirection: "column", justifyContent: d.justify || "center",
+        alignItems: d.align || "center", padding: `${d.padTop ?? 0}px ${d.padX ?? 80}px 0`, gap: d.rowGap ?? 26,
+        ...(P ? { left: P.x * width, top: P.y * height, width: P.w * width, height: P.h * height, right: "auto", bottom: "auto", transformOrigin: "center" } : {}) }}>
         {(d.rows || []).filter((r) => t >= (r.appear ?? d.appear)).map((r, i) => r.img
           ? <DecorRowImg key={i} r={r} />
           : <div key={i} style={{ width: "100%" }}><Text it={{ style: "caps", noFit: !!r.noFit, ...r }} width={width} />
