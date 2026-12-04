@@ -199,6 +199,40 @@ const DecorRowImg = ({ r }) => {
     <Img src={staticFile(r.img)} style={{ height: r.h || 220, filter: "drop-shadow(0 4px 14px rgba(0,0,0,0.35))" }} /></div>;
 };
 
+
+// ---------- line drawing that draws itself on (paths in a 1000x1000 box) and swatch/price chips ----------
+const DrawOn = ({ d }) => {
+  const frame = useCurrentFrame(); const { fps, width, height } = useVideoConfig(); const t = frame / fps;
+  const p = Math.max(0, Math.min(1, (t - d.appear) / (d.draw || 0.8)));
+  const out = d.fadeOut && t > d.end - d.fadeOut ? (d.end - t) / d.fadeOut : 1;
+  const w = d.w * width;
+  return <svg width={w} height={w} viewBox="0 0 1000 1000" style={{ position: "absolute", left: d.x * width - w / 2, top: d.y * height - w / 2,
+    opacity: out, transform: `rotate(${d.rotate || 0}deg)`, filter: "drop-shadow(0 3px 8px rgba(30,20,10,0.6))", overflow: "visible" }}>
+    {d.fill && <circle cx="500" cy="500" r={d.fill.r} fill={d.fill.color} opacity={Math.min(1, p * 2)} />}
+    {d.paths.map((pd, i) => <path key={i} d={pd} fill="none" stroke={d.color || "#E6CB86"} strokeWidth={d.sw || 14} strokeLinecap="round"
+      strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />)}
+  </svg>;
+};
+const Chip = ({ d }) => {
+  const frame = useCurrentFrame(); const { fps, width, height } = useVideoConfig(); const t = frame / fps;
+  const e = useEnter(d.appear, d.anim || "slideR");
+  const out = d.fadeOut && t > d.end - d.fadeOut ? (d.end - t) / d.fadeOut : 1;
+  const strikeP = d.strike ? Math.max(0, Math.min(1, (t - d.strike.at) / (d.strike.draw || 0.3))) : 0;
+  return <div style={{ position: "absolute", left: d.x * width, top: d.y * height, width: d.w * width,
+    transform: `translate(-50%,-50%) rotate(${d.rotate || 0}deg) ${e.transform}`, opacity: e.opacity * out,
+    background: d.paper || "#FBF5E8", padding: d.pad ?? 14, paddingBottom: d.label ? 10 : (d.pad ?? 14), borderRadius: d.radius ?? 6,
+    boxShadow: "0 10px 26px rgba(20,12,6,0.45)" }}>
+    {d.color && <div style={{ height: d.h * height, background: d.color, borderRadius: 3 }} />}
+    {d.img && <Img src={staticFile(d.img)} style={{ width: "100%", display: "block" }} />}
+    {d.label && <div style={{ position: "relative", fontFamily: "Instrument Serif", fontStyle: d.italic === false ? "normal" : "italic",
+      fontSize: d.labelSize || 40, color: d.ink || "#2A211C", textAlign: "center", marginTop: d.color || d.img ? 8 : 0, whiteSpace: "nowrap" }}>
+      {d.label}
+      {d.strike && strikeP > 0 && <span style={{ position: "absolute", left: "4%", top: "52%", height: 5, width: `${92 * strikeP}%`,
+        background: d.strike.color || "#C2564B", borderRadius: 99, transform: "rotate(-4deg)" }} />}
+    </div>}
+  </div>;
+};
+
 const Pop = ({ children, style }) => {
   const frame = useCurrentFrame(); const { fps } = useVideoConfig();
   const sc = spring({ frame, fps, config: { damping: 11, stiffness: 260, mass: 0.6 } });
@@ -281,6 +315,8 @@ export const TalkingEdit = ({ base, fgVideo, captions = [], blocks = [], title, 
         d.type === "flipArrow" ? <FlipArrow key={`d${i}`} d={d} /> :
         d.type === "img" ? <DecorImg key={`d${i}`} d={d} /> :
         d.type === "counter" ? <Counter key={`d${i}`} d={d} /> :
+        d.type === "draw" ? <DrawOn key={`d${i}`} d={d} /> :
+        d.type === "chip" ? <Chip key={`d${i}`} d={d} /> :
         d.type === "crowd" ? <Crowd key={`d${i}`} d={d} /> :
         d.type === "figure" ? <Figure key={`d${i}`} d={d} /> :
         d.type === "card" ? <Card key={`d${i}`} d={d} /> :
