@@ -290,6 +290,28 @@ const Landing = ({ d }) => {
     </div>);
 };
 
+
+// ---------- credit roll: lines enter at the bottom, each new line pushes the stack up, lines fade out at the top ----------
+const Roll = ({ d }) => {
+  const frame = useCurrentFrame(); const { fps, width, height } = useVideoConfig(); const t = frame / fps;
+  const ease = (x) => { const c = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - c, 3); };
+  const S = d.lines.reduce((a, l) => a + ease((t - l.at) / 0.28), 0);
+  const out = d.fadeAt != null ? Math.max(0, Math.min(1, 1 - (t - d.fadeAt) / 0.25)) : 1;
+  return (
+    <AbsoluteFill style={{ opacity: out }}>
+      {d.lines.map((l, k) => {
+        const e = ease((t - l.at) / 0.28); if (e <= 0) return null;
+        const y = d.bottomY - d.pitch * (S - (k + 1));
+        const top = Math.max(0, Math.min(1, (y - d.topY) / d.pitch));
+        const op = Math.min(e, top); if (op <= 0.01) return null;
+        return <div key={k} style={{ position: "absolute", left: 0, right: 0, top: y * height, transform: "translateY(-50%)", textAlign: "center", opacity: op,
+          fontFamily: "Instrument Serif", fontSize: d.size, color: d.color || "#FBF5E8", letterSpacing: 3, whiteSpace: "nowrap", lineHeight: 1,
+          textShadow: "0 2px 8px rgba(30,20,10,0.9), 0 0 3px rgba(30,20,10,0.85), 0 0 18px rgba(30,20,10,0.65), 0 0 40px rgba(30,20,10,0.45)" }}>{l.text.toUpperCase()}</div>;
+      })}
+    </AbsoluteFill>
+  );
+};
+
 const Pop = ({ children, style }) => {
   const frame = useCurrentFrame(); const { fps } = useVideoConfig();
   const sc = spring({ frame, fps, config: { damping: 11, stiffness: 260, mass: 0.6 } });
@@ -372,6 +394,7 @@ export const TalkingEdit = ({ base, fgVideo, captions = [], blocks = [], title, 
         d.type === "flipArrow" ? <FlipArrow key={`d${i}`} d={d} /> :
         d.type === "img" ? <DecorImg key={`d${i}`} d={d} /> :
         d.type === "counter" ? <Counter key={`d${i}`} d={d} /> :
+        d.type === "roll" ? <Roll key={`d${i}`} d={d} /> :
         d.type === "friends" ? <Friends key={`d${i}`} d={d} /> :
         d.type === "landing" ? <Landing key={`d${i}`} d={d} /> :
         d.type === "draw" ? <DrawOn key={`d${i}`} d={d} /> :

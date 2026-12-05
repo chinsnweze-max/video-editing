@@ -25,6 +25,9 @@ The perfume video's text is my style going forward:
 - **Volume:** if I say don't touch the volume, use no gain, loudnorm or limiter at all (`[ac]anull`).
 - **Name intro:** just my name with a gold arrow at me, plus a matching graphic for the credential (e.g. a podium for "top 3"). No name-tag card.
 - **Always build from one consistent set of footage;** never mix old and re-graded clips.
+- **Simple mode (when I say keep it simple):** captions + only the zooms I list. No SFX, no animations, no extra cuts, no pause removal, volume untouched. Suggest extra ideas in the plan, never add them unasked.
+- **Captions in simple mode:** small-medium, one fixed place (top edge just under the lowest chin position in the whole video), only changing during zooms. Get the zooms' count/words confirmed (e.g. "3 zooms total").
+- **Caption editor page:** always use my edited words verbatim (never "correct" them).
 - **Editing direction** is under review: see `references/editing-refs-dec-2026.md`.
 
 ## My decisions (these override everything below)
