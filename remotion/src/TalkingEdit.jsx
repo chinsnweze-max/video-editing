@@ -113,6 +113,14 @@ const FlipArrow = ({ d }) => {
   );
 };
 
+const Photo = ({ d }) => {   // reference photo card under the captions: fixed height, rounded, soft shadow, quick fade in/out
+  const { width, height, fps } = useVideoConfig(); const frame = useCurrentFrame(); const t = frame / fps;
+  const a = Math.max(0, Math.min(1, (t - d.appear) / 0.14)), o = Math.max(0, Math.min(1, (d.end - t) / 0.12));
+  return <Img src={staticFile(d.src)} style={{ position: "absolute", left: d.x * width, top: d.y * height, height: d.h * height, width: "auto",
+    transform: `translateX(-50%) translateY(${(1 - a) * 18}px) scale(${0.94 + 0.06 * a})`, opacity: Math.min(a, o), borderRadius: d.radius ?? 22,
+    border: "3px solid rgba(251,245,232,0.92)", boxShadow: "0 10px 28px rgba(20,12,6,0.55)", objectFit: "cover" }} />;
+};
+
 const DecorImg = ({ d }) => {
   const { width, height } = useVideoConfig(); const e = useEnter(d.appear || 0, d.anim || "pop");
   return <Img src={staticFile(d.src)} style={{ position: "absolute", left: d.x * width, top: d.y * height, width: d.w * width,
@@ -394,6 +402,7 @@ export const TalkingEdit = ({ base, fgVideo, captions = [], blocks = [], title, 
       {decor.filter((d) => t >= (d.appear ?? d.at1 ?? 0) && t < d.end).map((d, i) =>
         d.type === "flipArrow" ? <FlipArrow key={`d${i}`} d={d} /> :
         d.type === "img" ? <DecorImg key={`d${i}`} d={d} /> :
+        d.type === "photo" ? <Photo key={`d${i}`} d={d} /> :
         d.type === "counter" ? <Counter key={`d${i}`} d={d} /> :
         d.type === "roll" ? <Roll key={`d${i}`} d={d} /> :
         d.type === "friends" ? <Friends key={`d${i}`} d={d} /> :
