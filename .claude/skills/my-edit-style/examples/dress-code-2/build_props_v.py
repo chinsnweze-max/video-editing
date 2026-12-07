@@ -33,7 +33,7 @@ nxt = lambda w: W[W.index(w) + 1]["start"] if W.index(w) + 1 < len(W) else total
 IVORY = "#FBF5E8"
 SH = "0 2px 8px rgba(30,20,10,0.9), 0 0 3px rgba(30,20,10,0.85), 0 0 18px rgba(30,20,10,0.65), 0 0 40px rgba(30,20,10,0.45)"
 CAP = dict(style="caps", fontFamily="Instrument Serif", fontWeight=400, fontStyle="normal", upper=True, k=0.5, tracking=3, color=IVORY, tshadow=SH)
-SIZE = 68                                                         # small-medium
+SIZE = 58                                                         # small-medium
 FACE = json.load(open("face.json"))["faces"]
 _b = [(f[1] + f[3]) if f else None for f in FACE]
 _last = 0.5
@@ -74,9 +74,10 @@ snap(lk["start"], 1.12, inn["start"]); snap(inn["start"], 1.28, inn["start"] + 0
 # "see what happens": abrupt hard cut to a side-eye close-up
 sw = at(["see", "what", "happens."], 19); lp = at(["last"], 20)
 fcx = sum(face_c(sw["start"] + k * 0.05) for k in range(8)) / 8
-camera.append({"start": sw["start"], "end": sw["start"] + 0.001, "from": 1.9, "to": 1.9, "ease": "snap", "until": round(lp["start"] - 0.04, 3), "ox": round(fcx, 3), "oy": 0.36})
+SIDE = (sw["start"], round(lp["start"] - 0.04, 3))
+camera.append({"start": sw["start"], "end": sw["start"] + 0.001, "from": 1.6, "to": 1.6, "ease": "snap", "until": SIDE[1], "ox": 0.0, "oy": 0.55})
 nw = None
-sfx = [dict(t=86.667, name="punch", volume=0.9)]    # hand hits the lens (frame 2600)
+sfx = [dict(t=86.667, name="punch", volume=0.7)]    # hand hits the lens (frame 2600)
 
 # --- title: DRESS CODE: at the top, then a credit roll through the frame ---
 dc = at(["dress", "code"], 1); lets = lg["start"]
@@ -87,7 +88,7 @@ words = [w for w in W if w["line"] == 1 and w["start"] >= dc["end"] - 0.05]
 flat = [w for w in words]; pos = 0
 for ln in LINES:
     n = len(ln.split()); ROLL_AT.append(flat[pos]["start"]); pos += n
-decor.append(dict(type="roll", lines=[dict(text=t_, at=a_) for t_, a_ in zip(LINES, ROLL_AT)], bottomY=0.68, pitch=0.072, topY=0.235, size=116, fadeAt=lets - 0.05, end=lets + 0.3))
+decor.append(dict(type="roll", lines=[dict(text=t_, at=a_) for t_, a_ in zip(LINES, ROLL_AT)], bottomY=0.68, pitch=0.072, topY=0.235, size=116, fadeAt=lets - 0.32, end=lets + 0.02))
 
 # --- captions: one word at a time, medium, right under the chin (follows it, accounting for zooms) ---
 caps = []
@@ -107,7 +108,7 @@ for c in caps:
 # Outside zooms: ONE fixed spot (top edge just below the lowest the chin ever gets, 0.655 at ~15 s). During a zoom the face is bigger and the
 # caption is allowed to change: it follows the chin (projected through the zoom) and bigger words grow downward from that top edge.
 import math
-TOP = 0.685
+TOP = 0.69
 def zoom_val(t):
     for m in camera:
         if m["start"] <= t < m["until"]:
@@ -125,6 +126,8 @@ for c in caps:
         top = min(top, 0.70)
     else: top = TOP
     c["y"] = round(top + 0.36 * c["size"] / 1920, 4); del c["_k"]
+for c in caps:
+    if SIDE[0] - 0.01 <= c['start'] < SIDE[1]: c['y'] = round(0.70 + 0.36 * c['size'] / 1920, 4)   # side-eye close-up: face turned, detector blind -> fixed spot under the chin
 merged = []
 for c in caps:
     if merged and merged[-1]["size"] == SIZE == c["size"] and merged[-1]["end"] - merged[-1]["start"] < 0.1 and abs(merged[-1]["end"] - c["start"]) < 0.02 and len(merged[-1]["text"]) + len(c["text"]) <= 12:
