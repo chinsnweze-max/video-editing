@@ -221,3 +221,8 @@ timeline, and moving captions off important parts of inserted assets.
 1. Do the look-alike fonts read right once you test them? Should the base stay an A-style heavy sans (Inter Bold for now; A looked Poppins-like), or become Anton/Oswald? Exact hex colours are still guesses.
 2. Your own sign-off line and sticker (B's is "Bye, baddies 💘"; you'll want your own).
 3. Do you have a recurring series title/card, like B's "the final cut"?
+
+## Camera pans and punch sfx (dress code part 2)
+- Camera moves accept `ox2` (and `ox`): with constant zoom, the scale origin slides from `ox` to `ox2`, giving a sideways pan (used for frantic "where's my bag?" left/right/left/right).
+- `scripts/make_punch.py OUT.wav` makes a loud exaggerated punch (assets/sfx/punch.wav); place it frame-exact on hand-hits-lens.
+- Hard cut to a side-eye close-up = one `snap` move at 1.9x with no easing back until the next line.

@@ -335,6 +335,7 @@ const cameraAt = (t, moves) => {
     const p = Math.min(1, (t - m.start) / Math.max(0.001, m.end - m.start));
     const e = m.ease === "snap" ? Easing.out(Easing.cubic)(p) : Easing.inOut(Easing.sin)(p);
     s = m.from + (m.to - m.from) * e; ox = m.ox ?? ox; oy = m.oy ?? oy;
+    if (m.ox2 != null) ox = m.ox + (m.ox2 - m.ox) * e;   // pan: slide the scale origin (constant zoom => sideways camera move)
   }
   return { s, ox, oy };
 };
