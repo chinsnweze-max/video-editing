@@ -116,7 +116,7 @@ const FlipArrow = ({ d }) => {
 const Photo = ({ d }) => {   // reference photo card under the captions: fixed height, rounded, soft shadow, quick fade in/out
   const { width, height, fps } = useVideoConfig(); const frame = useCurrentFrame(); const t = frame / fps;
   const a = Math.max(0, Math.min(1, (t - d.appear) / 0.14)), o = Math.max(0, Math.min(1, (d.end - t) / 0.12));
-  return <Img src={staticFile(d.src)} style={{ position: "absolute", left: d.x * width, top: d.y * height, height: d.h * height, width: "auto",
+  return <Img src={staticFile(d.src)} style={{ position: "absolute", left: d.x * width, top: d.y * height, height: d.h * height, width: d.w != null ? d.w * width : "auto", objectPosition: d.pos || "50% 50%",
     transform: `translateX(-50%) translateY(${(1 - a) * 18}px) scale(${0.94 + 0.06 * a})`, opacity: Math.min(a, o), borderRadius: d.radius ?? 22,
     border: "3px solid rgba(251,245,232,0.92)", boxShadow: "0 10px 28px rgba(20,12,6,0.55)", objectFit: "cover" }} />;
 };

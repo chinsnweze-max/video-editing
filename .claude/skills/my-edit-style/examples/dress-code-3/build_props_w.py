@@ -85,21 +85,26 @@ decor.append(dict(type="roll", lines=[dict(text=t_, at=a_) for t_, a_ in zip(LIN
 
 # --- reference photos under the captions (below the chin, above the bottom UI) ---
 AR = json.load(open("photo_ar.json")); PY, PH = 0.75, 0.165
-def photo(k, a, b, x=0.5): decor.append(dict(type="photo", src=f"media/photos/{k}.jpg", x=round(x, 4), y=PY, h=PH, appear=round(a, 3), end=round(b, 3)))
-def pair(k1, k2, a, b):
-    w1, w2, gap = AR[k1] * PH * 1920, AR[k2] * PH * 1920, 26; tot = w1 + w2 + gap
-    photo(k1, a, b, (540 - tot / 2 + w1 / 2) / 1080); photo(k2, a, b, (540 + tot / 2 - w2 / 2) / 1080)
+# every section uses ONE crop size (aspect = w/h of the card) so its photos match
+PX = 0.165 * 1920
+ASPECT = {"outfit": 0.78, "jewel": 1.0, "hair": 0.8, "sun": 0.8}
+POS = {"blue": "50% 30%", "brown": "50% 35%", "green": "50% 35%", "burgundy": "50% 30%", "cream": "50% 30%", "gold": "50% 50%", "pearl": "50% 50%", "watch": "50% 50%",
+       "hair1": "50% 25%", "hair2": "50% 15%", "sun1": "50% 40%", "sun2": "50% 38%"}
+def photo(k, a, b, sec, x=0.5): decor.append(dict(type="photo", src=f"media/photos/{k}.jpg", x=round(x, 4), y=PY, h=PH, w=round(ASPECT[sec] * PX / 1080, 4), pos=POS[k], appear=round(a, 3), end=round(b, 3)))
+def pair(k1, k2, a, b, sec):
+    w, gap = ASPECT[sec] * PX, 26; tot = 2 * w + gap
+    photo(k1, a, b, sec, (540 - tot / 2 + w / 2) / 1080); photo(k2, a, b, sec, (540 + tot / 2 - w / 2) / 1080)
 # outfits: one at a time on each colour word
 cols = [("blue", at(["blues,"], 5)), ("burgundy", at(["burgundy,"], 5)), ("green", at(["emerald"], 5)), ("cream", at(["creams,"], 5)), ("brown", at(["brown."], 5))]
 end_colors = at(["i'd", "recommend"], 6)["start"] - 0.05
-for i, (k, w) in enumerate(cols): photo(k, w["start"], cols[i + 1][1]["start"] if i + 1 < len(cols) else end_colors)
+for i, (k, w) in enumerate(cols): photo(k, w["start"], cols[i + 1][1]["start"] if i + 1 < len(cols) else end_colors, "outfit")
 # jewelry: gold earrings -> pearl earrings -> watch (stays through the "room on your wrist" point)
 gd, pl, cl = at(["gold"], 7), at(["pearl"], 7), at(["classic"], 7); fhr = at(["for", "hair,"], 9)["start"]
-photo("gold", gd["start"], pl["start"]); photo("pearl", pl["start"], cl["start"]); photo("watch", cl["start"], fhr - 0.1)
+photo("gold", gd["start"], pl["start"], "jewel"); photo("pearl", pl["start"], cl["start"], "jewel"); photo("watch", cl["start"], fhr - 0.1, "jewel")
 # hair pair: through "keeps hair out of your face"
-fc = at(["face."], 10); okay = at(["okay,", "she", "needs"], 11); pair("hair1", "hair2", fhr, min(fc["end"] + 0.3, okay["start"]))
+fc = at(["face."], 10); okay = at(["okay,", "she", "needs"], 11); pair("hair1", "hair2", fhr, min(fc["end"] + 0.3, okay["start"]), "hair")
 # sunglasses pair: from "oversized sunglasses" through "conceal our initial reaction", gone before "we cannot have our pupils"
-ov = at(["oversized"], 12); rx = at(["reaction."], 13); wc = at(["we", "cannot"], 14); pair("sun1", "sun2", ov["start"], min(rx["end"] + 0.3, wc["start"] - 0.05))
+ov = at(["oversized"], 12); rx = at(["reaction."], 13); wc = at(["we", "cannot"], 14); pair("sun1", "sun2", ov["start"], min(rx["end"] + 0.3, wc["start"] - 0.05), "sun")
 
 # --- captions: one word at a time, medium, right under the chin (follows it, accounting for zooms) ---
 caps = []

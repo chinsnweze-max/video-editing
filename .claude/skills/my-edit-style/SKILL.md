@@ -228,4 +228,4 @@ timeline, and moving captions off important parts of inserted assets.
 - Hard cut to a side-eye close-up = one `snap` move at 1.9x with no easing back until the next line.
 
 ## Photo cards (dress code part 3)
-- decor `{type:"photo", src, x, y, h, appear, end}`: rounded ivory-bordered reference photo, fixed height (fraction of frame), fades in/out. Used in the empty space under the captions (y≈0.75, h≈0.165). Outfit/jewelry photos swap one at a time on each spoken colour/item; hair and sunglasses go up as side-by-side pairs and stay through the segment's first point.
+- decor `{type:"photo", src, x, y, h, appear, end}`: rounded ivory-bordered reference photo, fixed height, optional `w`+`pos` (object-fit cover crop so every photo in a section has the same size), fades in/out. Used in the empty space under the captions (y≈0.75, h≈0.165). Outfit/jewelry photos swap one at a time on each spoken colour/item; hair and sunglasses go up as side-by-side pairs and stay through the segment's first point.
