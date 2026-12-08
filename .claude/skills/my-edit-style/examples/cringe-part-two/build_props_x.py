@@ -104,7 +104,7 @@ in_high = lambda t: any(x <= t < y for x, y in HIGH)
 caps = []
 for k, w in enumerate(W):
     s = w["start"]; end = min(nxt(w), w["end"] + 0.5)
-    key = norm(w["t"]); size = SIZE; col = COL.get(key, IVORY)
+    key = norm(w["t"]); size = SIZE; col = COL.get(key, IVORY) if not (key in ("part", "two") and w["line"] != 2) else IVORY
     if w["line"] == 15 and key in ("take", "it", "off", "all"): col, size = RED, 84
     caps.append(dict(**{**CAP, "color": col}, text=w["t"].rstrip(",.:-"), size=size, start=round(s, 3), end=round(end, 3)))
 TOP = 0.69

@@ -1,0 +1,1 @@
+ffmpeg -v error -y -i k2.mov -i k1.mov -i k3.mov -i joke.mov -i k3.mov -filter_complex_script base_sdr.filter.txt -map '[v]' -map '[a]' -c:v libx264 -crf 12 -preset medium -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -r 30 -c:a aac -b:a 320k base_sdr.mp4
