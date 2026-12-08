@@ -121,6 +121,21 @@ const Photo = ({ d }) => {   // reference photo card under the captions: fixed h
     border: "3px solid rgba(251,245,232,0.92)", boxShadow: "0 10px 28px rgba(20,12,6,0.55)", objectFit: "cover" }} />;
 };
 
+const Scrap = ({ d }) => {   // pop-up comment / photo card: centred at (x,y), tilted, springs in, quick exit; optional slow in-frame zoom (kb) and gold glow
+  const { width, height, fps } = useVideoConfig(); const frame = useCurrentFrame(); const t = frame / fps;
+  const fr = frame - Math.round(d.appear * fps); const sp = spring({ frame: fr, fps, config: { damping: 11, stiffness: 260, mass: 0.55 } });
+  const o = Math.max(0, Math.min(1, (d.end - t) / (d.out ?? 0.1)));
+  const kbS = d.kb ? 1 + (d.kb - 1) * Math.max(0, Math.min(1, (t - d.appear) / Math.max(0.01, d.end - d.appear))) : 1;
+  const glow = d.glow ? `0 0 0 ${d.glowW ?? 7}px ${d.glow}, 0 0 46px 10px ${d.glow}88, ` : "";
+  return (
+    <div style={{ position: "absolute", left: d.x * width, top: d.y * height, width: d.w * width, overflow: "hidden", borderRadius: d.radius ?? 22,
+      transform: `translate(-50%,-50%) rotate(${d.rot || 0}deg) scale(${(0.5 + 0.5 * sp) * (0.9 + 0.1 * o)})`, opacity: Math.min(1, fr / 2 + 0.2) * o,
+      boxShadow: `${glow}0 12px 30px rgba(20,12,6,0.55)`, ...(d.aspect ? { aspectRatio: String(d.aspect) } : {}) }}>
+      <Img src={staticFile(d.src)} style={{ width: "100%", height: d.aspect ? "100%" : "auto", objectFit: "cover", objectPosition: d.pos || "50% 50%", display: "block",
+        transform: `scale(${kbS})`, transformOrigin: d.kbOrigin || "50% 35%" }} />
+    </div>);
+};
+
 const DecorImg = ({ d }) => {
   const { width, height } = useVideoConfig(); const e = useEnter(d.appear || 0, d.anim || "pop");
   return <Img src={staticFile(d.src)} style={{ position: "absolute", left: d.x * width, top: d.y * height, width: d.w * width,
@@ -403,6 +418,7 @@ export const TalkingEdit = ({ base, fgVideo, captions = [], blocks = [], title, 
         d.type === "flipArrow" ? <FlipArrow key={`d${i}`} d={d} /> :
         d.type === "img" ? <DecorImg key={`d${i}`} d={d} /> :
         d.type === "photo" ? <Photo key={`d${i}`} d={d} /> :
+        d.type === "scrap" ? <Scrap key={`d${i}`} d={d} /> :
         d.type === "counter" ? <Counter key={`d${i}`} d={d} /> :
         d.type === "roll" ? <Roll key={`d${i}`} d={d} /> :
         d.type === "friends" ? <Friends key={`d${i}`} d={d} /> :
