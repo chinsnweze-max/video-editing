@@ -1,0 +1,6 @@
+[0:v]fps=30,trim=start_frame=0:end_frame=602,setpts=PTS-STARTPTS,zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=1000,format=gbrpf32le,tonemap=tonemap=mobius:desat=0,zscale=p=bt709:t=bt709:m=bt709:r=tv,format=yuv420p,scale=-2:1920:flags=lanczos,crop=1080:1920,setsar=1[v0];
+[1:v]fps=30,trim=start_frame=0:end_frame=601,setpts=PTS-STARTPTS,zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=1000,format=gbrpf32le,tonemap=tonemap=mobius:desat=0,zscale=p=bt709:t=bt709:m=bt709:r=tv,format=yuv420p,scale=-2:1920:flags=lanczos,crop=1080:1920,setsar=1[v1];
+[2:v]fps=30,trim=start_frame=0:end_frame=425,setpts=PTS-STARTPTS,zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=1000,format=gbrpf32le,tonemap=tonemap=mobius:desat=0,zscale=p=bt709:t=bt709:m=bt709:r=tv,format=yuv420p,scale=-2:1920:flags=lanczos,crop=1080:1920,setsar=1[v2];
+[3:v]fps=30,trim=start_frame=0:end_frame=102,setpts=PTS-STARTPTS,scale=-2:1920:flags=lanczos,crop=1080:1920,setsar=1[v3];
+[4:v]fps=30,trim=start_frame=425:end_frame=675,setpts=PTS-STARTPTS,zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=1000,format=gbrpf32le,tonemap=tonemap=mobius:desat=0,zscale=p=bt709:t=bt709:m=bt709:r=tv,format=yuv420p,scale=-2:1920:flags=lanczos,crop=1080:1920,setsar=1[v4];
+[v0][v1][v2][v3][v4]concat=n=5:v=1:a=0[v]

@@ -11,7 +11,7 @@ for seg in TL:
                 d = seg["out"] - seg["a"]; WH.append(dict(t=w["word"].strip(), start=round(w["start"] + d, 3), end=round(min(w["end"], seg["b"]) + d, 3)))
 J0 = [s["out"] for s in TL if s["kind"] == "joke"][0]; J1 = J0 + 3.4
 norm = lambda x: re.sub(r"[^a-z0-9']", "", x.lower().replace("’", "'"))
-ALIAS = {(13, "like"): "likewise", (15, "off!"): "all", (15, "gotta-"): "got"}
+ALIAS = {(13, "like"): "likewise", (15, "off!"): "all", (15, "gotta—"): "got"}
 W = [dict(t=tok, line=L["n"], start=None, end=None) for L in json.load(open("lines.json")) for tok in L["text"].split()]
 a, b = [ALIAS.get((w["line"], norm(w["t"]) if False else w["t"].lower()), norm(w["t"])) for w in W], [norm(w["t"]) for w in WH]
 for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
@@ -58,6 +58,7 @@ def S(t, name, vol, dur=None):
     sfx.append(d)
 
 # ---------------- zooms ----------------
+hz = at(["hate"], 1); yr = at(["years?"], 1); snap(hz["start"], 1.17, yr["end"] + 0.1)                              # "hate" punch-in
 gc = at(["go", "change."], 14); snap(gc["start"], 1.2, J0)                                                  # friends/family "go change" (sharp, up to the friends clip)
 yl = at(["yourself"], 8); td = at(["today"], 8); smooth(yl["start"], td["end"], 1.07, at(["that", "you're"], 8)["start"])   # slow small push
 lk = at(["like"], 13); sh_ = at(["showing."], 13); snap(lk["start"], 1.24, sh_["end"] + 0.3)                   # bigger punch on the whole phrase
@@ -102,10 +103,12 @@ in_high = lambda t: any(x <= t < y for x, y in HIGH)
 
 # ---------------- captions ----------------
 caps = []
+first15 = min(i for i, x in enumerate(W) if x["line"] == 15)
 for k, w in enumerate(W):
     s = w["start"]; end = min(nxt(w), w["end"] + 0.5)
     key = norm(w["t"]); size = SIZE; col = COL.get(key, IVORY) if not (key in ("part", "two") and w["line"] != 2) else IVORY
-    if w["line"] == 15 and key in ("take", "it", "off", "all"): col, size = RED, 84
+    if w["line"] == 15 and key in ("take", "it", "off", "all"):
+        size = 84; col = RED if 3 <= k - first15 < 6 else IVORY          # first TAKE IT OFF cream, second red, then cream
     caps.append(dict(**{**CAP, "color": col}, text=w["t"].rstrip(",.:-"), size=size, start=round(s, 3), end=round(end, 3)))
 TOP = 0.69
 for c in caps:

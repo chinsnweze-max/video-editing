@@ -236,3 +236,6 @@ timeline, and moving captions off important parts of inserted assets.
 
 ## Color: keep the original look (HLG iPhone footage)
 iPhone .mov clips are often HLG / Dolby Vision (bt2020nc, arib-std-b67). Remotion's default output is untagged full-range, which looks brighter/warmer. Fix: tonemap the HLG base to bt709 first (zscale tin=arib-std-b67 ... tonemap=mobius:desat=0 ... p=bt709, see examples/cringe-part-two/base_sdr.sh), build base at low CRF, then render with `--color-space=bt709 --crf=16`. Verify with signalstats (YAVG/UAVG/VAVG) against the base. Clips already bt709 need no tonemap. Never alter the user's footage coloring.
+
+## Joins and loudness
+Build audio per segment with 12 ms fade-in/out at every join (clicks), and trim partial-word fragments off a clip's tail (cut video and audio together, then shift later timings). Loudness chain: highpass 70, acompressor, +gain to about -11 LUFS, then alimiter limit=0.84 so peaks stay clear of 0 dBFS after AAC. Measure peaks on the stereo file; an `-ac 1` downmix reads about 3 dB high.
