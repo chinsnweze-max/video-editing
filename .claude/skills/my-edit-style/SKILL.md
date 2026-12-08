@@ -233,3 +233,6 @@ timeline, and moving captions off important parts of inserted assets.
 ## Scrap cards: comment piles, highlighted comment, photo with slow zoom (cringe part two)
 - decor `{type:"scrap", src, x, y, w, rot, appear, end, out, glow, kb, kbOrigin, aspect}`: centred, tilted card that springs in and exits quickly. A chaotic comment pile = ~14 scraps with random cells/tilt/size (repeat the few real comments), one pop sfx each, all ending together right after the line. A highlighted comment = one bigger card with `glow` (gold ring). `kb` = slow in-frame zoom (Ken Burns) for a photo covering the face.
 - Crop only other people's comments from screenshots; leave out the creator's own replies and replies addressed to her.
+
+## Color: keep the original look (HLG iPhone footage)
+iPhone .mov clips are often HLG / Dolby Vision (bt2020nc, arib-std-b67). Remotion's default output is untagged full-range, which looks brighter/warmer. Fix: tonemap the HLG base to bt709 first (zscale tin=arib-std-b67 ... tonemap=mobius:desat=0 ... p=bt709, see examples/cringe-part-two/base_sdr.sh), build base at low CRF, then render with `--color-space=bt709 --crf=16`. Verify with signalstats (YAVG/UAVG/VAVG) against the base. Clips already bt709 need no tonemap. Never alter the user's footage coloring.
