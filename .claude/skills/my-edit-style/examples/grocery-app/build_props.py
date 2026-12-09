@@ -31,8 +31,8 @@ CAP = dict(style="caps", fontFamily="Instrument Serif", fontWeight=400, fontStyl
 SIZE = 58
 GOLDW = {(1, "40"), (1, "pounds"), (3, "less"), (3, "money"), (10, "healthier"), (11, "worked"), (18, "free")}
 REDW = {(4, "same"), (4, "thing"), (4, "every"), (4, "day")}
-FACE = json.load(open("face.json"))["faces"]
-_b = [(f[1] + f[3]) if f else None for f in FACE]; _last = 0.62
+FACE = json.load(open("face2.json"))["faces"]
+_b = [(f[1] + f[3]) if f else None for f in FACE]; _last = 0.55
 for _i in range(len(_b)):
     if _b[_i] is None: _b[_i] = _last
     else: _last = _b[_i]
@@ -58,23 +58,23 @@ def zoom_val(t):
 
 decor = []
 # before/after photo pairs (same 4:5 frame in each set), sitting under the captions, never above the chin
-PH_H, PH_Y = 0.19, 0.745
+PH_H, PH_Y = 0.146, 0.674
 def pair(before, after, t0, t1):
-    for x, src in ((0.36, before), (0.64, after)):
+    for x, src in ((0.335, before), (0.565, after)):
         decor.append(dict(type="photo", src=src, x=x, y=PH_Y, h=PH_H, w=round(PH_H * 1920 * 0.8 / 1080, 4), appear=round(t0 + (0.0 if x < 0.5 else 0.12), 3), end=round(t1, 3), radius=20))
 pair("media/blue_before.jpg", "media/blue_after.jpg", at(["40", "pounds"], 1)["start"], at(["so", "originally"], 3)["start"] - 0.05)
 pair("media/gray_before.jpg", "media/gray_after.jpg", aw["start"], at(["aspects", "of", "the", "app,"], 12)["end"] + 0.15)
 # meal-flow card
 mf0 = at(["tell", "it"], 5)["start"] - 0.1
 meals_w = at(["meals", "you", "want,"], 5)
-decor.append(dict(type="mealflow", x=0.5, y=0.745, w=0.92, h=0.18, appear=round(mf0, 3), end=round(bu["start"] - 0.05, 3),
+decor.append(dict(type="mealflow", x=0.45, y=0.672, w=0.78, appear=round(mf0, 3), end=round(bu["start"] - 0.05, 3),
     s1=round(meals_w["start"] - 0.05, 3), s2=round(at(["groceries", "work"], 6)["start"], 3), s3=round(at(["turning", "the"], 7)["start"], 3),
     s4=round(at(["even", "more", "meals."], 7)["start"], 3),
     meals=["Cheeseburger", "Spaghetti bolognese", "Beef tacos"], groceries=["Ground beef", "Buns", "Spaghetti", "Tortillas", "Tomatoes", "Cheese", "Onions", "Potatoes"],
     extra=["Loaded baked potato", "Meatball sloppy joe", "Cheesy beef quesadilla"]))
 # swap card
 sw0 = at(["this", "feature"], 9)["start"]
-decor.append(dict(type="swap", x=0.5, y=0.75, w=0.84, tile=0.2, appear=round(sw0, 3), end=round(aw["start"] - 0.05, 3),
+decor.append(dict(type="swap", x=0.45, y=0.677, w=0.78, tile=0.15, appear=round(sw0, 3), end=round(aw["start"] - 0.05, 3),
     t2=round(at(["ingredient", "swaps"], 9)["start"], 3), t3=round(at(["healthier,"], 10)["start"], 3),
     dish="media/alfredo.jpg", dishLabel="Chicken Alfredo", **{"from": "media/cream.jpg"}, fromLabel="Heavy cream", to="media/yogurt.jpg", toLabel="Greek yogurt"))
 
@@ -83,13 +83,13 @@ for k, w in enumerate(W):
     s = w["start"]; end = min(nxt(w), w["end"] + 0.5); key = norm(w["t"])
     col = GOLD if (w["line"], key) in GOLDW else RED if (w["line"], key) in REDW else IVORY
     caps.append(dict(**{**CAP, "color": col}, text=w["t"].rstrip(",.:-"), size=SIZE, start=round(s, 3), end=round(end, 3)))
-TOP = 0.69
+TOP = 0.62
 for c in caps:
     mid = (c["start"] + c["end"]) / 2
     z, oy, zooming = zoom_val(mid)
     if zooming:
         a_, b_ = max(0, int(c["start"] * 30) - 3), min(len(_b) - 1, int(c["end"] * 30) + 3)
-        top = min(oy + (max(_b[a_:b_ + 1]) - oy) * z + 0.04, 0.70)
+        top = min(oy + (max(_b[a_:b_ + 1]) - oy) * z + 0.03, 0.63)
     else: top = TOP
     c["y"] = round(top + 0.36 * c["size"] / 1920, 4)
 merged = []

@@ -6,7 +6,7 @@ tl, t, fc, inputs, lab = [], 0.0, [], [], []
 for k, (f, fa, fb) in enumerate(SEG):
     a, b = fa / FPS, fb / FPS; d = b - a
     inputs += ["-i", f]
-    fc.append(f"[{k}:v]fps={FPS},trim=start_frame={fa}:end_frame={fb},setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,setsar=1[v{k}]")
+    fc.append(f"[{k}:v]fps={FPS},trim=start_frame={fa}:end_frame={fb},setpts=PTS-STARTPTS,crop=1800:3200:180:640,scale=1080:1920:flags=lanczos,setsar=1[v{k}]")
     fc.append(f"[{k}:a]atrim={a}:{b},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=0.012,afade=t=out:st={d-0.012:.4f}:d=0.012[a{k}]")
     lab.append(f"[v{k}][a{k}]"); tl.append(dict(src=f, a=a, b=b, out=round(t, 4), kind="talk")); t += d
 fc.append("".join(lab) + f"concat=n={len(SEG)}:v=1:a=1[v][a]")
