@@ -247,3 +247,8 @@ A word can be split across two clips (e.g. "tren|ends"): check each join's tail 
 Before/after photo pairs: crop each set to the same 4:5 frame (waist to below the hem), sit side by side under the captions (y≈0.745, h≈0.19), never above the chin.
 TikTok safe area for overlays: keep visuals above y≈0.82 (bottom caption/comment area) and left of x≈0.84 (profile/like/comment rail). If the face sits low, reframe from the 4K source with a bottom-anchored crop (e.g. crop=1800:3200:180:640 → 1080x1920) so the chin lands ≈0.55–0.61, then captions ≈0.62 and visuals 0.67–0.82. The user found boxed cards dated: use floating visuals (ivory serif labels, frosted-glass pills, floating photo tiles), no container box.
 Visuals must be big enough to read without squinting and centred on the caption axis (x=0.5): photos h≈0.205, chips 37–42px, tiles ≈0.19 of width. To make room inside the safe area, punch in anchored at the bottom (camera oy=1.0, z≈1.15–1.2) while a visual is up, with the caption pinned just above it (top≈0.55). Build the base at 1440x2560 so the punch-ins stay sharp. Reveal multi-step visuals quickly (whole swap within ~1s).
+
+### Stacked punch-ins (from grocery app 3)
+- When asked, stack two snaps: e.g. "I'm a tough cookie" at 1.18, then an even closer 1.34 on "I promise", then snap back to 1.0 on the next sentence.
+- Clip joins: test several cut frames by transcribing a short window across the join; one or two frames can add a phantom word ("friends and *their* family"). Trimming 4 frames off the second clip's head fixed it.
+- Give each meal-flow stage at least ~1 s on screen; extend the card into the next sentence if the last stage starts late.
