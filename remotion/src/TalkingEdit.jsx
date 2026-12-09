@@ -159,7 +159,7 @@ const StageHead = ({ stage, label, t, at }) => {
   const p = clamp01((t - at) / 0.22);
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 8 }}>
-      <div style={{ fontFamily: "Instrument Serif", fontStyle: "italic", fontSize: 46, lineHeight: 1, color: IVORY_, textShadow: TSH, opacity: p, transform: `translateY(${(1 - p) * 8}px)` }}>{label}</div>
+      <div style={{ fontFamily: "Instrument Serif", fontStyle: "italic", fontSize: 58, lineHeight: 1, color: IVORY_, textShadow: TSH, opacity: p, transform: `translateY(${(1 - p) * 8}px)` }}>{label}</div>
       <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
         {[1, 2, 3].map((k) => <span key={k} style={{ width: k === stage ? 46 : 18, height: 5, borderRadius: 9, background: k <= stage ? GOLD_ : "rgba(251,245,232,0.4)", boxShadow: "0 1px 4px rgba(0,0,0,0.4)" }} />)}
       </div>
@@ -173,12 +173,12 @@ const MealFlow = ({ d }) => {   // 3 stages: meals you request -> groceries -> y
     <div style={{ position: "absolute", left: d.x * width, top: d.y * height, width: d.w * width, display: "flex", flexDirection: "column", alignItems: "center", ...style }}>
       <StageHead stage={stage} label={label} t={t} at={stage === 1 ? d.appear : st} />
       <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center" }}>
-        {stage === 1 && d.meals.map((m, i) => <MChip key={m} text={m} t={t} at={d.s1 + i * 0.14} size={33} />)}
-        {stage === 2 && d.groceries.map((m, i) => <MChip key={m} text={m} t={t} at={d.s2 + i * 0.07} size={30} />)}
+        {stage === 1 && d.meals.map((m, i) => <MChip key={m} text={m} t={t} at={d.s1 + i * 0.14} size={42} />)}
+        {stage === 2 && d.groceries.map((m, i) => <MChip key={m} text={m} t={t} at={d.s2 + i * 0.07} size={37} />)}
         {stage === 3 && <>
-          <div style={{ width: "100%", textAlign: "center" }}>{d.meals.map((m, i) => <MChip key={m} text={m} t={t} at={d.s3 + i * 0.06} tone="gray" size={25} />)}</div>
-          <div style={{ width: "100%", textAlign: "center", fontFamily: "Inter", fontWeight: 300, fontSize: 46, color: IVORY_, textShadow: TSH, lineHeight: 0.85, ...popAt(t, d.s4) }}>+</div>
-          <div style={{ width: "100%", textAlign: "center" }}>{d.extra.map((m, i) => <MChip key={m} text={m} t={t} at={d.s4 + 0.12 + i * 0.16} tone="green" size={30} />)}</div>
+          <div style={{ width: "100%", textAlign: "center", fontFamily: "Inter", fontWeight: 500, fontSize: 31, whiteSpace: "nowrap", color: "rgba(251,245,232,0.72)", textShadow: TSH, margin: "4px 0 2px", ...popAt(t, d.s3) }}>{d.meals.join("  ·  ")}</div>
+          <div style={{ width: "100%", textAlign: "center", fontFamily: "Inter", fontWeight: 300, fontSize: 56, color: IVORY_, textShadow: TSH, lineHeight: 0.9, ...popAt(t, d.s4) }}>+</div>
+          <div style={{ width: "100%", textAlign: "center" }}>{d.extra.map((m, i) => <MChip key={m} text={m} t={t} at={d.s4 + 0.12 + i * 0.16} tone="green" size={38} />)}</div>
         </>}
       </div>
     </div>);
@@ -189,14 +189,14 @@ const SwapCard = ({ d }) => {   // dish, then cream (crossed out) -> greek yogur
   const Tile = ({ src, label, at, strikeAt, glow }) => {
     const p = popAt(t, at); const sk = strikeAt != null ? clamp01((t - strikeAt) / 0.3) : 0;
     return (
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: tile + 40, ...p }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: tile + 20, ...p }}>
         <div style={{ width: tile, height: tile, borderRadius: 26, overflow: "hidden", background: "#fff", position: "relative", border: "3px solid rgba(251,245,232,0.92)",
           boxShadow: glow ? `0 0 0 3px ${GREEN_}, 0 0 28px 4px rgba(95,174,120,0.55), 0 10px 24px rgba(10,6,4,0.45)` : "0 10px 24px rgba(10,6,4,0.45)" }}>
           <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", filter: `saturate(${1 - 0.5 * sk})`, opacity: 1 - 0.3 * sk }} />
           {strikeAt != null && <svg width={tile} height={tile} style={{ position: "absolute", left: 0, top: 0 }}>
             <line x1={tile * 0.14} y1={tile * 0.86} x2={tile * 0.14 + tile * 0.72 * sk} y2={tile * 0.86 - tile * 0.72 * sk} stroke={REDX_} strokeWidth={8} strokeLinecap="round" /></svg>}
         </div>
-        <div style={{ position: "relative", marginTop: 12, fontFamily: "Instrument Serif", fontSize: 40, lineHeight: 1, color: strikeAt != null ? "rgba(251,245,232,0.7)" : IVORY_, textShadow: TSH, whiteSpace: "nowrap" }}>
+        <div style={{ position: "relative", marginTop: 12, fontFamily: "Instrument Serif", fontSize: 42, lineHeight: 0.95, textAlign: "center", color: strikeAt != null ? "rgba(251,245,232,0.7)" : IVORY_, textShadow: TSH, maxWidth: tile + 20 }}>
           {label}
           {strikeAt != null && <div style={{ position: "absolute", left: -4, top: "52%", height: 3, borderRadius: 3, background: REDX_, width: `calc(${sk * 100}% + 8px)`, boxShadow: "0 1px 4px rgba(0,0,0,0.5)" }} />}
         </div>
@@ -204,9 +204,9 @@ const SwapCard = ({ d }) => {   // dish, then cream (crossed out) -> greek yogur
   };
   const ar = clamp01((t - d.t3) / 0.25);
   return (
-    <div style={{ position: "absolute", left: d.x * width, top: d.y * height, width: d.w * width, display: "flex", alignItems: "flex-start", justifyContent: "center", gap: 20, ...style }}>
+    <div style={{ position: "absolute", left: d.x * width, top: d.y * height, width: d.w * width, display: "flex", alignItems: "flex-start", justifyContent: "center", gap: 10, ...style }}>
       <Tile src={d.dish} label={d.dishLabel} at={d.appear + 0.05} />
-      {t >= d.t2 && <Tile src={d.from} label={d.fromLabel} at={d.t2} strikeAt={d.t2 + 0.35} />}
+      {t >= d.t2 && <Tile src={d.from} label={d.fromLabel} at={d.t2} strikeAt={d.tStrike ?? d.t2 + 0.35} />}
       {t >= d.t2 && <svg width={64} height={tile} style={{ opacity: ar, transform: `translateX(${(1 - ar) * -16}px)`, filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.6))", flexShrink: 0 }}>
         <path d={`M6 ${tile / 2} H52 M38 ${tile / 2 - 13} L54 ${tile / 2} L38 ${tile / 2 + 13}`} stroke={IVORY_} strokeWidth={5} fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>}
       {t >= d.t3 && <Tile src={d.to} label={d.toLabel} at={d.t3 + 0.1} glow />}
@@ -465,7 +465,7 @@ export const TalkingEdit = ({ base, fgVideo, captions = [], blocks = [], title, 
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
       <AbsoluteFill style={{ transform: `scale(${cam.s})`, transformOrigin: `${cam.ox * 100}% ${cam.oy * 100}%` }}>
-        <OffthreadVideo src={staticFile(base)} />
+        <OffthreadVideo src={staticFile(base)} style={{ width: "100%", height: "100%" }} />
         {showTitle2 && title2.lines.filter((l) => l.layer === "behind").map((l, i) => <TitleLine key={`b${i}`} l={l} width={width} />)}
         {showTitle2 && fgVideo && (
           <Sequence from={0} durationInFrames={f(title2.end, fps)}>

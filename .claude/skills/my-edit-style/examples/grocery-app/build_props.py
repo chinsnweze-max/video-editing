@@ -42,9 +42,15 @@ def face_c(t):
 camera = []
 def snap(t, z, until): camera.append({"start": round(t, 3), "end": round(t + 0.001, 3), "from": z, "to": z, "ease": "snap", "until": round(until, 3), "ox": face_c(t), "oy": 0.42})
 def smooth(t0, t1, z1, until): camera.append({"start": round(t0, 3), "end": round(t1, 3), "from": 1.0, "to": z1, "ease": "smooth", "until": round(until, 3), "ox": face_c(t0), "oy": 0.42})
-w_ = at(["wasn't", "even"], 2); snap(w_["start"], 1.1, at(["so", "originally"], 3)["start"])                  # small punch: wasn't even why I built it
-bu = at(["buuuuut,"], 8); snap(bu["start"], 1.2, at(["i", "also"], 8)["start"])                                 # comedic punch on Buuuuut
-aw = at(["and", "it", "worked."], 11); snap(aw["start"], 1.15, at(["it's", "funny"], 12)["start"])             # punch: And it worked.
+def lift(t0, t1, z):   # bottom-anchored punch-in while a visual is up: lifts the face, frees room below the captions
+    camera.append({"start": round(t0, 3), "end": round(t0 + 0.001, 3), "from": z, "to": z, "ease": "snap", "until": round(t1, 3), "ox": 0.5, "oy": 1.0})
+bu = at(["buuuuut,"], 8); aw = at(["and", "it", "worked."], 11)
+P1 = (at(["40", "pounds"], 1)["start"], at(["so", "originally"], 3)["start"] - 0.05)
+MF = (at(["tell", "it"], 5)["start"] - 0.1, bu["start"] - 0.05)
+SW = (at(["this", "feature"], 9)["start"], aw["start"] - 0.05)
+P2 = (aw["start"], at(["aspects", "of", "the", "app,"], 12)["end"] + 0.15)
+lift(P1[0], P1[1], 1.15); lift(MF[0], MF[1], 1.15); lift(SW[0], SW[1], 1.15); lift(P2[0], P2[1], 1.2)        # "And it worked." gets the strongest punch
+snap(bu["start"], 1.2, at(["i", "also"], 8)["start"])                                                         # comedic punch on Buuuuut
 s1 = at(["so", "now", "i'm"], 14); smooth(s1["start"], at(["it?"], 14)["end"], 1.08, at(["is", "it", "saving"], 15)["start"])
 fa = at(["completely", "free", "access"], 18); snap(fa["start"], 1.18, at(["for", "the", "next"], 18)["start"])
 cl = at(["so", "if", "you're"], 21); smooth(cl["start"], total, 1.10, total + 0.1)
@@ -58,24 +64,25 @@ def zoom_val(t):
 
 decor = []
 # before/after photo pairs (same 4:5 frame in each set), sitting under the captions, never above the chin
-PH_H, PH_Y = 0.146, 0.674
+PH_H, PH_Y = 0.205, 0.612
 def pair(before, after, t0, t1):
-    for x, src in ((0.335, before), (0.565, after)):
-        decor.append(dict(type="photo", src=src, x=x, y=PH_Y, h=PH_H, w=round(PH_H * 1920 * 0.8 / 1080, 4), appear=round(t0 + (0.0 if x < 0.5 else 0.12), 3), end=round(t1, 3), radius=20))
-pair("media/blue_before.jpg", "media/blue_after.jpg", at(["40", "pounds"], 1)["start"], at(["so", "originally"], 3)["start"] - 0.05)
-pair("media/gray_before.jpg", "media/gray_after.jpg", aw["start"], at(["aspects", "of", "the", "app,"], 12)["end"] + 0.15)
+    w = round(PH_H * 1920 * 0.8 / 1080, 4); gap = 0.022
+    for x, src, dl in ((0.5 - w / 2 - gap / 2, before, 0.0), (0.5 + w / 2 + gap / 2, after, 0.12)):
+        decor.append(dict(type="photo", src=src, x=round(x, 4), y=PH_Y, h=PH_H, w=w, appear=round(t0 + dl, 3), end=round(t1, 3), radius=22))
+pair("media/blue_before.jpg", "media/blue_after.jpg", *P1)
+pair("media/gray_before.jpg", "media/gray_after.jpg", *P2)
 # meal-flow card
-mf0 = at(["tell", "it"], 5)["start"] - 0.1
+mf0 = MF[0]
 meals_w = at(["meals", "you", "want,"], 5)
-decor.append(dict(type="mealflow", x=0.45, y=0.672, w=0.78, appear=round(mf0, 3), end=round(bu["start"] - 0.05, 3),
+decor.append(dict(type="mealflow", x=0.5, y=0.6, w=0.68, appear=round(mf0, 3), end=round(MF[1], 3),
     s1=round(meals_w["start"] - 0.05, 3), s2=round(at(["groceries", "work"], 6)["start"], 3), s3=round(at(["turning", "the"], 7)["start"], 3),
     s4=round(at(["even", "more", "meals."], 7)["start"], 3),
     meals=["Cheeseburger", "Spaghetti bolognese", "Beef tacos"], groceries=["Ground beef", "Buns", "Spaghetti", "Tortillas", "Tomatoes", "Cheese", "Onions", "Potatoes"],
     extra=["Loaded baked potato", "Meatball sloppy joe", "Cheesy beef quesadilla"]))
 # swap card
-sw0 = at(["this", "feature"], 9)["start"]
-decor.append(dict(type="swap", x=0.45, y=0.677, w=0.78, tile=0.15, appear=round(sw0, 3), end=round(aw["start"] - 0.05, 3),
-    t2=round(at(["ingredient", "swaps"], 9)["start"], 3), t3=round(at(["healthier,"], 10)["start"], 3),
+sw0 = SW[0]; sg = at(["suggests"], 9)["start"]
+decor.append(dict(type="swap", x=0.5, y=0.608, w=0.72, tile=0.19, appear=round(sw0, 3), end=round(SW[1], 3),
+    t2=round(sw0 + 0.3, 3), tStrike=round(sw0 + 0.55, 3), t3=round(at(["ingredient", "swaps"], 9)["start"], 3),       # whole swap shown within ~1.3s
     dish="media/alfredo.jpg", dishLabel="Chicken Alfredo", **{"from": "media/cream.jpg"}, fromLabel="Heavy cream", to="media/yogurt.jpg", toLabel="Greek yogurt"))
 
 caps = []
@@ -90,6 +97,7 @@ for c in caps:
     if zooming:
         a_, b_ = max(0, int(c["start"] * 30) - 3), min(len(_b) - 1, int(c["end"] * 30) + 3)
         top = min(oy + (max(_b[a_:b_ + 1]) - oy) * z + 0.03, 0.63)
+        if oy == 1.0: top = min(max(top, 0.545), 0.555)        # visual up: caption sits right above it
     else: top = TOP
     c["y"] = round(top + 0.36 * c["size"] / 1920, 4)
 merged = []
