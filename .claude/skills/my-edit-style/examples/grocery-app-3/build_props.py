@@ -17,6 +17,10 @@ while i < len(W):
         for k in range(n): W[i + k]["start"] = round(t0 + (t1 - t0) * k / n, 3); W[i + k]["end"] = round(t0 + (t1 - t0) * (k + 1) / n, 3)
         i = j
     else: i += 1
+# measured from the waveform: "I" 29.66-29.72, "promise" 29.72-29.96 (whisper put "I" at 0 length, late)
+for _w in W:
+    if _w["line"] == 18 and _w["t"] == "I" and _w["start"] > 29.5: _w["start"], _w["end"] = 29.66, 29.72
+    if _w["line"] == 18 and _w["t"] == "promise.": _w["start"], _w["end"] = 29.72, 29.96
 def find(seq, line=None):
     seq = [norm(x) for x in seq]
     for i in range(len(W) - len(seq) + 1):
@@ -40,7 +44,7 @@ def face_c(t):
     f = FACE[min(len(FACE) - 1, int(t * 30))] or [0.35, 0.33, 0.3, 0.29]; return round(f[0] + f[2] / 2, 3)
 
 camera = []
-def snap(t, z, until): camera.append({"start": round(t, 3), "end": round(t + 0.001, 3), "from": z, "to": z, "ease": "snap", "until": round(until, 3), "ox": face_c(t), "oy": 0.42})
+def snap(t, z, until, oy=0.42): camera.append({"start": round(t, 3), "end": round(t + 0.001, 3), "from": z, "to": z, "ease": "snap", "until": round(until, 3), "ox": face_c(t), "oy": oy})
 def smooth(t0, t1, z1, until): camera.append({"start": round(t0, 3), "end": round(t1, 3), "from": 1.0, "to": z1, "ease": "smooth", "until": round(until, 3), "ox": face_c(t0), "oy": 0.42})
 def lift(t0, t1, z):   # bottom-anchored punch-in while a visual is up: lifts the face, frees room below the captions
     camera.append({"start": round(t0, 3), "end": round(t0 + 0.001, 3), "from": z, "to": z, "ease": "snap", "until": round(t1, 3), "ox": 0.5, "oy": 1.0})
@@ -52,7 +56,7 @@ eb = at(["even", "better."], 12); snap(eb["start"], 1.2, at(["so", "if", "this"]
 fa = at(["completely", "free", "access"], 14); snap(fa["start"], 1.18, at(["for", "the", "next"], 14)["start"])
 bh = at(["brutal", "honesty"], 15); snap(bh["start"], 1.2, at(["tell", "me"], 16)["start"])
 tc = at(["i'm", "a", "tough"], 18); ip = at(["i", "promise."], 18)
-snap(tc["start"], 1.18, ip["start"]); snap(ip["start"], 1.34, at(["so", "if", "you're"], 19)["start"])   # tough cookie, then closer on "I promise"
+snap(tc["start"], 1.18, ip["start"]); snap(ip["start"], 1.34, 30.0, oy=0.36)   # closer, centred on the face, exactly over "I promise", back to normal as "So" starts
 cl = at(["so", "if", "you're"], 19); smooth(cl["start"], total, 1.10, total + 0.1)
 def zoom_val(t):
     for m in camera:

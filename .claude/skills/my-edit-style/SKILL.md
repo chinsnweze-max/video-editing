@@ -252,3 +252,4 @@ Visuals must be big enough to read without squinting and centred on the caption 
 - When asked, stack two snaps: e.g. "I'm a tough cookie" at 1.18, then an even closer 1.34 on "I promise", then snap back to 1.0 on the next sentence.
 - Clip joins: test several cut frames by transcribing a short window across the join; one or two frames can add a phantom word ("friends and *their* family"). Trimming 4 frames off the second clip's head fixed it.
 - Give each meal-flow stage at least ~1 s on screen; extend the card into the next sentence if the last stage starts late.
+- Time a short-phrase punch ("I promise") from the waveform, not whisper: whisper put "I" at zero length and late. Snap exactly on the first syllable, centre it on the face (oy ≈ face centre), and drop back to 1.0 as the next line starts, so it never lingers on a look-away.
