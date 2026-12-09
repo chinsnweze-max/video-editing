@@ -136,6 +136,77 @@ const Scrap = ({ d }) => {   // pop-up comment / photo card: centred at (x,y), t
     </div>);
 };
 
+
+// ---------- compact explainer cards (ivory card under the captions) ----------
+const CARD_INK = "#2A211C", CARD_BG = "rgba(251,245,232,0.96)", CARD_GOLD = "#B98A2E", CARD_GREEN = "#3F8F5A";
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const useCardIn = (d) => {   // card springs up at d.appear, fades at d.end
+  const { fps } = useVideoConfig(); const frame = useCurrentFrame(); const t = frame / fps;
+  const sp = spring({ frame: frame - Math.round(d.appear * fps), fps, config: { damping: 14, stiffness: 220, mass: 0.6 } });
+  const o = clamp01((d.end - t) / 0.18);
+  return { t, fps, frame, style: { opacity: Math.min(sp * 1.4, 1) * o, transform: `translate(-50%,0) translateY(${(1 - sp) * 30}px) scale(${0.94 + 0.06 * sp})` } };
+};
+const popAt = (t, at, dur = 0.22) => { const p = clamp01((t - at) / dur); const e = 1 - Math.pow(1 - p, 3); return { opacity: p > 0 ? Math.min(1, p * 2.2) : 0, transform: `scale(${0.6 + 0.4 * e + Math.sin(p * Math.PI) * 0.06})` }; };
+const MChip = ({ text, t, at, tone = "ink", size = 30 }) => {
+  const c = tone === "green" ? { bg: "#E3F2E6", fg: CARD_GREEN, bd: "#9BCBA7" } : tone === "gray" ? { bg: "#EDE8DF", fg: "#9C9289", bd: "#DDD4C7" } : { bg: "#FFFFFF", fg: CARD_INK, bd: "#E6D9C2" };
+  return <span style={{ display: "inline-block", margin: "6px 7px", padding: `${size * 0.28}px ${size * 0.62}px`, borderRadius: 999, background: c.bg, color: c.fg, border: `2px solid ${c.bd}`,
+    fontFamily: "Inter", fontWeight: 600, fontSize: size, lineHeight: 1.15, whiteSpace: "nowrap", ...popAt(t, at) }}>{text}</span>;
+};
+const MealFlow = ({ d }) => {   // 3 stages: meals you request -> groceries -> your meals (requested in gray + extra meals in green)
+  const { width, height } = useVideoConfig(); const { t, style } = useCardIn(d);
+  const stage = t >= d.s3 ? 3 : t >= d.s2 ? 2 : 1; const st = stage === 3 ? d.s3 : stage === 2 ? d.s2 : d.s1;
+  const label = ["Meals you request", "Groceries", "Your meals"][stage - 1];
+  const lab = clamp01((t - st) / 0.2);
+  return (
+    <div style={{ position: "absolute", left: d.x * width, top: d.y * height, width: d.w * width, height: d.h * height, background: CARD_BG, borderRadius: 34,
+      boxShadow: "0 14px 34px rgba(20,12,6,0.5)", padding: "22px 26px", boxSizing: "border-box", display: "flex", flexDirection: "column", alignItems: "center", ...style }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 6, opacity: lab, transform: `translateY(${(1 - lab) * 8}px)` }}>
+        {[1, 2, 3].map((k) => <span key={k} style={{ width: 34, height: 34, borderRadius: 99, display: "inline-flex", alignItems: "center", justifyContent: "center",
+          fontFamily: "Inter", fontWeight: 700, fontSize: 19, background: k === stage ? CARD_GOLD : "transparent", color: k === stage ? "#fff" : "#B5A595", border: `2px solid ${k === stage ? CARD_GOLD : "#D8CBB8"}` }}>{k}</span>)}
+        <span style={{ fontFamily: "Instrument Serif", fontSize: 46, color: CARD_INK, marginLeft: 6, lineHeight: 1 }}>{label}</span>
+      </div>
+      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", flex: 1, alignContent: "center" }}>
+        {stage === 1 && d.meals.map((m, i) => <MChip key={m} text={m} t={t} at={d.s1 + (d.mealsAt ? d.mealsAt[i] - d.s1 : i * 0.14)} size={36} />)}
+        {stage === 2 && d.groceries.map((m, i) => <MChip key={m} text={m} t={t} at={d.s2 + i * 0.07} size={31} />)}
+        {stage === 3 && <>
+          <div style={{ width: "100%", textAlign: "center" }}>{d.meals.map((m, i) => <MChip key={m} text={m} t={t} at={d.s3 + i * 0.06} tone="gray" size={26} />)}</div>
+          <div style={{ width: "100%", textAlign: "center", fontFamily: "Inter", fontWeight: 800, fontSize: 38, color: CARD_GREEN, lineHeight: 0.9, ...popAt(t, d.s4) }}>+</div>
+          <div style={{ width: "100%", textAlign: "center" }}>{d.extra.map((m, i) => <MChip key={m} text={m} t={t} at={d.s4 + 0.12 + i * 0.16} tone="green" size={31} />)}</div>
+        </>}
+      </div>
+    </div>);
+};
+const SwapCard = ({ d }) => {   // dish, then cream (crossed out) -> greek yogurt
+  const { width, height } = useVideoConfig(); const { t, style } = useCardIn(d);
+  const tile = d.tile * width;
+  const Tile = ({ src, label, at, strikeAt, glow }) => {
+    const p = popAt(t, at); const sk = strikeAt != null ? clamp01((t - strikeAt) / 0.28) : 0;
+    return (
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: tile, ...p }}>
+        <div style={{ width: tile, height: tile, borderRadius: 24, overflow: "hidden", background: "#fff", position: "relative",
+          boxShadow: glow ? `0 0 0 4px ${CARD_GREEN}, 0 6px 16px rgba(20,12,6,0.25)` : "0 6px 16px rgba(20,12,6,0.22)" }}>
+          <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 1 - 0.4 * sk }} />
+          {strikeAt != null && <svg width={tile} height={tile} style={{ position: "absolute", left: 0, top: 0 }}>
+            <line x1={tile * 0.12} y1={tile * 0.12} x2={tile * 0.12 + tile * 0.76 * sk} y2={tile * 0.12 + tile * 0.76 * sk} stroke="#D2584A" strokeWidth={9} strokeLinecap="round" /></svg>}
+        </div>
+        <div style={{ position: "relative", marginTop: 10, fontFamily: "Inter", fontWeight: 600, fontSize: 31, color: strikeAt != null ? "#8E8178" : CARD_INK, whiteSpace: "nowrap" }}>
+          {label}
+          {strikeAt != null && <div style={{ position: "absolute", left: 0, top: "54%", height: 3, background: "#D2584A", width: `${sk * 100}%` }} />}
+        </div>
+      </div>);
+  };
+  const ar = clamp01((t - d.t3) / 0.25);
+  return (
+    <div style={{ position: "absolute", left: d.x * width, top: d.y * height, width: d.w * width, background: CARD_BG, borderRadius: 34, boxShadow: "0 14px 34px rgba(20,12,6,0.5)",
+      padding: "22px 24px", boxSizing: "border-box", display: "flex", alignItems: "flex-start", justifyContent: "center", gap: 18, ...style }}>
+      <Tile src={d.dish} label={d.dishLabel} at={d.appear + 0.05} />
+      <div style={{ width: 2, alignSelf: "stretch", background: "#E6D9C2", margin: "0 6px", opacity: t >= d.t2 ? 1 : 0 }} />
+      {t >= d.t2 && <Tile src={d.from} label={d.fromLabel} at={d.t2} strikeAt={d.t2 + 0.35} />}
+      {t >= d.t2 && <div style={{ alignSelf: "center", marginTop: -30, fontFamily: "Inter", fontWeight: 800, fontSize: 46, color: CARD_GREEN, opacity: ar, transform: `translateX(${(1 - ar) * -24}px)` }}>→</div>}
+      {t >= d.t3 && <Tile src={d.to} label={d.toLabel} at={d.t3 + 0.1} glow />}
+    </div>);
+};
+
 const DecorImg = ({ d }) => {
   const { width, height } = useVideoConfig(); const e = useEnter(d.appear || 0, d.anim || "pop");
   return <Img src={staticFile(d.src)} style={{ position: "absolute", left: d.x * width, top: d.y * height, width: d.w * width,
@@ -419,6 +490,8 @@ export const TalkingEdit = ({ base, fgVideo, captions = [], blocks = [], title, 
         d.type === "img" ? <DecorImg key={`d${i}`} d={d} /> :
         d.type === "photo" ? <Photo key={`d${i}`} d={d} /> :
         d.type === "scrap" ? <Scrap key={`d${i}`} d={d} /> :
+        d.type === "mealflow" ? <MealFlow key={`d${i}`} d={d} /> :
+        d.type === "swap" ? <SwapCard key={`d${i}`} d={d} /> :
         d.type === "counter" ? <Counter key={`d${i}`} d={d} /> :
         d.type === "roll" ? <Roll key={`d${i}`} d={d} /> :
         d.type === "friends" ? <Friends key={`d${i}`} d={d} /> :

@@ -240,3 +240,8 @@ iPhone .mov clips are often HLG / Dolby Vision (bt2020nc, arib-std-b67). Remotio
 ## Joins and loudness
 Build audio per segment with 12 ms fade-in/out at every join (clicks), and trim partial-word fragments off a clip's tail (cut video and audio together, then shift later timings). Loudness chain: highpass 70, acompressor, +gain to about -11 LUFS, then alimiter limit=0.84 so peaks stay clear of 0 dBFS after AAC. Measure peaks on the stereo file; an `-ac 1` downmix reads about 3 dB high.
 A word can be split across two clips (e.g. "tren|ends"): check each join's tail and head with a short-window envelope (low band + >4 kHz for "s") and trim the duplicated sound off the second clip.
+
+## Explainer cards (mealflow, swap)
+`type:"mealflow"` (x,y,w,h, appear,end, s1,s2,s3,s4, meals[], groceries[], extra[]): compact ivory card under the captions, 3 numbered stages; chips pop in sync with the words; stage 3 shows the requested meals in gray, a green "+", then the extra meals in green.
+`type:"swap"` (x,y,w,tile, appear,end, t2,t3, dish/dishLabel, from/fromLabel, to/toLabel): dish tile, then the ingredient that gets crossed out (red slash + strikethrough label), arrow, and the replacement with a green ring. See examples/grocery-app/build_props.py.
+Before/after photo pairs: crop each set to the same 4:5 frame (waist to below the hem), sit side by side under the captions (y≈0.745, h≈0.19), never above the chin.
