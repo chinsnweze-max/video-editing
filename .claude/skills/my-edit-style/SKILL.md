@@ -253,3 +253,9 @@ Visuals must be big enough to read without squinting and centred on the caption 
 - Clip joins: test several cut frames by transcribing a short window across the join; one or two frames can add a phantom word ("friends and *their* family"). Trimming 4 frames off the second clip's head fixed it.
 - Give each meal-flow stage at least ~1 s on screen; extend the card into the next sentence if the last stage starts late.
 - Time a short-phrase punch ("I promise") from the waveform, not whisper: whisper put "I" at zero length and late. Snap exactly on the first syllable, centre it on the face (oy ≈ face centre), and drop back to 1.0 as the next line starts, so it never lingers on a look-away.
+
+### Opening preview montage (from "everything I almost did today")
+- For b-roll/voiceover videos: replace the opening line's footage with a rapid preview of shots from later in the video, in story order, 4-6 frames each (~0.13-0.2s), ending exactly on the next section's first frame. Skip placeholder-only shots unless there aren't enough clips.
+- Camera-shutter SFX on every montage cut (alternate shutter / shutter_b, volume ~0.42), then re-limit the final mix (alimiter 0.86) since the shutters stack on the voice.
+- Find the true scene cut frame by frame (mean luma), not from scene-detect timestamps; they can be one frame off.
+- Captions on b-roll: centred at y 0.6, size 62.
