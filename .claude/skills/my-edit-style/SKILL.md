@@ -260,3 +260,8 @@ Visuals must be big enough to read without squinting and centred on the caption 
 - Find the true scene cut frame by frame (mean luma), not from scene-detect timestamps; they can be one frame off.
 - Captions on b-roll: centred at y 0.6, size 62.
 - iPhone takes split from one long recording can OVERLAP (the next take starts ~0.06-0.1 s before the previous one ends). Cross-correlate the next take's first 50 ms against the previous take's tail to find the offset, then cut in a gap between words so nothing repeats (a doubled "em-" in "emphasize" was audible).
+
+### Dress code 4 (charity auction): quiet source, keep desk sounds
+- Raw takes at -27 LUFS: gentle spectral gate first (examples/dress-code-4/denoise.py hp.wav out.wav -14 2.0: learns room tone from the quietest 2% of frames, max -14 dB, only on bins near the noise level) so pen/notebook sounds and the voice stay within 0.1 dB. Then the usual compressor + gain + alimiter.
+- Re-limit the final render's audio (alimiter 0.8 at 192 kHz) if the encoded true peak goes over 0 dBFS; that reads as crackle/static.
+- Download page cap: 256 MB per version of base64 text. For long videos, encode the original at crf 22 so both copies fit.
