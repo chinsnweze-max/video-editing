@@ -259,3 +259,4 @@ Visuals must be big enough to read without squinting and centred on the caption 
 - Camera-shutter SFX on every montage cut (alternate shutter / shutter_b, volume ~0.42), then re-limit the final mix (alimiter 0.86) since the shutters stack on the voice.
 - Find the true scene cut frame by frame (mean luma), not from scene-detect timestamps; they can be one frame off.
 - Captions on b-roll: centred at y 0.6, size 62.
+- iPhone takes split from one long recording can OVERLAP (the next take starts ~0.06-0.1 s before the previous one ends). Cross-correlate the next take's first 50 ms against the previous take's tail to find the offset, then cut in a gap between words so nothing repeats (a doubled "em-" in "emphasize" was audible).
