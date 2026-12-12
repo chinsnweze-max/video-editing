@@ -265,3 +265,9 @@ Visuals must be big enough to read without squinting and centred on the caption 
 - Raw takes at -27 LUFS: gentle spectral gate first (examples/dress-code-4/denoise.py hp.wav out.wav -14 2.0: learns room tone from the quietest 2% of frames, max -14 dB, only on bins near the noise level) so pen/notebook sounds and the voice stay within 0.1 dB. Then the usual compressor + gain + alimiter.
 - Re-limit the final render's audio (alimiter 0.8 at 192 kHz) if the encoded true peak goes over 0 dBFS; that reads as crackle/static.
 - Download page cap: 256 MB per version of base64 text. For long videos, encode the original at crf 22 so both copies fit.
+
+### Dress code 5 (birthday roster): camera menu for dress codes
+- When asked "what camera work would you do", offer a numbered table tied to punchlines: punch on "Let's go", slow pushes on deadpan lines, stacked punches on lists (names/times), left/right pan (`ox`→`ox2` at constant 1.15) on "from the left… from the right", escalating punches on repeated words ("keep going" x3: 1.12/1.21/1.30), closing punch on "dress accordingly". Accepted as a whole set.
+- 1440x2560 source: build the base at native 1440 and keep zooms ≤1.3.
+- Face chin tracking: use a rolling median (±12 frames) to drop bad detections before placing captions.
+- `find()` strips punctuation, so repeated phrases match the first occurrence; index from the earlier match (e.g. +2) for the second.
