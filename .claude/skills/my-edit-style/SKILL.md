@@ -281,3 +281,10 @@ Visuals must be big enough to read without squinting and centred on the caption 
 ### Caption timing: forced alignment (always for mixed-language videos, ideally for all)
 - `python3 scripts/align_words.py c2.wav <mms dir>`: CTC forced alignment of the approved `lines.json` text against the voice, using the multilingual MMS aligner (onnx-community/mms-300m-1130-forced-aligner-ONNX, model_int8.onnx 317 MB, plus vocab.json; onnxruntime, no torch). It writes `base_aligned.json` in the Whisper format with every approved word at its real time. Feed that to build_props as the word source.
 - Check that no caption ends after the next spoken word starts, apart from merged two-word pairs. Captions linger at most 0.3 s into a pause.
+
+### Simple style (grocery app leftovers): when asked for "simple" or small subtitles
+- Subtitles: white TikTok Sans 600 at a **fixed 50 px** on 1080×1920, sentence case, punctuation kept. Chunks of 1–3 words (≤18 characters, break after punctuation), with a faint shadow only. They sit at chest height, y 0.745, matching the user's TikTok reference (lowercase letters about 26 px tall). Pass `fixed: True, noFit: True`. Without `fixed`, the caption renderer swaps in the style's 175 px and auto-fits, which made short words look big ("even when you try to make it small, you make it kind of big").
+- On-screen text: cream yellow #F2E3A6 in Josefin Sans 600, 42–50 px, with a soft dark glow, above the head (y 0.12–0.17).
+- Explaining how the app works: no specific meals or real groceries, because they flash by too fast to read. Use the `leftovers` decor: cream outline drawings of three plates ("Meals"), then milk, bread, an apple and a bag ("Groceries"), then the groceries drain to half and an arrow draws to two new plates ("Leftovers become more meals"). Each step is timed to its word.
+- Fonts: assets/fonts/TikTokSans-VF.woff2 and JosefinSans-VF.woff2 (Google Fonts, OFL), registered in fonts.js.
+- Loudness on this mic plateaued at about −10 LUFS with a second `acompressor` (−20 dB, ratio 2.5) before the limiter. Don't push past that point.

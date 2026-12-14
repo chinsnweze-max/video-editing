@@ -38,6 +38,48 @@ const useEnter = (startSec, anim = "none") => {
   return { transform: "", opacity: 1 };
 };
 
+
+// ---------- simple outline drawings: meals -> groceries -> leftovers become more meals (no specific foods) ----------
+const ICON = {
+  plate: (c) => <g><circle cx="50" cy="50" r="31" /><circle cx="50" cy="50" r="20" opacity="0.7" /><path d="M10 26 V46 M6 26 V38 Q6 46 10 46 Q14 46 14 38 V26 M10 46 V76" /><path d="M90 26 Q82 36 86 52 H90 V76" /></g>,
+  milk: (c, fill) => <g>{fill != null && <rect x="31" y={40 + 51 * (1 - fill)} width="38" height={51 * fill} fill={c} stroke="none" opacity="0.5" />}<path d="M30 40 L38 22 H62 L70 40 V92 H30 Z" /><path d="M30 40 H70 M38 22 L46 40" /><rect x="43" y="12" width="14" height="10" rx="2" /></g>,
+  bread: (c, fill) => <g>{fill != null && <rect x="19" y={40 + 41 * (1 - fill)} width="62" height={41 * fill} fill={c} stroke="none" opacity="0.5" />}<path d="M18 82 V50 Q14 34 32 32 Q50 20 68 32 Q86 34 82 50 V82 Z" /><path d="M36 46 V72 M50 44 V72 M64 46 V72" opacity="0.7" /></g>,
+  apple: (c, fill) => <g>{fill != null && <clipPath id="apl"><rect x="0" y={34 + 58 * (1 - fill)} width="100" height="100" /></clipPath>}{fill != null && <path clipPath="url(#apl)" d="M50 34 Q30 22 20 40 Q10 62 26 82 Q38 96 50 88 Q62 96 74 82 Q90 62 80 40 Q70 22 50 34 Z" fill={c} stroke="none" opacity="0.5" />}<path d="M50 34 Q30 22 20 40 Q10 62 26 82 Q38 96 50 88 Q62 96 74 82 Q90 62 80 40 Q70 22 50 34 Z" /><path d="M50 34 Q50 22 56 12" /><path d="M54 22 Q66 10 76 16 Q68 28 54 22 Z" /></g>,
+  bag: (c) => <g><path d="M20 38 H80 L74 92 H26 Z" /><path d="M36 38 V30 Q36 16 50 16 Q64 16 64 30 V38" /><path d="M40 60 Q50 52 60 60" opacity="0.7" /></g>,
+};
+const Icon = ({ kind, size, color, fill, style }) => (
+  <svg viewBox="0 0 100 100" width={size} height={size} style={{ overflow: "visible", filter: "drop-shadow(0 2px 3px rgba(20,12,6,0.75)) drop-shadow(0 0 10px rgba(20,12,6,0.35))", ...style }}
+    fill="none" stroke={color} strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round">{ICON[kind](color, fill)}</svg>);
+const Leftovers = ({ d }) => {
+  const frame = useCurrentFrame(); const { fps, width, height } = useVideoConfig(); const t = frame / fps;
+  const C = d.color || "#F2E3A6"; const S = d.size || 104;
+  const out = (a, b) => clamp01((b - t) / 0.18) * clamp01((t - a) / 0.01);   // fade out just before b
+  const ph = t < d.p2 ? 1 : t < d.p3 ? 2 : 3;
+  const lab = { 1: "Meals", 2: "Groceries", 3: null }[ph];
+  const row = (items) => <div style={{ display: "flex", gap: S * 0.22, alignItems: "flex-end", justifyContent: "center" }}>{items}</div>;
+  const LAB = { fontFamily: "Josefin Sans", fontWeight: 600, fontSize: d.labelSize || 44, color: C, letterSpacing: 1.5, whiteSpace: "nowrap",
+    textShadow: "0 2px 6px rgba(20,12,6,0.8), 0 0 16px rgba(20,12,6,0.45)" };
+  let body;
+  if (ph === 1) body = row(d.platesAt.map((a, i) => <div key={i} style={popAt(t, a)}><Icon kind="plate" size={S} color={C} /></div>));
+  else if (ph === 2) body = row(["milk", "bread", "apple", "bag"].map((k, i) => <div key={k} style={popAt(t, d.p2 + i * 0.12)}><Icon kind={k} size={S} color={C} fill={null} /></div>));
+  else {
+    const drain = 1 - 0.5 * clamp01((t - d.p3) / 0.5);   // full -> half left
+    body = row([
+      ...["milk", "bread", "apple"].map((k) => <div key={k}><Icon kind={k} size={S * 0.92} color={C} fill={drain} /></div>),
+      <div key="ar" style={{ ...popAt(t, d.arrowAt), alignSelf: "center" }}><svg viewBox="0 0 100 60" width={S * 0.7} height={S * 0.42} style={{ overflow: "visible", filter: "drop-shadow(0 2px 3px rgba(20,12,6,0.75))" }}
+        fill="none" stroke={C} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"><path d={`M8 30 H${8 + 80 * clamp01((t - d.arrowAt) / 0.3)}`} />{t > d.arrowAt + 0.25 && <path d="M70 14 L88 30 L70 46" />}</svg></div>,
+      ...d.newAt.map((a, i) => <div key={`p${i}`} style={popAt(t, a)}><Icon kind="plate" size={S} color={C} /></div>)]);
+  }
+  const fadeEnd = clamp01((d.end - t) / 0.2);
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: d.y * height, transform: "translate(0,-50%)", display: "flex", flexDirection: "column",
+      alignItems: "center", gap: 14, opacity: fadeEnd }}>
+      {body}
+      <div style={{ ...LAB, ...(ph === 3 ? popAt(t, d.arrowAt) : popAt(t, ph === 1 ? d.platesAt[0] : d.p2)) }}>
+        {ph === 3 ? "Leftovers become more meals" : lab}</div>
+    </div>);
+};
+
 const Text = ({ it, width }) => {
   const s = { ...(STYLE[it.style] || STYLE.caps), ...(it.fontFamily ? { fontFamily: it.fontFamily } : {}),
     ...(it.fontWeight ? { fontWeight: it.fontWeight } : {}), ...(it.fontStyle ? { fontStyle: it.fontStyle } : {}),
@@ -497,6 +539,7 @@ export const TalkingEdit = ({ base, fgVideo, captions = [], blocks = [], title, 
         d.type === "photo" ? <Photo key={`d${i}`} d={d} /> :
         d.type === "scrap" ? <Scrap key={`d${i}`} d={d} /> :
         d.type === "mealflow" ? <MealFlow key={`d${i}`} d={d} /> :
+        d.type === "leftovers" ? <Leftovers key={`d${i}`} d={d} /> :
         d.type === "swap" ? <SwapCard key={`d${i}`} d={d} /> :
         d.type === "counter" ? <Counter key={`d${i}`} d={d} /> :
         d.type === "roll" ? <Roll key={`d${i}`} d={d} /> :
@@ -530,7 +573,7 @@ export const TalkingEdit = ({ base, fgVideo, captions = [], blocks = [], title, 
       {cap && (
         <div style={{ position: "absolute", left: 0, right: 0, top: `${cap.y * 100}%`, transform: "translateY(-50%)",
           display: "flex", justifyContent: "center", padding: "0 40px" }}>
-          <Text it={{ ...cap, appear: cap.start, size: (STYLE[cap.style] || STYLE.caps).size * (cap.scale || 1) }} width={width} />
+          <Text it={{ ...cap, appear: cap.start, size: cap.fixed ? cap.size : (STYLE[cap.style] || STYLE.caps).size * (cap.scale || 1) }} width={width} />
         </div>)}
 
       {sfx.map((s, i) => (

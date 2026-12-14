@@ -11,6 +11,8 @@ const FONTS = [
   ["Caveat", "fonts/Caveat-Bold.ttf", "700", "normal"],
   ["Instrument Serif", "fonts/InstrumentSerif-Regular.ttf", "400", "normal"],
   ["Instrument Serif", "fonts/InstrumentSerif-Italic.ttf", "400", "italic"],
+  ["TikTok Sans", "fonts/TikTokSans-VF.woff2", "300 900", "normal"],
+  ["Josefin Sans", "fonts/JosefinSans-VF.woff2", "100 700", "normal"],
 ];
 if (typeof document !== "undefined") {
   const handle = delayRender("loading fonts");
