@@ -284,7 +284,7 @@ Visuals must be big enough to read without squinting and centred on the caption 
 
 ### Simple style (grocery app leftovers): when asked for "simple" or small subtitles
 - Subtitles: white TikTok Sans 600 at a **fixed 50 px** on 1080×1920, sentence case, punctuation kept. Chunks of 1–3 words (≤18 characters, break after punctuation), with a faint shadow only. They sit at chest height, y 0.745, matching the user's TikTok reference (lowercase letters about 26 px tall). Pass `fixed: True, noFit: True`. Without `fixed`, the caption renderer swaps in the style's 175 px and auto-fits, which made short words look big ("even when you try to make it small, you make it kind of big").
-- On-screen text: cream yellow #F2E3A6 in Josefin Sans 600, 42–50 px, with a soft dark glow, above the head (y 0.12–0.17).
+- On-screen text: cream yellow #F2E3A6 in Josefin Sans 600 with a soft dark glow. The hook title is BIG and fills the width while it is up: three lines at about 108/124/96 px, y 0.115–0.25 over the hair, kept clear of the frame edges. Small labels are 42–50 px. No "comment or message me" line at the end.
 - Explaining how the app works: no specific meals or real groceries, because they flash by too fast to read. Use the `leftovers` decor: cream outline drawings of three plates ("Meals"), then milk, bread, an apple and a bag ("Groceries"), then the groceries drain to half and an arrow draws to two new plates ("Leftovers become more meals"). Each step is timed to its word.
 - Fonts: assets/fonts/TikTokSans-VF.woff2 and JosefinSans-VF.woff2 (Google Fonts, OFL), registered in fonts.js.
 - Loudness on this mic plateaued at about −10 LUFS with a second `acompressor` (−20 dB, ratio 2.5) before the limiter. Don't push past that point.

@@ -25,15 +25,15 @@ for i, c in enumerate(chunks):
 TT = dict(type="text", style="caps", fontFamily="Josefin Sans", fontWeight=600, upper=False, tracking=1, color=CREAM, noFit=True,
           tshadow="0 2px 6px rgba(20,12,6,0.8), 0 0 16px rgba(20,12,6,0.45)", x=0.5)
 so = at("so", 6.5)
-decor = [dict(**TT, text="How much of your grocery budget", size=50, y=0.125, appear=0.0, anim="fade", end=round(so - 0.05, 3)),
-         dict(**TT, text="ends up in the trash?", size=50, y=0.157, appear=0.0, anim="fade", end=round(so - 0.05, 3))]
+HOOK = ["How much of your", "grocery budget", "ends up in the trash?"]   # big: fills the width while it's up
+decor = [dict(**TT, text=tx, size=HS, y=round(0.115 + i * 0.066, 4), appear=0.0, anim="fade", end=round(so - 0.05, 3)) for i, (tx, HS) in enumerate(zip(HOOK, [108, 124, 96]))]
 three = at("three", 8.5); gro = at("groceries", 10); plan = at("plan", 12); meals2 = at("meals", 13); end_mech = at("so", 15)
 decor.append(dict(type="leftovers", appear=round(three, 3), end=round(end_mech - 0.02, 3), y=0.15, size=128, color=CREAM,
                   platesAt=[round(three, 3), round(three + 0.14, 3), round(three + 0.28, 3)], p2=round(gro, 3), p3=round(plan, 3),
                   arrowAt=round(plan + 0.35, 3), newAt=[round(meals2, 3), round(meals2 + 0.16, 3)]))
 comp = at("completely", 22); intr = at("if", 27)
 decor += [dict(**TT, text="Completely free access", size=50, y=0.13, appear=round(comp, 3), anim="fade", end=total),
-          dict(**{**TT, "fontWeight": 600}, text="comment or message me", size=42, y=0.165, appear=round(intr, 3), anim="fade", end=total)]
+]
 json.dump(dict(durationInFrames=round(total * 30), base="media/base.mp4", captions=caps, blocks=[], tiles=[], inserts=[], callouts=[], decor=decor, camera=[], sfx=[]),
           open("edit.json", "w"), indent=1)
 print(len(caps), "caps;", " | ".join(c["text"] for c in caps[:14]))
