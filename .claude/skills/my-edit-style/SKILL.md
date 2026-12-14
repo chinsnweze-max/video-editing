@@ -271,3 +271,9 @@ Visuals must be big enough to read without squinting and centred on the caption 
 - 1440x2560 source: build the base at native 1440 and keep zooms ≤1.3.
 - Face chin tracking: use a rolling median (±12 frames) to drop bad detections before placing captions.
 - `find()` strips punctuation, so repeated phrases match the first occurrence; index from the earlier match (e.g. +2) for the second.
+
+### Dress code 6 (yacht, French phrases)
+- Foreign phrases are one caption block (gold), not word by word. Hold each at least 0.62 s, or 1.0 s when it has a translation; the plain words it covers move to just after it, and words squeezed out join the next word ("for general participation").
+- A translation is italic ivory, size 78 with `noFit`, 0.05 below the phrase, shown only while the phrase is on screen. If it lingers under the next English words, it overlaps them.
+- Some phrases get no translation on purpose: one the speaker translates out loud (spoiling the punchline), or nonsense that is the joke ("Je ne sais pas… baguette"). Other French phrases show in French only. The speaker's own spoken translation is captioned in quotes ("“I am a woman”").
+- Whisper mangles French ("stay slavie" for C'est la vie, "fais chic" for Très chic, "big it" for baguette). Re-timing a line can then shift the phrase start, so check it against the raw words and override it (`S0_FIX`).
