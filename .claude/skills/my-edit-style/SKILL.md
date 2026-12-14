@@ -273,7 +273,11 @@ Visuals must be big enough to read without squinting and centred on the caption 
 - `find()` strips punctuation, so repeated phrases match the first occurrence; index from the earlier match (e.g. +2) for the second.
 
 ### Dress code 6 (yacht, French phrases)
-- Foreign phrases are one caption block (gold), not word by word. Hold each at least 0.62 s, or 1.0 s when it has a translation; the plain words it covers move to just after it, and words squeezed out join the next word ("for general participation").
-- A translation is italic ivory, size 78 with `noFit`, 0.05 below the phrase, shown only while the phrase is on screen. If it lingers under the next English words, it overlaps them.
+- Foreign phrases are one caption block (gold), not word by word. It runs exactly while the phrase is spoken. Never hold it longer: the user saw lingering captions as out of sync.
+- A translation is italic ivory, size 78 with `noFit`, 0.05 below the phrase, shown only while the phrase is on screen.
 - Some phrases get no translation on purpose: one the speaker translates out loud (spoiling the punchline), or nonsense that is the joke ("Je ne sais pas… baguette"). Other French phrases show in French only. The speaker's own spoken translation is captioned in quotes ("“I am a woman”").
-- Whisper mangles French ("stay slavie" for C'est la vie, "fais chic" for Très chic, "big it" for baguette). Re-timing a line can then shift the phrase start, so check it against the raw words and override it (`S0_FIX`).
+- Whisper mangles French ("stay slavie" for C'est la vie, "fais chic" for Très chic, "big it" for baguette), and its word times can be 0.3–0.6 s off around mangled words. Spreading the approved words across the gap also puts them over pauses. Captions then lag the voice.
+
+### Caption timing: forced alignment (always for mixed-language videos, ideally for all)
+- `python3 scripts/align_words.py c2.wav <mms dir>`: CTC forced alignment of the approved `lines.json` text against the voice, using the multilingual MMS aligner (onnx-community/mms-300m-1130-forced-aligner-ONNX, model_int8.onnx 317 MB, plus vocab.json; onnxruntime, no torch). It writes `base_aligned.json` in the Whisper format with every approved word at its real time. Feed that to build_props as the word source.
+- Check that no caption ends after the next spoken word starts, apart from merged two-word pairs. Captions linger at most 0.3 s into a pause.

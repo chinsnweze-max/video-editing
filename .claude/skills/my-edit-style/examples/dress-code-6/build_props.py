@@ -1,21 +1,22 @@
 # Dress code (yacht, French): title + roll, ivory word captions under the chin, French phrases shown whole in soft gold with an ivory italic translation under them (only where asked), camera moves. No SFX.
 import json, re, difflib
 total = json.load(open("timeline.json"))[-1]; total = round(total["out"] + total["b"] - total["a"], 3)
-WH = [dict(t=w["word"].strip(), start=w["start"], end=w["end"]) for s in json.load(open("base.json"))["segments"] for w in s["words"]]
+WH = []
+for w in [w for s in json.load(open("base_aligned.json"))["segments"] for w in s["words"]]:   # forced alignment of the approved lines (align.py): each word at its real time, French included
+    if WH and not w["word"].startswith(" "): WH[-1]["t"] += w["word"]; WH[-1]["end"] = w["end"]
+    else: WH.append(dict(t=w["word"].strip(), start=w["start"], end=w["end"]))
 norm = lambda x: re.sub(r"[^a-z0-9']", "", x.lower().replace("’", "'"))
 W = [dict(t=tok, line=L["n"], start=None, end=None) for L in json.load(open("lines.json")) for tok in L["text"].split()]
 a, b = [norm(w["t"]) for w in W], [norm(w["t"]) for w in WH]
-for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
-    for k in range(blk.size): W[blk.a + k]["start"], W[blk.a + k]["end"] = WH[blk.b + k]["start"], WH[blk.b + k]["end"]
-i = 0
-while i < len(W):
-    if W[i]["start"] is None:
-        j = i
-        while j < len(W) and W[j]["start"] is None: j += 1
-        t0 = W[i - 1]["end"] if i else 0.0; t1 = W[j]["start"] if j < len(W) else total; n = j - i
-        for k in range(n): W[i + k]["start"] = round(t0 + (t1 - t0) * k / n, 3); W[i + k]["end"] = round(t0 + (t1 - t0) * (k + 1) / n, 3)
-        i = j
-    else: i += 1
+# every caption word takes the time of the audio word it stands for; misheard stretches get the misheard words' own span (never the pauses around them)
+for op, a1, a2, b1, b2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+    if op == "equal":
+        for k in range(a2 - a1): W[a1 + k]["start"], W[a1 + k]["end"] = WH[b1 + k]["start"], WH[b1 + k]["end"]
+    elif op in ("replace", "delete") and a2 > a1:
+        if op == "replace": t0, t1 = WH[b1]["start"], WH[b2 - 1]["end"]
+        else: t0 = WH[b1 - 1]["end"] if b1 else 0.0; t1 = t0 + 0.12 * (a2 - a1)
+        n = a2 - a1
+        for k in range(n): W[a1 + k]["start"] = round(t0 + (t1 - t0) * k / n, 3); W[a1 + k]["end"] = round(t0 + (t1 - t0) * (k + 1) / n, 3)
 def find(seq, line=None):
     seq = [norm(x) for x in seq]
     for i in range(len(W) - len(seq) + 1):
@@ -60,8 +61,8 @@ snap(at(["let's", "go."], 2)["start"], 1.15, first(3))                          
 sm = at(["spent", "summers"], 6); smooth(sm["start"], last_end(6), 1.08, first(7))                        # slow push: south of France
 dl = at(["14", "minutes"], 7); snap(dl["start"], 1.18, first(8))                                          # punch: 14 minutes on Duolingo
 nb = at(["nothing", "behind"], 9); snap(nb["start"], 1.15, first(10))                                     # nothing behind our eyes
-snap(at(["oui,", "oui,"], 19)["start"], 1.12, 58.18)                                                  # Oui, oui
-snap(58.18, 1.18, first(21)); snap(first(21), 1.12, first(22))                                        # C'est la vie / Oh la la
+snap(at(["oui,", "oui,"], 19)["start"], 1.12, first(20))                                                  # Oui, oui
+snap(first(20), 1.18, first(21)); snap(first(21), 1.12, first(22))                                        # C'est la vie / Oh la la
 snap(first(23), 1.18, first(24))                                                                          # Tres chic
 snap(first(25), 1.18, first(26))                                                                          # Je suis une femme (back to normal on "I am a woman")
 ps = at(["prolonged", "sip"], 27); smooth(ps["start"], last_end(27), 1.08, first(28))                     # slow push: champagne
@@ -87,7 +88,7 @@ GOLD = "#E6CB86"
 PHR = [(13, 2, 0, "Merci, Paris", None, GOLD), (19, 2, 2, "Oui, oui.", "(Yes, yes.)", GOLD), (20, 3, 0, "C'est la vie.", "(That's life.)", GOLD),
        (21, 4, 0, "Oh là là !", "(Oh my!)", GOLD), (23, 2, 0, "Très chic.", "(Very stylish.)", GOLD), (25, 4, 0, "Je suis une femme.", None, GOLD),
        (26, 4, 0, "“I am a woman”", None, IVORY), (29, 5, 0, "Je ne sais pas… baguette.", None, GOLD)]
-S0_FIX = {20: 58.18}   # whisper heard "stay slavie" at 58.18; line re-timing put C'est at 57.9
+S0_FIX = {}
 in_phr = {}
 for n, k, off, disp, tr, col in PHR:
     ws = L_(n)[off:off + k]; assert len(ws) == k, (n, [w["t"] for w in L_(n)])
@@ -95,7 +96,7 @@ for n, k, off, disp, tr, col in PHR:
 caps = []
 blocks_ = {}
 for n, k, off, disp, tr, col in PHR:
-    ws = L_(n)[off:off + k]; s0 = S0_FIX.get(n, ws[0]["start"]); e0 = max(min(nxt(ws[-1]), ws[-1]["end"] + 0.7), s0 + (1.0 if tr else 0.62))
+    ws = L_(n)[off:off + k]; s0 = S0_FIX.get(n, ws[0]["start"]); e0 = min(nxt(ws[-1]), ws[-1]["end"] + 0.35)
     blocks_[(n, off)] = (s0, e0, disp, tr, col)
 done = set()
 for w in W:
@@ -116,7 +117,7 @@ for w in W:
             decor.append(dict(type="text", **{**CAP, "upper": False, "fontStyle": "italic", "tracking": 0}, text=tr, size=78, noFit=True, x=0.5, y=round(y_ + 0.05, 4),
                               appear=round(s0 + 0.08, 3), anim="fade", end=round(e0, 3)))
         continue
-    end = min(nxt(w), w["end"] + 0.5)
+    end = min(nxt(w), w["end"] + 0.3)
     if s < hide[0] < end: end = hide[0]
     z, oy = zoom_val((s + end) / 2); top = line_top[w["line"]]
     if z > 1.001:
