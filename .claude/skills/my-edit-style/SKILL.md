@@ -288,3 +288,9 @@ Visuals must be big enough to read without squinting and centred on the caption 
 - Explaining how the app works: no specific meals or real groceries, because they flash by too fast to read. Use the `leftovers` decor: cream outline drawings of three plates ("Meals"), then milk, bread, an apple and a bag ("Groceries"), then the groceries drain to half and an arrow draws to two new plates ("Leftovers become more meals"). Each step is timed to its word.
 - Fonts: assets/fonts/TikTokSans-VF.woff2 and JosefinSans-VF.woff2 (Google Fonts, OFL), registered in fonts.js.
 - Loudness on this mic plateaued at about −10 LUFS with a second `acompressor` (−20 dB, ratio 2.5) before the limiter. Don't push past that point.
+
+### Dress code 7 (collecting your belongings)
+- When a split recording seems to be missing words, check the source clip first. The user's first upload was missing "if he asks" (an export issue). The re-sent pair was the same recording with it intact. Re-join, and re-time the caption page with the aligner on the approved text, keeping the user's ticks and edits.
+- Overlap search: always use **normalized** cross-correlation (divide by the window energy). Plain argmax once picked a wrong offset 1.7 s early. Then verify the overlap is sample-identical (max diff 0).
+- Accents: gold on section words (jewelry, outfit, two bags, hair, phone, perfume, departure); soft red on two punchlines. Use `ACC[(line, word)]`, and don't merge captions of different colours.
+- Loudness needed a second `acompressor` (−20 dB, ratio 2.5) and +16.5 dB to reach −9.7 LUFS.
