@@ -294,3 +294,10 @@ Visuals must be big enough to read without squinting and centred on the caption 
 - Overlap search: always use **normalized** cross-correlation (divide by the window energy). Plain argmax once picked a wrong offset 1.7 s early. Then verify the overlap is sample-identical (max diff 0).
 - Accents: gold on section words (jewelry, outfit, two bags, hair, phone, perfume, departure); soft red on two punchlines. Use `ACC[(line, word)]`, and don't merge captions of different colours.
 - Loudness needed a second `acompressor` (−20 dB, ratio 2.5) and +16.5 dB to reach −9.7 LUFS.
+
+### Dress code 8 (Santa on Christmas Eve) — notes from the user
+- **Precise zooms (important):** a zoom may only cover the words of its own line. Release it with a hard cut right where the line's last word stops in the audio (energy-based end, +0.08 s, never later than 0.05 s before the next word). Never let a zoom run into the start of the next line. If the next line has its own zoom, hand over directly at its first word: no 1-2 frame flash at 1.0. See `rel()` / `voice_end()` in `examples/dress-code-8/build_props.py`.
+- **Title release on a reaction:** when the hook ends on an expression (here "he's actually your type" with the pen in her teeth), clear the title as soon as the last word stops (fade ~0.08 s) so the face shows alone for a beat before the next line.
+- **Word-by-word punches** on descriptive lists when asked ("soft / voluminous / curls"): step the zoom up on each word (1.08 → 1.15 → 1.22), released at the line end.
+- **Car fan / steady background hum:** `denoise.py hp.wav dn.wav -24 2.2` cuts the steady hum about 10 dB while pen and notebook sounds stay within 1 dB (they're transient and above the noise profile). Then the usual chain with a second compressor and +15.5 dB → −9.4 LUFS.
+- Bright sunlit footage encodes heavy: for a 60 s video use original crf 22 and iPad x265 crf 24 to stay under the page size limit.
